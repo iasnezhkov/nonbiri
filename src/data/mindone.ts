@@ -1,4 +1,4 @@
-export const updated = new Date('2026-11-06');
+export const updated = new Date('2026-11-26');
 
 export const keywords = [
   'iKKO MindOne',
@@ -120,8 +120,8 @@ export const development = [
   },
   {
     name: 'Software for the Snap case',
-    body: 'An Android app and new firmware for the Snap keyboard case, to remap its keys and adjust its headphone output.',
-    ja: { name: 'Snap ケースのソフトウェア', body: 'Snap キーボードケース用の Android アプリと新しいファームウェア。キーの割り当てやヘッドホン出力を調整できるようにします。' },
+    body: 'Kumi 1.0.1 — custom Rust firmware, signed A/B updates, 10-band EQ, in-case key layers, Strip IME and a no-root Android app — is now live on GitHub.',
+    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、署名付き A/B 更新、10 バンド EQ、ケース内キーレイヤー、Strip IME、root 不要 Android アプリを備えた Kumi 1.0.1 を GitHub で公開しました。' },
   },
   {
     name: 'Staying current',
@@ -142,6 +142,12 @@ export const repos = [
     href: 'https://github.com/iasnezhkov/android_kernel_ikko_mindone',
     body: 'Device modules, DTB/DTBO and a Kleaf DDK build over Google’s android17-6.18 GKI core. The previous android16-6.12 line and the earlier android14-6.1 port are kept.',
     ja: { body: 'Google の android17-6.18 GKI コアの上に載るデバイスモジュール、DTB/DTBO、Kleaf DDK のビルド。以前の android16-6.12 系列と android14-6.1 の移植も残しています。' },
+  },
+  {
+    name: 'Snap Case · Kumi',
+    href: 'https://github.com/iasnezhkov/kumi',
+    body: 'Custom no_std Rust firmware, verified A/B bootloader, open postcard-rpc SDK, desktop CLI and no-root Android app + Strip IME for the iKKO Snap keyboard & CS43198 DAC case.',
+    ja: { body: 'iKKO Snap キーボード＆CS43198 DAC ケース向けのカスタム no_std Rust ファームウェア、署名付き A/B ブートローダ、postcard-rpc SDK、CLI、root 不要 Android アプリ＆Strip IME。' },
   },
 ] as const;
 

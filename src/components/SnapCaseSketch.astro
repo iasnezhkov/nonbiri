@@ -1,0 +1,303 @@
+---
+interface Props {
+  lang?: 'en' | 'ja';
+}
+
+const { lang = 'en' } = Astro.props;
+const L =
+  lang === 'ja'
+    ? {
+        aria: 'iKKO Snap QWERTY ケースの背面・正面二面図：背面カメラ切欠きと内蔵 DAC・バッテリー部、正面 MindOne 装着ベイ、電話側 USB-C プラグ（データ＋音声）、5+7 スピーカー孔、36 物理 QWERTY キー、底面 3.5 mm ジャックと充電専用 USB-C',
+        rear: '背面 · カメラ切欠き＆内蔵基板',
+        front: '正面 · MindOne 装着時',
+        bay: 'MindOne 4.02" 装着ベイ',
+        plugTitle: '電話側 USB-C プラグ',
+        plugSub: 'データ＋音声（PC はここへ）',
+        kbdTitle: '36 キー QWERTY',
+        kbdSub: '独立 MCU → UART 0x4B',
+        jackTitle: '3.5 mm 出力',
+        jackSub: 'CS43198 DAC',
+        bottomTitle: '底面 USB-C',
+        bottomSub: '充電専用（データなし）',
+        backModule: 'SPV5048 · CS43198 · 500 mAh',
+        caption: '図 02 — iKKO Snap ケース背面・正面構成図（PC 接続時は上部の電話側 USB-C プラグを使用）',
+      }
+    : {
+        aria: 'Two-view orthographic technical blueprint of the iKKO Snap QWERTY keyboard case: rear elevation with flip-camera cutout, side buttons and lower DAC and battery housing; front elevation with docked MindOne screen, internal phone-facing male USB-C data plug, 5 and 7 speaker dots, all 36 physical QWERTY keys, bottom 3.5 mm jack and charging-only USB-C',
+        rear: 'REAR · CUTOUT & DAC BAY',
+        front: 'FRONT · DOCKED MINDONE',
+        bay: 'MindOne 4.02" bay',
+        plugTitle: 'Phone-facing USB-C plug',
+        plugSub: 'Data + Audio (connect PC here)',
+        kbdTitle: '36-key QWERTY',
+        kbdSub: 'Matrix MCU → UART 0x4B',
+        jackTitle: '3.5 mm output',
+        jackSub: 'CS43198 DAC',
+        bottomTitle: 'Bottom USB-C',
+        bottomSub: 'Charging only — no data',
+        backModule: 'SPV5048 · CS43198 · 500 mAh',
+        caption: 'Fig. 02 — iKKO Snap Case rear & front elevation (connect a PC to the phone-facing plug, not the bottom port)',
+      };
+
+const dotsLeft = [123, 139, 155.5, 172, 188.5];
+const dotsRight = [407, 423, 439.5, 455.5, 472, 488.5, 504.5];
+
+interface KeyDef {
+  x: number;
+  w: number;
+  label: string;
+  sup?: string;
+  rx?: number;
+}
+
+const keyRows: { y: number; h: number; keys: KeyDef[] }[] = [
+  {
+    y: 692,
+    h: 47,
+    keys: [
+      { x: 31, w: 47, label: 'Q', sup: '1' },
+      { x: 86, w: 47, label: 'W', sup: '2' },
+      { x: 140, w: 48, label: 'E', sup: '3' },
+      { x: 195, w: 48, label: 'R', sup: '4' },
+      { x: 251, w: 47, label: 'T', sup: '5' },
+      { x: 305, w: 48, label: 'Y', sup: '6' },
+      { x: 360, w: 47, label: 'U', sup: '7' },
+      { x: 415, w: 47, label: 'I', sup: '8' },
+      { x: 470, w: 47, label: 'O', sup: '9' },
+      { x: 525, w: 47, label: 'P', sup: '0' },
+    ],
+  },
+  {
+    y: 748,
+    h: 47,
+    keys: [
+      { x: 31, w: 47, label: 'A' },
+      { x: 86, w: 47, label: 'S' },
+      { x: 140, w: 48, label: 'D' },
+      { x: 195, w: 48, label: 'F' },
+      { x: 251, w: 47, label: 'G' },
+      { x: 305, w: 48, label: 'H' },
+      { x: 360, w: 47, label: 'J' },
+      { x: 415, w: 47, label: 'K' },
+      { x: 470, w: 47, label: 'L' },
+      { x: 525, w: 47, label: ';' },
+    ],
+  },
+  {
+    y: 805,
+    h: 47,
+    keys: [
+      { x: 31, w: 75, label: '⇧' },
+      { x: 113, w: 47, label: 'Z' },
+      { x: 168, w: 48, label: 'X' },
+      { x: 223, w: 47, label: 'C' },
+      { x: 278, w: 47, label: 'V' },
+      { x: 333, w: 47, label: 'B' },
+      { x: 388, w: 47, label: 'N' },
+      { x: 442, w: 48, label: 'M' },
+      { x: 498, w: 74, label: '⌫' },
+    ],
+  },
+  {
+    y: 862,
+    h: 47,
+    keys: [
+      { x: 31, w: 75, label: '?123', rx: 20 },
+      { x: 113, w: 47, label: '•' },
+      { x: 168, w: 48, label: '⊕' },
+      { x: 223, w: 157, label: '' },
+      { x: 388, w: 47, label: 'Fn' },
+      { x: 442, w: 48, label: '.' },
+      { x: 498, w: 74, label: '↵', rx: 20 },
+    ],
+  },
+];
+---
+
+<figure class="sketch">
+  <svg
+    class="sketch__svg"
+    viewBox="0 0 712 430"
+    role="img"
+    aria-label={L.aria}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="364" x2="700" y2="364" stroke="var(--line)" stroke-width="0.7" />
+
+      <g transform="translate(22, 20) scale(0.362)">
+        <rect x="2" y="2" width="596" height="945" rx="28" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="4" />
+
+        <path
+          d="M 12 10 L 210 10 L 210 132 A 96 96 0 0 1 12 132 Z"
+          fill="var(--paper-deep)"
+          stroke="var(--ink)"
+          stroke-width="2.8"
+        />
+        <line x1="12" y1="42" x2="210" y2="42" stroke="var(--ink)" stroke-width="2.2" />
+        <line x1="58" y1="10" x2="58" y2="42" stroke="var(--ink)" stroke-width="2.2" />
+        <line x1="164" y1="10" x2="164" y2="42" stroke="var(--ink)" stroke-width="2.2" />
+        <circle cx="111" cy="134" r="94" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="3.4" />
+        <circle cx="111" cy="134" r="82" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 5" />
+        <circle cx="111" cy="134" r="62" stroke="var(--accent)" stroke-width="2.2" />
+        <circle cx="111" cy="134" r="36" stroke="var(--accent)" stroke-width="2.4" />
+        <circle cx="111" cy="134" r="16" fill="var(--accent)" />
+
+        <rect x="0" y="216" width="16" height="118" rx="7" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2.4" />
+        <rect x="0" y="366" width="22" height="122" rx="9" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2.8" />
+        <rect x="0" y="514" width="22" height="102" rx="9" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2.8" />
+        <circle cx="80" cy="566" r="12" fill="var(--accent)" />
+
+        <text
+          x="80"
+          y="428"
+          text-anchor="middle"
+          fill="var(--faint)"
+          font-family="var(--font-mono)"
+          font-size="24"
+          letter-spacing="0.08em"
+          transform="rotate(-90 80 428)"
+        >home</text>
+        <text
+          x="548"
+          y="174"
+          text-anchor="middle"
+          fill="var(--faint)"
+          font-family="var(--font-mono)"
+          font-size="24"
+          letter-spacing="0.06em"
+          transform="rotate(-90 548 174)"
+        >iKKO / MindOne</text>
+
+        <rect x="30" y="660" width="540" height="270" rx="14" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2.6" />
+        <rect
+          x="54"
+          y="690"
+          width="492"
+          height="210"
+          rx="8"
+          stroke="var(--line)"
+          stroke-width="2"
+          stroke-dasharray="8 6"
+        />
+      </g>
+
+      <g transform="translate(262, 20) scale(0.362)">
+        <rect x="2" y="2" width="596" height="945" rx="28" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="4" />
+        <rect x="21" y="15" width="558" height="627" rx="14" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2.6" />
+        <rect x="33" y="27" width="534" height="603" rx="9" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="6 6" />
+
+        <rect
+          x="266"
+          y="602"
+          width="68"
+          height="46"
+          rx="8"
+          fill="var(--paper-raised)"
+          stroke="var(--accent)"
+          stroke-width="3.8"
+          stroke-dasharray="7 5"
+        />
+        <line x1="282" y1="618" x2="318" y2="618" stroke="var(--accent)" stroke-width="2.8" />
+        <line x1="282" y1="631" x2="318" y2="631" stroke="var(--accent)" stroke-width="2.8" />
+
+        {dotsLeft.map((cx) => (
+          <circle cx={cx} cy="663.5" r="3.8" fill="var(--muted)" />
+        ))}
+        {dotsRight.map((cx) => (
+          <circle cx={cx} cy="663.5" r="3.8" fill="var(--muted)" />
+        ))}
+
+        {keyRows.map((row) =>
+          row.keys.map((k) => (
+            <g>
+              <rect
+                x={k.x}
+                y={row.y}
+                width={k.w}
+                height={row.h}
+                rx={k.rx ?? 7}
+                fill="var(--paper)"
+                stroke="var(--ink)"
+                stroke-width="2.2"
+              />
+              {k.label && (
+                <text
+                  x={k.x + k.w / 2}
+                  y={row.y + row.h * 0.65}
+                  text-anchor="middle"
+                  fill="var(--ink-soft)"
+                  font-family="var(--font-mono)"
+                  font-size={k.label.length > 2 ? '16' : '21'}
+                  font-weight="600"
+                >{k.label}</text>
+              )}
+              {k.sup && (
+                <text
+                  x={k.x + k.w - 8}
+                  y={row.y + 16}
+                  text-anchor="end"
+                  fill="var(--faint)"
+                  font-family="var(--font-mono)"
+                  font-size="11"
+                >{k.sup}</text>
+              )}
+            </g>
+          )),
+        )}
+
+        <rect
+          x="262"
+          y="939"
+          width="76"
+          height="16"
+          rx="5"
+          fill="var(--paper-raised)"
+          stroke="var(--muted)"
+          stroke-width="3"
+          stroke-dasharray="6 4"
+        />
+
+        <circle cx="494" cy="947" r="14" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="3.6" />
+        <circle cx="494" cy="947" r="5" fill="var(--accent)" />
+      </g>
+
+      <g stroke="var(--accent)" stroke-width="1">
+        <line x1="384" y1="244" x2="508" y2="244" />
+        <circle cx="384" cy="244" r="2.2" fill="var(--accent)" />
+
+        <polyline points="441,363 492,363 500,350 508,350" />
+        <circle cx="441" cy="363" r="2" fill="var(--accent)" />
+      </g>
+
+      <g stroke="var(--muted)" stroke-width="0.85">
+        <line x1="480" y1="306" x2="508" y2="306" />
+        <circle cx="480" cy="306" r="1.8" fill="var(--muted)" />
+
+        <polyline points="371,366 371,392 508,392" stroke-dasharray="3 2" />
+        <circle cx="371" cy="366" r="1.8" fill="var(--muted)" />
+      </g>
+    </g>
+
+    <g font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.03em">
+      <text x="131" y="312" text-anchor="middle" fill="var(--faint)" font-size="8.6">{L.backModule}</text>
+      <text x="371" y="138" text-anchor="middle" fill="var(--faint)" font-size="9">{L.bay}</text>
+
+      <text x="514" y="241" fill="var(--accent-text)" font-weight="600">{L.plugTitle}</text>
+      <text x="514" y="254" fill="var(--muted)" font-size="8.5">{L.plugSub}</text>
+
+      <text x="514" y="303" fill="var(--ink-soft)">{L.kbdTitle}</text>
+      <text x="514" y="316" fill="var(--faint)" font-size="8.5">{L.kbdSub}</text>
+
+      <text x="514" y="347" fill="var(--accent-text)" font-weight="600">{L.jackTitle}</text>
+      <text x="514" y="360" fill="var(--muted)" font-size="8.5">{L.jackSub}</text>
+
+      <text x="514" y="389" fill="var(--muted)">{L.bottomTitle}</text>
+      <text x="514" y="402" fill="var(--faint)" font-size="8.5">{L.bottomSub}</text>
+
+      <text x="131" y="420" text-anchor="middle" fill="var(--muted)" font-size="8.8">{L.rear}</text>
+      <text x="371" y="420" text-anchor="middle" fill="var(--muted)" font-size="8.8">{L.front}</text>
+    </g>
+  </svg>
+  <figcaption class="sketch__cap">{L.caption}</figcaption>
+</figure>

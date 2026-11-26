@@ -1,0 +1,201 @@
+---
+interface Props {
+  lang?: 'en' | 'ja';
+}
+
+const { lang = 'en' } = Astro.props;
+const L =
+  lang === 'ja'
+    ? {
+        aria: 'iKKO MindOne の三面図：正面（180° 回転カメラ展開時・4.02 型 AMOLED）、背面（50 MP レンズ格納時・フラッシュ・ホーム表示）、右側面（厚さ 8.9 mm・カメラ突出・3 物理ボタン）',
+        front: '正面 · 180° 展開',
+        rear: '背面 · 格納時',
+        side: '側面 · 8.9 mm',
+        cam: '50 MP 回転カメラ',
+        camSub: 'Sony IMX766 · f/1.88 · OIS',
+        screen: '4.02" AMOLED',
+        screenSub: '1080 × 1240 · サファイア',
+        flash: 'LED',
+        vol: '音量',
+        pwr: '電源 / 指紋',
+        home: 'ホーム',
+        w: '72 mm',
+        h: '86 mm',
+        caption: '図 01 — iKKO MindOne 正面・背面・側面三面図（72 × 86 × 8.9 mm）',
+      }
+    : {
+        aria: 'Three-view orthographic technical drawing of the iKKO MindOne: front elevation with 180-degree flipped 50 MP camera and 4.02-inch square AMOLED, rear elevation with folded lens and LED flash, and 8.9 mm side profile with three buttons',
+        front: 'FRONT · 180° FLIP',
+        rear: 'REAR · FOLDED',
+        side: 'SIDE · 8.9 mm',
+        cam: '50 MP 180° flip',
+        camSub: 'IMX766 · f/1.88 · OIS',
+        screen: '4.02" AMOLED',
+        screenSub: '1080 × 1240 · Sapphire',
+        flash: 'LED',
+        vol: 'Volume',
+        pwr: 'Power / FP',
+        home: 'Home',
+        w: '72 mm',
+        h: '86 mm',
+        caption: 'Fig. 01 — iKKO MindOne three-view elevation (72 × 86 × 8.9 mm)',
+      };
+---
+
+<figure class="sketch">
+  <svg
+    class="sketch__svg"
+    viewBox="0 0 620 396"
+    role="img"
+    aria-label={L.aria}
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="16" y1="334" x2="604" y2="334" stroke="var(--line)" stroke-width="0.7" />
+      <line x1="16" y1="104" x2="604" y2="104" stroke="var(--line)" stroke-width="0.65" stroke-dasharray="2 4" />
+
+      <g transform="translate(52, 104) scale(0.56)">
+        <path
+          d="M 226 0 L 226 -58.5 A 56.5 56.5 0 0 1 339 -58.5 L 339 0 Z"
+          fill="var(--paper-raised)"
+          stroke="var(--accent)"
+          stroke-width="2.4"
+        />
+        <circle cx="282.5" cy="-58.5" r="56.5" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="2.4" />
+        <circle cx="282.5" cy="-58.5" r="50.5" stroke="var(--accent)" stroke-width="1.35" stroke-dasharray="3 3" />
+        <circle cx="282.5" cy="-58.5" r="40" stroke="var(--accent)" stroke-width="1.4" />
+        <circle cx="282.5" cy="-58.5" r="24" stroke="var(--accent)" stroke-width="1.7" />
+        <circle cx="282.5" cy="-58.5" r="14" stroke="var(--accent)" stroke-width="1.3" />
+        <circle cx="282.5" cy="-58.5" r="6" fill="var(--accent)" />
+
+        <path
+          d="M 190 -24 C 190 -66, 206 -96, 232 -112"
+          stroke="var(--accent)"
+          stroke-width="1.6"
+          stroke-dasharray="5 4"
+        />
+        <path d="M 224 -113 L 233 -112 L 229 -104" stroke="var(--accent)" stroke-width="1.6" />
+
+        <rect x="0" y="0" width="340" height="411" rx="11" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="2.7" />
+        <rect x="4" y="3" width="332" height="404" rx="9" stroke="var(--ink)" stroke-width="1.2" />
+        <rect x="9" y="13" width="322" height="376" rx="5" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="1.6" />
+
+        <line x1="146" y1="6.5" x2="194" y2="6.5" stroke="var(--muted)" stroke-width="2" />
+        <line x1="9" y1="201" x2="331" y2="201" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="5 6" />
+        <line x1="170" y1="13" x2="170" y2="389" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="5 6" />
+        <circle cx="170" cy="201" r="24" stroke="var(--line)" stroke-width="1.2" />
+      </g>
+
+      <g transform="translate(278, 104) scale(0.56)">
+        <rect x="0" y="0" width="340" height="410" rx="11" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="2.7" />
+
+        <line x1="0" y1="66" x2="6" y2="66" stroke="var(--line)" stroke-width="2" />
+        <line x1="334" y1="66" x2="340" y2="66" stroke="var(--line)" stroke-width="2" />
+        <line x1="0" y1="344" x2="6" y2="344" stroke="var(--line)" stroke-width="2" />
+        <line x1="334" y1="344" x2="340" y2="344" stroke="var(--line)" stroke-width="2" />
+        <line x1="255" y1="0" x2="255" y2="6" stroke="var(--line)" stroke-width="2" />
+        <line x1="56" y1="404" x2="56" y2="410" stroke="var(--line)" stroke-width="2" />
+
+        <path
+          d="M 0 11 A 11 11 0 0 1 11 0 L 113 0 L 113 78.5 A 56.5 56.5 0 1 1 0 78.5 Z"
+          fill="var(--paper-deep)"
+          stroke="var(--ink)"
+          stroke-width="2.4"
+        />
+        <line x1="0" y1="22" x2="113" y2="22" stroke="var(--ink)" stroke-width="1.6" />
+        <line x1="27" y1="0" x2="27" y2="22" stroke="var(--ink)" stroke-width="1.6" />
+        <line x1="86" y1="0" x2="86" y2="22" stroke="var(--ink)" stroke-width="1.6" />
+        <circle cx="56.5" cy="78.5" r="56.5" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="2.4" />
+        <circle cx="56.5" cy="78.5" r="50.5" stroke="var(--accent)" stroke-width="1.35" stroke-dasharray="3 3" />
+        <circle cx="56.5" cy="78.5" r="39" stroke="var(--accent)" stroke-width="1.4" />
+        <circle cx="56.5" cy="78.5" r="23" stroke="var(--accent)" stroke-width="1.7" />
+        <circle cx="56.5" cy="78.5" r="13.5" stroke="var(--accent)" stroke-width="1.3" />
+        <circle cx="56.5" cy="78.5" r="6" fill="var(--accent)" />
+
+        <rect x="131" y="25" width="9" height="42" rx="4.5" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="1.6" />
+        <circle cx="27" cy="369" r="7.2" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.4" />
+
+        <text
+          x="27"
+          y="302"
+          text-anchor="middle"
+          fill="var(--faint)"
+          font-family="var(--font-mono)"
+          font-size="16"
+          letter-spacing="0.08em"
+          transform="rotate(-90 27 302)"
+        >home</text>
+        <text
+          x="312"
+          y="124"
+          text-anchor="middle"
+          fill="var(--faint)"
+          font-family="var(--font-mono)"
+          font-size="15"
+          letter-spacing="0.06em"
+          transform="rotate(-90 312 124)"
+        >iKKO / MindOne</text>
+      </g>
+
+      <g transform="translate(502, 104) scale(0.56)">
+        <rect x="0" y="0" width="33" height="410" rx="5.5" fill="var(--paper-raised)" stroke="var(--ink)" stroke-width="2.7" />
+        <path
+          d="M 33 2 L 42 2 L 42 27 L 63 27 L 63 140 L 33 140"
+          fill="var(--paper-deep)"
+          stroke="var(--accent)"
+          stroke-width="2.4"
+        />
+        <line x1="42" y1="27" x2="42" y2="140" stroke="var(--accent)" stroke-width="1.5" />
+        <line x1="57" y1="27" x2="57" y2="140" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3" />
+
+        <rect x="11" y="125" width="11" height="84" rx="5.5" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="1.7" />
+        <rect x="10.5" y="235" width="12" height="74" rx="6" fill="var(--paper-raised)" stroke="var(--accent)" stroke-width="2.1" />
+        <rect x="11" y="331" width="11" height="61" rx="5.5" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="1.7" />
+      </g>
+
+      <g stroke="var(--muted)" stroke-width="0.75">
+        <line x1="52" y1="348" x2="242.4" y2="348" />
+        <line x1="52" y1="342" x2="52" y2="354" />
+        <line x1="242.4" y1="342" x2="242.4" y2="354" />
+
+        <line x1="34" y1="104" x2="34" y2="334" />
+        <line x1="28" y1="104" x2="40" y2="104" />
+        <line x1="28" y1="334" x2="40" y2="334" />
+      </g>
+
+      <g stroke="var(--accent)" stroke-width="0.85">
+        <line x1="242" y1="54" x2="288" y2="54" />
+        <circle cx="242" cy="54" r="1.8" fill="var(--accent)" />
+        <line x1="518" y1="256" x2="546" y2="256" />
+        <circle cx="518" cy="256" r="1.8" fill="var(--accent)" />
+      </g>
+
+      <g stroke="var(--muted)" stroke-width="0.8">
+        <line x1="518" y1="198" x2="546" y2="198" />
+        <circle cx="518" cy="198" r="1.6" fill="var(--muted)" />
+        <line x1="518" y1="306" x2="546" y2="306" />
+        <circle cx="518" cy="306" r="1.6" fill="var(--muted)" />
+      </g>
+    </g>
+
+    <g font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.04em">
+      <text x="147" y="382" text-anchor="middle" fill="var(--muted)">{L.front}</text>
+      <text x="373" y="382" text-anchor="middle" fill="var(--muted)">{L.rear}</text>
+      <text x="512" y="382" text-anchor="middle" fill="var(--muted)">{L.side}</text>
+
+      <text x="294" y="51" fill="var(--accent-text)" font-weight="600">{L.cam}</text>
+      <text x="294" y="64" fill="var(--muted)" font-size="8.6">{L.camSub}</text>
+
+      <text x="147" y="213" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">{L.screen}</text>
+      <text x="147" y="226" text-anchor="middle" fill="var(--faint)" font-size="8.4">{L.screenSub}</text>
+
+      <text x="550" y="201" fill="var(--muted)" font-size="8.8">{L.vol}</text>
+      <text x="550" y="259" fill="var(--accent-text)" font-size="8.8">{L.pwr}</text>
+      <text x="550" y="309" fill="var(--muted)" font-size="8.8">{L.home}</text>
+
+      <text x="147" y="362" text-anchor="middle" fill="var(--muted)" font-size="9">{L.w}</text>
+      <text x="22" y="219" text-anchor="middle" fill="var(--muted)" font-size="9" transform="rotate(-90 22 219)">{L.h}</text>
+    </g>
+  </svg>
+  <figcaption class="sketch__cap">{L.caption}</figcaption>
+</figure>

@@ -34,6 +34,7 @@ const T =
         colophon: '見出しは Didot、本文は OS の書体。JavaScript のバンドルなし。',
         kernel: 'カーネル',
         deviceTree: 'デバイスツリー',
+        snapCase: 'Snap ケース',
       }
     : {
         about: 'About',
@@ -51,6 +52,7 @@ const T =
         colophon: 'Set in Didot and the system sans. No bundled JavaScript.',
         kernel: 'Kernel',
         deviceTree: 'Device tree',
+        snapCase: 'Snap Case',
       };
 const fullTitle = title.startsWith('Nonbiri') ? title : `${title} · Nonbiri`;
 
@@ -186,7 +188,7 @@ const LANGS = [
               {lang === 'ja' ? (app.data.ja?.name ?? app.data.name) : app.data.name}
             </a>
           ))}
-          <a href={`${root}/mindone`} aria-current={path.endsWith('/mindone') ? 'page' : undefined}>
+          <a href={`${root}/mindone`} aria-current={path === `${root}/mindone` || path.startsWith(`${root}/mindone/`) ? 'page' : undefined}>
             MindOne
           </a>
           <a href={`${root}/about`} aria-current={path === `${root}/about` ? 'page' : undefined}>{T.about}</a>
@@ -215,6 +217,7 @@ const LANGS = [
           <h2>MindOne</h2>
           <ul>
             <li><a href={`${root}/mindone`}>{T.overview}</a></li>
+            <li><a href={`${root}/mindone/case`}>{T.snapCase}</a></li>
             <li><a href="https://github.com/iasnezhkov/android_kernel_ikko_mindone">{T.kernel}</a></li>
             <li><a href="https://github.com/iasnezhkov/android_device_ikko_mindone">{T.deviceTree}</a></li>
           </ul>

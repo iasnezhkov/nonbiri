@@ -1,0 +1,334 @@
+---
+import Fresh from '../../layouts/Fresh.astro';
+import Liability from '../../components/Liability.astro';
+import SnapCaseSketch from '../../components/SnapCaseSketch.astro';
+import {
+  browserMatrix,
+  caseInfo,
+  caseLicense,
+  caseLinks,
+  caseOverview,
+  comparison,
+  hardwareBlocks,
+  powerOptimizations,
+  sdkCrates,
+  updated,
+} from '../../data/snapcase.ts';
+
+const updatedOn = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(updated);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: caseInfo.name,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Android, WebUSB',
+  description: caseInfo.blurb,
+  url: new URL('/mindone/case', Astro.site).href,
+  inLanguage: 'en',
+  dateModified: updated.toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Ilia Snezhkov', url: 'https://nonbiri.dev/about' },
+};
+---
+
+<Fresh
+  title="Snap Case & Kumi — Custom firmware and WebUSB configurator"
+  description={caseInfo.blurb}
+  alternate="/ja/mindone/case"
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <script src="/kumi-web.js" defer></script>
+
+  <div class="page">
+    <section class="opener opener--compact">
+      <div class="opener__field"></div>
+
+      <div class="opener__type">
+        <p class="micro micro--accent">
+          <a class="link" href="/mindone">iKKO MindOne</a> · Snap Keyboard &amp; DAC Case
+        </p>
+        <h1 class="mag-1 mt-md">Kumi</h1>
+        <p class="mag-3 mt-lg">{caseInfo.tagline}</p>
+        <p class="read mt-xl">{caseInfo.summary}</p>
+        <ul class="tags mt-xl">
+          <li><a class="link" href={caseLinks.latestRelease}>Download Kumi 1.0.1 (APK &amp; firmware)</a></li>
+          <li><a class="link" href={caseLinks.repo}>GitHub repository</a></li>
+        </ul>
+        <p class="micro mt-xl">
+          <span>Released · updated </span>
+          <time datetime={updated.toISOString()}>{updatedOn}</time>
+        </p>
+      </div>
+
+      <div class="opener__art opener__art--sketch">
+        <SnapCaseSketch lang="en" />
+      </div>
+
+      <div class="opener__strip">
+        <ul class="ship ship--row">
+          {caseOverview.map((item) => (
+            <li>
+              <p class="ship__name">{item.title}</p>
+              <p class="note mt-sm">{item.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="statement statement--soft">
+    <div class="page">
+      <p class="micro">Documented from the silicon up</p>
+      <p class="statement__t mt-lg">{caseInfo.statementTitle}</p>
+      <p class="note mt-xl">{caseInfo.statement}</p>
+    </div>
+  </section>
+
+  <div class="page">
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro">Hardware layout &amp; ports</p>
+        <h2 class="mag-2 mt-md">Two USB-C ports, one data path</h2>
+        <p class="read mt-lg">
+          When the case is snapped onto a MindOne phone, data and audio flow through the upper phone connector automatically.
+        </p>
+      </div>
+      <div class="col-d">
+        <div class="cfg__callout">
+          <p class="micro micro--accent">Connecting to a computer</p>
+          <p class="note mt-sm">
+            The case’s <strong>bottom USB-C port is charging-only</strong> — it does not connect to the SPV5048 controller.
+            To talk to the case from a Mac, Windows or Linux PC, attach a female-to-male USB-C adapter or a USB hub to the{' '}
+            <strong>phone-facing USB-C plug</strong> (the connector that normally inserts into the MindOne).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="configurator">
+      <p class="micro micro--accent">Browser WebUSB configurator</p>
+      <h2 class="mag-2 mt-md">Configure Kumi in the browser</h2>
+      <p class="read mt-lg">
+        Once Kumi firmware is on your case, Chromium browsers on both desktop and Android can configure sound, research EQ presets, headphone impedance and key setups directly over WebUSB — no drivers, no root.
+      </p>
+
+      <div class="cfg mt-xl" data-kumi-web>
+        <div class="cfg__bar">
+          <p class="cfg__status" data-cfg-status>Not connected — plug in a Kumi case or open Demo preview.</p>
+          <div class="cfg__actions">
+            <button type="button" class="cfg__btn cfg__btn--primary" data-cfg-connect>Connect Kumi case</button>
+            <button type="button" class="cfg__btn" data-cfg-demo>Try demo preview</button>
+            <button type="button" class="cfg__btn" data-cfg-refresh hidden>Refresh</button>
+            <button type="button" class="cfg__btn cfg__btn--primary" data-cfg-save hidden>Save to flash</button>
+            <button type="button" class="cfg__btn" data-cfg-disconnect hidden>Disconnect</button>
+          </div>
+        </div>
+        <p class="cfg__msg" data-cfg-msg role="status" aria-live="polite"></p>
+
+        <div class="cfg__panel" data-cfg-panel hidden>
+          <div class="cfg__grid">
+            <div class="cfg__group">
+              <p class="micro">Connected case</p>
+              <dl class="spec mt-md" data-cfg-meta></dl>
+            </div>
+
+            <div class="cfg__group">
+              <p class="micro">Sound &amp; headphone output</p>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-filter">Sound character (DAC filter)</label>
+                <select id="cfg-filter" class="cfg__select" data-cfg-filter>
+                  <option value="0">Fast, low latency</option>
+                  <option value="1">Fast, phase compensated</option>
+                  <option value="2">Slow, low latency</option>
+                  <option value="3">Slow, phase compensated</option>
+                  <option value="4">Non-oversampling (NOS)</option>
+                </select>
+              </div>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-classh">Headphone power (Class-H)</label>
+                <select id="cfg-classh" class="cfg__select" data-cfg-classh>
+                  <option value="0">Auto (Adaptive HV)</option>
+                  <option value="1">Battery saver (Low-power LV)</option>
+                  <option value="2">High power (Fixed HV)</option>
+                </select>
+              </div>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-crossfeed">Spatial sound (Crossfeed)</label>
+                <select id="cfg-crossfeed" class="cfg__select" data-cfg-crossfeed>
+                  <option value="0">Off</option>
+                  <option value="1">Subtle</option>
+                  <option value="2">Natural</option>
+                  <option value="3">Strong</option>
+                </select>
+              </div>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-limit">Volume limit: <span data-cfg-limit-val>0 dB</span></label>
+                <input id="cfg-limit" class="cfg__range" type="range" min="-60" max="0" step="1" value="0" data-cfg-limit />
+              </div>
+              <div class="cfg__checks mt-md">
+                <label class="cfg__check"><input type="checkbox" data-cfg-loudness /> Dynamic loudness (ISO 226)</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-limiter /> Peak protection (soft limiter)</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-mono /> Mono audio</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-swap /> Swap L / R channels</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-lineout /> Line-Out (fixed max level)</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-stay-awake /> Stay awake while USB is active (WFI soft-sleep)</label>
+              </div>
+              <div class="cfg__actions mt-md">
+                <button type="button" class="cfg__btn" data-cfg-imp>Check headphones</button>
+                <span class="note" data-cfg-imp-val>—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg__group mt-xl">
+            <div class="cfg__bar">
+              <p class="micro">Research-backed EQ presets (10-band RV32F)</p>
+              <button type="button" class="cfg__chip" data-cfg-eq-off>EQ off</button>
+            </div>
+            <div class="cfg__chips mt-md" data-cfg-eq-presets></div>
+            <p class="note mt-md" data-cfg-eq-desc></p>
+          </div>
+
+          <div class="cfg__group mt-xl">
+            <p class="micro">Quick keyboard setups (stored inside the case)</p>
+            <div class="cfg__chips mt-md">
+              <button type="button" class="cfg__chip" data-cfg-key="caps">Caps → Tap Esc / Hold Ctrl</button>
+              <button type="button" class="cfg__chip" data-cfg-key="space">Space → Tap Space / Hold L2</button>
+              <button type="button" class="cfg__chip" data-cfg-key="shift">Sticky Left Shift</button>
+              <button type="button" class="cfg__chip" data-cfg-key="jk_esc">Combo J + K → Esc</button>
+              <button type="button" class="cfg__chip" data-cfg-key="df_caps">Combo D + F → Caps Word</button>
+              <button type="button" class="cfg__chip" data-cfg-key="clear">Restore all keys</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="matrix mt-2xl">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Environment</th>
+            <th>How it works</th>
+          </tr>
+        </thead>
+        <tbody>
+          {browserMatrix.map((row) => (
+            <tr data-state={row.state}>
+              <td class="matrix__mark" aria-hidden="true">{row.mark}</td>
+              <th>{row.env}</th>
+              <td class="matrix__note">{row.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="spread">
+      <p class="micro">Power efficiency &amp; firmware architecture</p>
+      <h2 class="mag-2 mt-md">Engineered for battery life and safety</h2>
+      <div class="entries mt-2xl">
+        {powerOptimizations.map((item, index) => (
+          <article class="entry">
+            <div class="entry__n">{String(index + 1).padStart(2, '0')}</div>
+            <div class="entry__t">
+              <h3 class="mag-3">{item.name}</h3>
+              <p class="micro mt-sm">{item.scale}</p>
+            </div>
+            <p class="entry__b note">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="spread">
+      <p class="micro">Why switch from factory firmware</p>
+      <h2 class="mag-2 mt-md">Stock vs Kumi</h2>
+      <table class="matrix matrix--compare mt-xl">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Stock firmware</th>
+            <th>Kumi firmware</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map((row) => (
+            <tr data-state="works">
+              <th>{row.feature}</th>
+              <td class="matrix__note" data-label="Stock firmware">{row.stock}</td>
+              <td class="matrix__note" data-label="Kumi firmware">{row.kumi}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro">How the hardware works</p>
+        <h2 class="mag-2 mt-md">Inside the Snap Case</h2>
+        <p class="read mt-lg">
+          Everything we have measured on the SpaceTouch SPV5048 board is documented openly — memory windows, I2C DAC registers, flash layout, boot ROM service protocol, and the UART link to the keyboard MCU — so anyone can write their own firmware or companion app.
+        </p>
+        <p class="note mt-lg">
+          Remaining open hardware questions are documented honestly too: the separate keyboard matrix MCU’s internal firmware and the 500 mAh charger chip’s I2C/fuel-gauge bus have not been identified yet, so battery percentage stays reported as unavailable rather than guessed.
+        </p>
+      </div>
+      <div class="col-d">
+        <dl class="spec mt-lg">
+          {hardwareBlocks.map((block) => (
+            <div class="spec__row">
+              <dt>{block.label}</dt>
+              <dd>{block.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="spread">
+      <p class="micro">SDK &amp; building your own apps</p>
+      <h2 class="mag-2 mt-md">Shared crates, zero duplication</h2>
+      <div class="entries mt-2xl">
+        {sdkCrates.map((item, index) => (
+          <article class="entry">
+            <div class="entry__n">{String(index + 1).padStart(2, '0')}</div>
+            <div class="entry__t">
+              <h3 class="mag-3">{item.name}</h3>
+              <p class="micro mt-sm">{item.scale}</p>
+            </div>
+            <p class="entry__b note">{item.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class="note mt-2xl">
+        Every host tool — the Android companion app, the desktop <code>kumi</code> CLI, the Unicorn emulator suite, and this browser configurator — speaks the same versioned <code>postcard-rpc</code> schema defined once in <code>kumi-icd</code>. Source code and signed releases are live at{' '}
+        <a class="link" href={caseLinks.repo}>github.com/iasnezhkov/kumi</a>.
+      </p>
+    </section>
+
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro micro--accent">License &amp; collaboration</p>
+        <h2 class="mag-2 mt-md">Non-commercial license</h2>
+        <p class="read mt-lg">{caseLicense.summary}</p>
+      </div>
+      <div class="col-d">
+        <p class="micro">Commercial use &amp; inquiries</p>
+        <p class="note mt-lg">{caseLicense.collaboration}</p>
+        <ul class="tags mt-xl">
+          <li><a class="link" href={`mailto:${caseLicense.email}`}>{caseLicense.email}</a></li>
+          <li><a class="link" href="/about">About &amp; contacts</a></li>
+          <li><a class="link" href={caseLicense.url}>{caseLicense.name}</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <Liability tight />
+  </div>
+</Fresh>

@@ -63,9 +63,20 @@ to adding them, is in preparation; the source code is already on GitHub as two
 repositories, the device tree and the kernel. Independent and unofficial, with no
 connection to iKKO, MediaTek or the LineageOS project.
 
+## Kumi (Snap Case) — /mindone/case
+
+Source-available no_std Rust firmware, verified Ed25519 A/B bootloader, open postcard-rpc
+protocol, desktop CLI, browser WebUSB configurator, and no-root Android companion app
+(with offline physical-keyboard autocomplete Strip IME) for the iKKO MindOne Snap
+keyboard & CS43198 DAC case. Supports asynchronous UAC2 audio up to 384 kHz and DSD256,
+10-band RV32F parametric EQ with 16 presets, ISO 226 dynamic loudness, crossfeed,
+impedance check, 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK-style key layers,
+and bit-for-bit return to stock. Published at https://github.com/iasnezhkov/kumi under
+PolyForm-Noncommercial-1.0.0.
+
 ## Ilia Snezhkov — /about, /cv
 
-Senior software engineer, backend and platform, specialising in application security.
+Lead software engineer, backend and platform, specialising in application security.
 Seven years of Python across startups, a high-traffic consumer product, a bank and a
 telecom group. Has built a company-wide application-security platform from scratch at
 two companies and led the technical side of both. Current work covers scanners in
@@ -80,6 +91,7 @@ driven by exploitation signals, and automated remediation. Contact: iasnezhkov@n
 - [About](https://nonbiri.dev/about): short professional read
 - [CV](https://nonbiri.dev/cv): full record, also at /cv.pdf
 - [MindOne](https://nonbiri.dev/mindone): the kernel and device tree, what runs on them and what does not
+- [Snap Case & Kumi](https://nonbiri.dev/mindone/case): custom Rust firmware, Android app, WebUSB configurator and SDK
 - [Japanese edition](https://nonbiri.dev/ja): every page above, translated
 
 ## Optional

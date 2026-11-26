@@ -1,6 +1,7 @@
 ---
 import Fresh from '../../layouts/Fresh.astro';
 import Liability from '../../components/Liability.astro';
+import MindOneSketch from '../../components/MindOneSketch.astro';
 import {
   built,
   copy,
@@ -40,7 +41,7 @@ const schema = {
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
   <div class="page">
-    <section class="opener">
+    <section class="opener opener--compact">
       <div class="opener__field"></div>
 
       <div class="opener__type">
@@ -54,9 +55,12 @@ const schema = {
         </p>
       </div>
 
-      <div class="opener__aside">
-        <p class="micro">いまの状況</p>
-        <ul class="ship mt-lg">
+      <div class="opener__art opener__art--sketch">
+        <MindOneSketch lang="ja" />
+      </div>
+
+      <div class="opener__strip">
+        <ul class="ship ship--row">
           {overview.map((item) => (
             <li>
               <p class="ship__name">{item.ja.title}</p>
@@ -117,6 +121,30 @@ const schema = {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro micro--accent">専用アクセサリ · Kumi ファームウェア</p>
+        <h2 class="mag-2 mt-md">Snap キーボード＆DAC ケース</h2>
+        <p class="read mt-lg">
+          Snap ケース向けのソース公開 Rust ファームウェア：384 kHz / DSD256、10 バンド EQ、ケース内キーレイヤー、ブラウザ WebUSB 設定ツール、ハードウェア SDK。いつでも純正へ戻せます。
+        </p>
+        <p class="mt-xl">
+          <a class="link" href="/ja/mindone/case">Snap ケース・WebUSB ツール・SDK を見る →</a>
+        </p>
+      </div>
+      <div class="col-d">
+        <p class="micro">主な機能</p>
+        <ul class="tags mt-lg">
+          <li>CS43198 DAC · 384 kHz</li>
+          <li>10 バンドパラメトリック EQ</li>
+          <li>4 レイヤー＆マクロ</li>
+          <li>A/B デュアルスロット</li>
+          <li>WebUSB 設定ツール</li>
+          <li>Rust SDK</li>
+        </ul>
       </div>
     </section>
 

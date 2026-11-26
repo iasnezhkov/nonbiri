@@ -90,6 +90,9 @@ const jsonLd = {
         {cvProjects.map((project) => (
           <section class="cv__role">
             <h3 class="cv__role-title">{project.ja.name}</h3>
+            {project.repoHref && project.reposLabel && (
+              <p class="cv__role-meta"><a href={project.repoHref}>{project.reposLabel}</a></p>
+            )}
             <p class="cv__role-summary">{project.ja.summary}</p>
             <p class="cv__tech">{project.tech.join(' · ')}</p>
           </section>

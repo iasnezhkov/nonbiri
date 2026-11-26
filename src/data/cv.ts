@@ -37,7 +37,7 @@ export function isTranslated(role: Role): role is TranslatedRole {
 
 export const profile = {
   name: 'Ilia Snezhkov',
-  headline: 'Senior Software Engineer — Backend & Platform',
+  headline: 'Lead Software Engineer — Backend & Platform',
   specialisation: 'Application Security',
   email: 'iasnezhkov@nonbiri.dev',
   links: {
@@ -48,7 +48,7 @@ export const profile = {
   summary: `Software engineer with seven years of professional Python across backend and platform work — startups, high-traffic consumer products, regulated fintech and telecom — specialising in application security. Builds the platforms and automation that put security scanning, triage and remediation inside the CI/CD pipelines teams already use. Has built an application-security platform from scratch at two companies, leading the technical side of both.`,
   ja: {
     name: 'イリヤ・スネシコフ',
-    headline: 'シニアソフトウェアエンジニア — バックエンド・プラットフォーム',
+    headline: 'リードソフトウェアエンジニア — バックエンド・プラットフォーム',
     specialisation: 'アプリケーションセキュリティ',
     summary: `バックエンドとプラットフォームの領域で 7年間 Python を用いて開発してきたソフトウェアエンジニアです。スタートアップ、大規模トラフィックのコンシューマ向け製品、規制の厳しい金融、通信と経験し、アプリケーションセキュリティを専門としています。セキュリティのスキャン・トリアージ・修正を、開発チームがすでに使っている CI/CD パイプラインの中に組み込むためのプラットフォームと自動化を構築してきました。2社でアプリケーションセキュリティ基盤をゼロから立ち上げ、いずれも技術面を主導しています。`,
   },
@@ -59,7 +59,7 @@ export const experience: readonly Role[] = [
     company: 'MTS Web Services',
     context:
       "The technology arm of MTS, one of Russia’s largest telecom groups — public cloud, data, AI and developer platforms for enterprise customers and for the group’s own engineering organisation.",
-    title: 'Senior Software Engineer',
+    title: 'Lead Software Engineer',
     scope: 'Company-wide Application Security Platform',
     featured: true,
     from: 'Apr 2024',
@@ -92,7 +92,7 @@ export const experience: readonly Role[] = [
       'TypeScript',
     ],
     ja: {
-      title: 'シニアソフトウェアエンジニア',
+      title: 'リードソフトウェアエンジニア',
       scope: '全社アプリケーションセキュリティ基盤',
       context:
         'ロシア最大級の通信グループ MTS の技術部門。法人顧客およびグループ自身のエンジニアリング組織に向けて、パブリッククラウド、データ、AI、開発者向けプラットフォームを提供しています。',
@@ -371,11 +371,40 @@ export const projects = [
   },
 ] as const;
 
-const CV_PROJECT_ORDER: readonly string[] = ['Gokaku', 'Suji'];
+export interface CvProject {
+  name: string;
+  href: string;
+  repoHref?: string;
+  reposLabel?: string;
+  summary: string;
+  tech: readonly string[];
+  ja: {
+    name: string;
+    href: string;
+    summary: string;
+  };
+}
 
-export const cvProjects = [...projects].sort(
-  (a, b) => CV_PROJECT_ORDER.indexOf(a.name) - CV_PROJECT_ORDER.indexOf(b.name),
-);
+export const kumiCaseProject: CvProject = {
+  name: 'Kumi — custom Rust firmware and Android app for the iKKO Snap Case',
+  href: '/mindone/case',
+  repoHref: 'https://github.com/iasnezhkov/kumi',
+  reposLabel: 'github.com/iasnezhkov/kumi',
+  summary:
+    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard and CS43198 Hi-Fi DAC accessory case with source-available no_std Rust firmware and a verified Ed25519 A/B bootloader with automatic rollback. Implements asynchronous UAC2 audio up to 384 kHz / DSD256, 10-band RV32F parametric EQ, 4-tier DVFS with ~99.5% WFI idle sleep, an in-case multi-layer keyboard engine, a versioned postcard-rpc protocol, a Unicorn-based host emulator suite, a WebUSB configurator, and a no-root Android companion app with an offline physical-keyboard autocomplete IME.',
+  tech: ['Rust (no_std)', 'RISC-V', 'Embassy USB', 'UAC2 / DSP', 'Kotlin', 'Jetpack Compose', 'JNI', 'WebUSB', 'Unicorn'],
+  ja: {
+    name: 'Kumi — iKKO Snap ケース向けカスタム Rust ファームウェアと Android アプリ',
+    href: '/ja/mindone/case',
+    summary:
+      'RISC-V（SPV5048）搭載のキーボード＆CS43198 Hi-Fi DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと自動ロールバック付き Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、10 バンド RV32F EQ、4 段階 DVFS と約 99.5% の WFI 待機、ケース内多層キーボードエンジン、postcard-rpc プロトコル、Unicorn エミュレータ基盤、WebUSB 設定ツール、そしてオフライン予測変換 IME を備えた root 不要の Android アプリまで一貫して構築しています。',
+  },
+};
+
+export const cvProjects: readonly CvProject[] = [
+  kumiCaseProject,
+  projects.find((project) => project.name === 'Gokaku')!,
+];
 
 /**
  * Not an app, so not in `projects`: no store listing, and the two-apps copy on

@@ -1,0 +1,334 @@
+---
+import Fresh from '../../../layouts/Fresh.astro';
+import Liability from '../../../components/Liability.astro';
+import SnapCaseSketch from '../../../components/SnapCaseSketch.astro';
+import {
+  browserMatrix,
+  caseInfo,
+  caseLicense,
+  caseLinks,
+  caseOverview,
+  comparison,
+  hardwareBlocks,
+  powerOptimizations,
+  sdkCrates,
+  updated,
+} from '../../../data/snapcase.ts';
+
+const updatedOn = new Intl.DateTimeFormat('ja-JP', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(updated);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: caseInfo.name,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Android, WebUSB',
+  description: caseInfo.ja.blurb,
+  url: new URL('/ja/mindone/case', Astro.site).href,
+  inLanguage: 'ja',
+  dateModified: updated.toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Ilia Snezhkov', url: 'https://nonbiri.dev/about' },
+};
+---
+
+<Fresh
+  title="Snap ケースと Kumi — カスタムファームウェアと WebUSB 設定"
+  description={caseInfo.ja.blurb}
+  lang="ja"
+  alternate="/mindone/case"
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <script src="/kumi-web.js" defer></script>
+
+  <div class="page">
+    <section class="opener opener--compact">
+      <div class="opener__field"></div>
+
+      <div class="opener__type">
+        <p class="micro micro--accent">
+          <a class="link" href="/ja/mindone">iKKO MindOne</a> · Snap キーボード＆DAC ケース
+        </p>
+        <h1 class="mag-1 mt-md">Kumi</h1>
+        <p class="mag-3 mt-lg">{caseInfo.ja.tagline}</p>
+        <p class="read mt-xl">{caseInfo.ja.summary}</p>
+        <ul class="tags mt-xl">
+          <li><a class="link" href={caseLinks.latestRelease}>Kumi 1.0.1 をダウンロード（APK・ファームウェア）</a></li>
+          <li><a class="link" href={caseLinks.repo}>GitHub リポジトリ</a></li>
+        </ul>
+        <p class="micro mt-xl">
+          <span>公開中 · 更新 </span>
+          <time datetime={updated.toISOString()}>{updatedOn}</time>
+        </p>
+      </div>
+
+      <div class="opener__art opener__art--sketch">
+        <SnapCaseSketch lang="ja" />
+      </div>
+
+      <div class="opener__strip">
+        <ul class="ship ship--row">
+          {caseOverview.map((item) => (
+            <li>
+              <p class="ship__name">{item.ja.title}</p>
+              <p class="note mt-sm">{item.ja.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="statement statement--soft">
+    <div class="page">
+      <p class="micro">ハードウェアから公開設計</p>
+      <p class="statement__t mt-lg">{caseInfo.ja.statementTitle}</p>
+      <p class="note mt-xl">{caseInfo.ja.statement}</p>
+    </div>
+  </section>
+
+  <div class="page">
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro">ハードウェア構成と端子</p>
+        <h2 class="mag-2 mt-md">2 つの USB-C、データ通信は上部のプラグのみ</h2>
+        <p class="read mt-lg">
+          MindOne 本体に装着すれば、そのまま上部のプラグ経由でキーボードと音声が接続されます。
+        </p>
+      </div>
+      <div class="col-d">
+        <div class="cfg__callout">
+          <p class="micro micro--accent">PC と接続するときの注意</p>
+          <p class="note mt-sm">
+            ケース<strong>底面の USB-C ポートは充電専用</strong>で、SPV5048 とはデータ接続されません。
+            Mac や PC から接続するときは、普段 MindOne 本体に挿す<strong>上部の電話側 USB-C プラグ</strong>に、USB-C メス変換アダプタや USB ハブをつないでください。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread" id="configurator">
+      <p class="micro micro--accent">WebUSB 設定ツール</p>
+      <h2 class="mag-2 mt-md">ブラウザからそのまま設定</h2>
+      <p class="read mt-lg">
+        Kumi ファームウェア導入済みのケースなら、PC でも MindOne 本体の Chrome でも WebUSB で音質・EQ プリセット・インピーダンス計測・キー設定を直接行えます（ドライバ・root 不要）。
+      </p>
+
+      <div class="cfg mt-xl" data-kumi-web>
+        <div class="cfg__bar">
+          <p class="cfg__status" data-cfg-status>未接続 — ケースを接続するか、デモ表示を試してください。</p>
+          <div class="cfg__actions">
+            <button type="button" class="cfg__btn cfg__btn--primary" data-cfg-connect>USB ケースを接続</button>
+            <button type="button" class="cfg__btn" data-cfg-demo>デモ表示</button>
+            <button type="button" class="cfg__btn" data-cfg-refresh hidden>再読込</button>
+            <button type="button" class="cfg__btn cfg__btn--primary" data-cfg-save hidden>フラッシュに保存</button>
+            <button type="button" class="cfg__btn" data-cfg-disconnect hidden>切断</button>
+          </div>
+        </div>
+        <p class="cfg__msg" data-cfg-msg role="status" aria-live="polite"></p>
+
+        <div class="cfg__panel" data-cfg-panel hidden>
+          <div class="cfg__grid">
+            <div class="cfg__group">
+              <p class="micro">接続中のケース</p>
+              <dl class="spec mt-md" data-cfg-meta></dl>
+            </div>
+
+            <div class="cfg__group">
+              <p class="micro">サウンドとヘッドホン出力</p>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-filter-ja">サウンド特性（DAC フィルタ）</label>
+                <select id="cfg-filter-ja" class="cfg__select" data-cfg-filter>
+                  <option value="0">Fast・低遅延</option>
+                  <option value="1">Fast・位相補正</option>
+                  <option value="2">Slow・低遅延</option>
+                  <option value="3">Slow・位相補正</option>
+                  <option value="4">NOS（オーバーサンプリングなし）</option>
+                </select>
+              </div>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-classh-ja">ヘッドホン出力電力（Class-H）</label>
+                <select id="cfg-classh-ja" class="cfg__select" data-cfg-classh>
+                  <option value="0">自動（Adaptive HV）</option>
+                  <option value="1">省電力（Low-power LV）</option>
+                  <option value="2">高出力（Fixed HV）</option>
+                </select>
+              </div>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-crossfeed-ja">空間サウンド（クロスフィード）</label>
+                <select id="cfg-crossfeed-ja" class="cfg__select" data-cfg-crossfeed>
+                  <option value="0">オフ</option>
+                  <option value="1">弱め</option>
+                  <option value="2">自然</option>
+                  <option value="3">強め</option>
+                </select>
+              </div>
+              <div class="cfg__field mt-md">
+                <label class="micro" for="cfg-limit-ja">音量上限: <span data-cfg-limit-val>0 dB</span></label>
+                <input id="cfg-limit-ja" class="cfg__range" type="range" min="-60" max="0" step="1" value="0" data-cfg-limit />
+              </div>
+              <div class="cfg__checks mt-md">
+                <label class="cfg__check"><input type="checkbox" data-cfg-loudness /> 動的ラウドネス（ISO 226）</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-limiter /> ピーク保護（ソフトリミッター）</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-mono /> モノラル出力</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-swap /> 左右チャンネル入替</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-lineout /> ライン出力（固定最大レベル）</label>
+                <label class="cfg__check"><input type="checkbox" data-cfg-stay-awake /> USB 接続中は 3 分切断せず WFI 待機</label>
+              </div>
+              <div class="cfg__actions mt-md">
+                <button type="button" class="cfg__btn" data-cfg-imp>インピーダンスを計測</button>
+                <span class="note" data-cfg-imp-val>—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg__group mt-xl">
+            <div class="cfg__bar">
+              <p class="micro">音響研究に基づく EQ プリセット（10 バンド RV32F）</p>
+              <button type="button" class="cfg__chip" data-cfg-eq-off>EQ オフ</button>
+            </div>
+            <div class="cfg__chips mt-md" data-cfg-eq-presets></div>
+            <p class="note mt-md" data-cfg-eq-desc></p>
+          </div>
+
+          <div class="cfg__group mt-xl">
+            <p class="micro">クイックキー設定（ケース本体に保存）</p>
+            <div class="cfg__chips mt-md">
+              <button type="button" class="cfg__chip" data-cfg-key="caps">Caps → 単押し Esc / 長押し Ctrl</button>
+              <button type="button" class="cfg__chip" data-cfg-key="space">Space → 単押し Space / 長押し L2</button>
+              <button type="button" class="cfg__chip" data-cfg-key="shift">ワンショット左 Shift</button>
+              <button type="button" class="cfg__chip" data-cfg-key="jk_esc">コンボ J + K → Esc</button>
+              <button type="button" class="cfg__chip" data-cfg-key="df_caps">コンボ D + F → Caps Word</button>
+              <button type="button" class="cfg__chip" data-cfg-key="clear">すべてのキーを初期化</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="matrix mt-2xl">
+        <thead>
+          <tr>
+            <th></th>
+            <th>環境</th>
+            <th>対応状況</th>
+          </tr>
+        </thead>
+        <tbody>
+          {browserMatrix.map((row) => (
+            <tr data-state={row.state}>
+              <td class="matrix__mark" aria-hidden="true">{row.mark}</td>
+              <th>{row.ja.env}</th>
+              <td class="matrix__note">{row.ja.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="spread">
+      <p class="micro">省電力設計とファームウェア構成</p>
+      <h2 class="mag-2 mt-md">電池持ちと安全性のための最適化</h2>
+      <div class="entries mt-2xl">
+        {powerOptimizations.map((item, index) => (
+          <article class="entry">
+            <div class="entry__n">{String(index + 1).padStart(2, '0')}</div>
+            <div class="entry__t">
+              <h3 class="mag-3">{item.ja.name}</h3>
+              <p class="micro mt-sm">{item.ja.scale}</p>
+            </div>
+            <p class="entry__b note">{item.ja.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="spread">
+      <p class="micro">純正ファームウェアとの違い</p>
+      <h2 class="mag-2 mt-md">純正 vs Kumi</h2>
+      <table class="matrix matrix--compare mt-xl">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>純正ファームウェア</th>
+            <th>Kumi ファームウェア</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map((row) => (
+            <tr data-state="works">
+              <th>{row.ja.feature}</th>
+              <td class="matrix__note" data-label="純正ファームウェア">{row.ja.stock}</td>
+              <td class="matrix__note" data-label="Kumi ファームウェア">{row.ja.kumi}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro">ハードウェアの仕組み</p>
+        <h2 class="mag-2 mt-md">Snap ケースの内部</h2>
+        <p class="read mt-lg">
+          SpaceTouch SPV5048 基板上で実測したメモリ配置、CS43198 の I2C 制御、4 MiB フラッシュ構成、Boot ROM プロトコル、独立キーボード MCU との UART 通信をすべて公開しています。
+        </p>
+        <p class="note mt-lg">
+          まだ未解明な点もそのまま記載しています。独立キーボード MCU 内部のファームウェアと 500 mAh 充電 IC の通信経路は未特定のため、バッテリー残量は推測せず非対応として扱っています。
+        </p>
+      </div>
+      <div class="col-d">
+        <dl class="spec mt-lg">
+          {hardwareBlocks.map((block) => (
+            <div class="spec__row">
+              <dt>{block.ja.label}</dt>
+              <dd>{block.ja.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="spread">
+      <p class="micro">SDK とアプリ開発</p>
+      <h2 class="mag-2 mt-md">一つのプロトコルを全員で共有</h2>
+      <div class="entries mt-2xl">
+        {sdkCrates.map((item, index) => (
+          <article class="entry">
+            <div class="entry__n">{String(index + 1).padStart(2, '0')}</div>
+            <div class="entry__t">
+              <h3 class="mag-3">{item.ja.name}</h3>
+              <p class="micro mt-sm">{item.ja.scale}</p>
+            </div>
+            <p class="entry__b note">{item.ja.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class="note mt-2xl">
+        Android アプリ、デスクトップ <code>kumi</code> CLI、Unicorn エミュレータ、そしてこの WebUSB ツールまですべてが <code>kumi-icd</code> の同一スキーマを話します。ソースコードと署名付きリリースは{' '}
+        <a class="link" href={caseLinks.repo}>github.com/iasnezhkov/kumi</a> で公開しています。
+      </p>
+    </section>
+
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro micro--accent">ライセンスと協業・商用利用</p>
+        <h2 class="mag-2 mt-md">非商用ライセンス</h2>
+        <p class="read mt-lg">{caseLicense.ja.summary}</p>
+      </div>
+      <div class="col-d">
+        <p class="micro">商用ライセンス・お問い合わせ</p>
+        <p class="note mt-lg">{caseLicense.ja.collaboration}</p>
+        <ul class="tags mt-xl">
+          <li><a class="link" href={`mailto:${caseLicense.email}`}>{caseLicense.email}</a></li>
+          <li><a class="link" href="/ja/about">プロフィール・連絡先</a></li>
+          <li><a class="link" href={caseLicense.url}>{caseLicense.ja.name}</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <Liability tight lang="ja" />
+  </div>
+</Fresh>

@@ -252,6 +252,16 @@ h3 {
   margin-top: var(--s-md);
 }
 
+.note code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.08em 0.35em;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper-raised);
+  color: var(--ink);
+}
+
 .read {
   font-size: var(--t-body-large);
   line-height: var(--lh-relaxed);
@@ -326,6 +336,12 @@ h3 {
   padding-block: clamp(var(--s-2xl), 6vw, 96px);
 }
 
+.opener--compact {
+  min-height: 0;
+  align-items: start;
+  padding-block: clamp(var(--s-lg), 2.5vw, var(--s-xl)) clamp(var(--s-xl), 4vw, var(--s-3xl));
+}
+
 .opener__field {
   position: absolute;
   z-index: 0;
@@ -349,9 +365,20 @@ h3 {
   justify-self: center;
 }
 
+.opener__art--sketch {
+  grid-column: 7 / span 6;
+  width: 100%;
+  justify-self: stretch;
+}
+
 .opener__aside {
   grid-column: 8 / span 5;
   align-self: center;
+}
+
+.opener__strip {
+  grid-column: 1 / -1;
+  margin-top: var(--s-lg);
 }
 
 .ship {
@@ -359,6 +386,10 @@ h3 {
   gap: clamp(var(--s-lg), 2vw, var(--s-xl));
   list-style: none;
   padding: 0;
+}
+
+.ship--row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .ship li {
@@ -393,8 +424,13 @@ h3 {
 
   .opener__type,
   .opener__art,
+  .opener__art--sketch,
   .opener__aside {
     grid-column: 1 / -1;
+  }
+
+  .ship--row {
+    grid-template-columns: 1fr;
   }
 
   .opener__art,
@@ -1375,6 +1411,241 @@ html:not(.has-js) .theme {
   .matrix__note {
     margin-top: var(--s-sm);
   }
+
+  .matrix--compare tbody tr {
+    grid-template-columns: 1fr;
+    gap: var(--s-xs);
+  }
+
+  .matrix--compare td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: var(--t-caption);
+    letter-spacing: var(--tr-eyebrow);
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 2px;
+  }
+
+  .matrix--compare td[data-label]:last-child::before {
+    color: var(--accent-text);
+  }
+}
+
+/* ─── technical drafting sketches ─── */
+.sketch {
+  margin: 0;
+  padding: clamp(var(--s-md), 2vw, var(--s-lg));
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper-raised);
+}
+
+.sketch__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sketch__cap {
+  margin-top: var(--s-md);
+  padding-top: var(--s-sm);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-caption);
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ─── webusb configurator ─── */
+.cfg__callout {
+  padding: var(--s-md) var(--s-lg);
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  border-radius: var(--r-sm);
+}
+
+.cfg {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper-raised);
+  padding: clamp(var(--s-md), 2.5vw, var(--s-xl));
+}
+
+.cfg__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm) var(--s-md);
+}
+
+.cfg__status {
+  font-size: var(--t-micro);
+  color: var(--ink-soft);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cfg__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm);
+}
+
+.cfg__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color var(--fast) ease, background var(--fast) ease, color var(--fast) ease;
+}
+
+.cfg__btn[hidden],
+.cfg__panel[hidden] {
+  display: none;
+}
+
+.cfg__btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.cfg__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cfg__btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-invert);
+}
+
+.cfg__btn--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  border-color: color-mix(in srgb, var(--accent) 88%, var(--ink));
+  color: var(--on-invert);
+}
+
+.cfg__msg {
+  margin-top: var(--s-sm);
+  min-height: 1.4em;
+  font-size: var(--t-micro);
+  color: var(--accent-text);
+}
+
+.cfg__msg:empty {
+  display: none;
+}
+
+.cfg__msg[data-error='1'] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cfg__panel {
+  margin-top: var(--s-lg);
+  padding-top: var(--s-lg);
+  border-top: 1px solid var(--line);
+}
+
+.cfg__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-xl);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .cfg__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cfg__group {
+  min-width: 0;
+}
+
+.cfg__field {
+  display: grid;
+  gap: var(--s-xs);
+}
+
+.cfg__select {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+}
+
+.cfg__range {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.cfg__checks {
+  display: grid;
+  gap: var(--s-sm);
+}
+
+.cfg__check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  font-size: var(--t-micro);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.cfg__check input {
+  accent-color: var(--accent);
+}
+
+.cfg__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-sm);
+}
+
+.cfg__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  cursor: pointer;
+  transition: border-color var(--fast) ease, background var(--fast) ease, color var(--fast) ease;
+}
+
+.cfg__chip:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.cfg__chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  color: var(--accent-text);
 }
 
 .flag {

@@ -1,12 +1,13 @@
 # Nonbiri
 
-> A one-person studio by Ilia Snezhkov, building two apps for people dealing with
-> Japan: Suji, for studying the language, and Gokaku, for the written driving-licence
-> exam. The site is also his professional record. Every page exists in English at the
+> A one-person studio by Ilia Snezhkov, building three apps: two for people dealing
+> with Japan — Suji, for studying the language, and Gokaku, for the written
+> driving-licence exam — and Taiki, an agentic development environment for the Mac. The site is also his professional record. Every page exists in English at the
 > root and in Japanese under /ja.
 
 Gokaku is on the App Store and its page links to it. Suji is still in development and
-carries a mail link instead — treat any claim that Suji is downloadable as incorrect.
+carries a mail link instead — treat any claim that Suji is downloadable as incorrect. Taiki is in final testing and
+is not downloadable either.
 
 ## Suji (筋) — /suji
 
@@ -47,6 +48,33 @@ No server, no account, no analytics, no ads. The App Privacy label reads Data No
 Collected. It is independent and unofficial, with no connection to the 警察庁, the
 国土交通省, any prefectural licence centre or any driving school.
 
+## Taiki (待機) — /taiki
+
+An agentic development environment (ADE) for the Mac. It keeps a product's tasks in one
+place with their history: tasks the person writes, tasks an agent plans for itself by
+splitting a bigger job, and tasks from Jira, Sentry, GitLab, GitHub and the to-do files in
+repositories. Each keeps its comments, errors, plans, earlier attempts and what agents
+have learned. Taiki passes this to the coding agents the person already uses, such as
+Claude Code, Codex, OpenCode and Antigravity. They take tasks from one queue over MCP,
+each in its own copy of the repository.
+
+It supports spec-driven development: for bigger work the agent writes a spec and a plan
+first, the person comments on steps and approves the plan, and only then does the agent
+build. It works with Spec Kit, OpenSpec, GSD, BMAD Method and Superpowers, and each kind
+of work (feature, bug, quick fix) can follow its own path.
+
+Agents can read repositories, databases, Kubernetes clusters and company MCP servers
+through Taiki, at an access level the person sets for each project, from No Access to
+Full Access. Every request is logged. Decisions stay with the person: plans wait for
+approval, finished work waits to be checked, and anything written to an outside system
+(a Jira comment or issue, a status change, a merge) waits in an approval queue.
+
+Everything runs on the person's Mac. Tasks are stored in a local Postgres (PGlite, WASM)
+inside a background service, tokens stay in the Keychain, and Taiki doesn't read the
+code or run an AI model of its own. Built in TypeScript on Bun, with a React window in an
+Electrobun shell and a small Swift module. Taiki is developed in Taiki. In final testing,
+macOS only.
+
 ## MindOne — /mindone
 
 Unofficial Android 17 for the iKKO MindOne, a card-sized phone on a MediaTek Helio G99
@@ -85,9 +113,10 @@ driven by exploitation signals, and automated remediation. Contact: iasnezhkov@n
 
 ## Pages
 
-- [Home](https://nonbiri.dev/): both apps, and who makes them
+- [Home](https://nonbiri.dev/): the apps, and who makes them
 - [Suji](https://nonbiri.dev/suji): features, figures, screenshots, how it is built
 - [Gokaku](https://nonbiri.dev/gokaku): the same, plus one worked exam question with its citation
+- [Taiki](https://nonbiri.dev/taiki): what it does, screenshots, how it is built
 - [About](https://nonbiri.dev/about): short professional read
 - [CV](https://nonbiri.dev/cv): full record, also at /cv.pdf
 - [MindOne](https://nonbiri.dev/mindone): the kernel and device tree, what runs on them and what does not

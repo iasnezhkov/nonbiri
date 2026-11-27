@@ -40,6 +40,8 @@ export const profile = {
   headline: 'Lead Software Engineer — Backend & Platform',
   specialisation: 'Application Security',
   email: 'iasnezhkov@nonbiri.dev',
+  /** The CV's own address, on /cv, its Japanese edition and cv.pdf; the rest of the site keeps `email`. */
+  cvEmail: 'iasnezhkov@gmail.com',
   links: {
     site: 'https://nonbiri.dev',
     github: 'https://github.com/iasnezhkov',
@@ -369,6 +371,19 @@ export const projects = [
         '日本の運転免許学科試験のためのオフライン練習アプリ、App Store で公開中。932問の ○/× 形式で、すべての設問が警察庁の教則からの逐語引用を伴い、その原文に対して機械的に照合されています。公式の標識画像 208点、12 言語対応、アカウントなし・通信なし・データ収集なし。',
     },
   },
+  {
+    name: 'Taiki',
+    href: '/taiki',
+    summary:
+      'An agentic development environment (ADE) for the Mac. It keeps a product’s tasks in one place with their history, whether a person wrote them, an agent planned them or they came from Jira, Sentry, GitLab or GitHub, and passes them to the coding agents already in use: Claude Code, Codex, OpenCode, Antigravity. Bigger work goes spec first: the agent writes a plan, a person approves it, then the agent builds. Agents can read repositories, databases and Kubernetes within limits set per project, and anything written to outside systems waits for a person’s approval.',
+    tech: ['TypeScript', 'Bun', 'MCP', 'PGlite', 'WebAssembly', 'React', 'Electrobun', 'Swift'],
+    ja: {
+      name: '待機',
+      href: '/ja/taiki',
+      summary:
+        'Mac のためのエージェント開発環境（ADE）です。人が書いたタスクも、エージェントが計画したタスクも、Jira、Sentry、GitLab、GitHub から来たタスクも経緯ごと一か所にまとめ、Claude Code、Codex、OpenCode、Antigravity など普段使っているコーディングエージェントに渡します。大きな仕事は仕様から始め、エージェントが書いた計画を人が承認してから作り始めます。エージェントはプロジェクトごとに許可された範囲でリポジトリ、データベース、Kubernetes を参照でき、外部システムへの書き込みは人の承認を待ちます。',
+    },
+  },
 ] as const;
 
 export interface CvProject {
@@ -391,23 +406,33 @@ export const kumiCaseProject: CvProject = {
   repoHref: 'https://github.com/iasnezhkov/kumi',
   reposLabel: 'github.com/iasnezhkov/kumi',
   summary:
-    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard and CS43198 Hi-Fi DAC accessory case with source-available no_std Rust firmware and a verified Ed25519 A/B bootloader with automatic rollback. Implements asynchronous UAC2 audio up to 384 kHz / DSD256, 10-band RV32F parametric EQ, 4-tier DVFS with ~99.5% WFI idle sleep, an in-case multi-layer keyboard engine, a versioned postcard-rpc protocol, a Unicorn-based host emulator suite, a WebUSB configurator, and a no-root Android companion app with an offline physical-keyboard autocomplete IME.',
-  tech: ['Rust (no_std)', 'RISC-V', 'Embassy USB', 'UAC2 / DSP', 'Kotlin', 'Jetpack Compose', 'JNI', 'WebUSB', 'Unicorn'],
+    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard-and-DAC phone case with source-available no_std Rust firmware and an Ed25519-verified A/B bootloader with automatic rollback: asynchronous UAC2 audio up to 384 kHz / DSD256, a 10-band parametric EQ, DVFS with ~99.5% idle sleep, an in-case keyboard engine, a WebUSB configurator and a no-root Android companion app with an offline autocomplete keyboard.',
+  tech: ['Rust (no_std)', 'RISC-V', 'Embassy USB', 'UAC2 / DSP', 'Kotlin', 'Jetpack Compose', 'WebUSB'],
   ja: {
     name: 'Kumi — iKKO Snap ケース向けカスタム Rust ファームウェアと Android アプリ',
     href: '/ja/mindone/case',
     summary:
-      'RISC-V（SPV5048）搭載のキーボード＆CS43198 Hi-Fi DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと自動ロールバック付き Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、10 バンド RV32F EQ、4 段階 DVFS と約 99.5% の WFI 待機、ケース内多層キーボードエンジン、postcard-rpc プロトコル、Unicorn エミュレータ基盤、WebUSB 設定ツール、そしてオフライン予測変換 IME を備えた root 不要の Android アプリまで一貫して構築しています。',
+      'RISC-V（SPV5048）搭載のキーボード＆ DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと、自動ロールバック付きの Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、10 バンドのパラメトリック EQ、約 99.5% を待機で過ごす DVFS、ケース内キーボードエンジン、WebUSB 設定ツール、オフライン予測変換キーボードを備えた root 不要の Android アプリ。',
   },
 };
 
-export const cvProjects: readonly CvProject[] = [
-  kumiCaseProject,
-  projects.find((project) => project.name === 'Gokaku')!,
-];
+export const taikiProject: CvProject = {
+  ...projects.find((project) => project.name === 'Taiki')!,
+  name: 'Taiki — an agentic development environment (ADE) for the Mac',
+  summary:
+    'A Mac app that gives AI coding agents the full context of a product and keeps the decisions with a person. Tasks written by a person, planned by agents or imported from Jira, Sentry, GitLab and GitHub go over MCP to the agents already in use (Claude Code, Codex, OpenCode, Antigravity), each in its own Git worktree. Spec-driven development with versioned plans a person approves before the build (Spec Kit, OpenSpec, GSD, BMAD). A gateway enforces per-project access to GitLab, Kubernetes and Postgres; outside writes wait in an approval queue; statuses move only through a guarded state machine. 400+ operations generated into RPC, MCP tools and a CLI; PGlite (WASM) in the daemon; 109 ADRs, ~6,900 unit tests.',
+  ja: {
+    name: '待機 — Mac のためのエージェント開発環境（ADE）',
+    href: '/ja/taiki',
+    summary:
+      'AI コーディングエージェントにプロダクトの文脈をすべて渡し、判断は人に残す Mac アプリです。人が書いたタスク、エージェントが計画したタスク、Jira、Sentry、GitLab、GitHub から取り込んだタスクを MCP で普段使っているエージェント（Claude Code、Codex、OpenCode、Antigravity）に渡し、各エージェントは自分の Git worktree で作業します。仕様駆動開発に対応し、計画は人が承認してから実装に進みます（Spec Kit、OpenSpec、GSD、BMAD）。ゲートウェイが GitLab、Kubernetes、Postgres へのアクセスをプロジェクトごとに制限し、外部への書き込みは承認キューで待ち、ステータスはガード付きのステートマシンでのみ変わります。400 を超える操作から RPC、MCP ツール、CLI を生成。デーモン内に PGlite（WASM）。ADR 109 件、ユニットテスト約 6,900 件。',
+  },
+};
+
+export const cvProjects: readonly CvProject[] = [taikiProject, kumiCaseProject];
 
 /**
- * Not an app, so not in `projects`: no store listing, and the two-apps copy on
+ * Not an app, so not in `projects`: no store listing, and the apps copy on
  * /about would stop being true if it joined that list.
  */
 export const research = {
@@ -415,13 +440,13 @@ export const research = {
   href: '/mindone',
   reposLabel: 'github.com/iasnezhkov — kernel · device tree',
   summary:
-    'Moved a retail MediaTek Helio G99 phone from its Android 12-generation vendor platform to Android 17 — the bring-up a phone maker does for a new release, done independently and without vendor source. Google’s android17-6.18 GKI core with the board’s drivers ported to it as vendor modules, a device tree rebuilt from the stock binary, and own AIDL services in place of closed HALs for audio, sensors, GNSS, camera and V4L2 video. Runs LineageOS 24 with everything working except the built-in virtual SIM; it is the phone I carry, and a public build is in preparation.',
+    'Moved a retail MediaTek Helio G99 phone from its Android 12-generation vendor platform to Android 17 without vendor source: Google’s android17-6.18 GKI core with the board’s drivers ported as vendor modules, a device tree rebuilt from the stock binary, and own AIDL services in place of closed HALs for audio, sensors, GNSS, camera and video. Runs LineageOS 24 with everything working except the built-in virtual SIM; a public build is in preparation.',
   tech: ['Linux 6.18', 'Android GKI', 'C', 'C++', 'Rust', 'AIDL', 'Device Tree', 'Kleaf', 'AOSP', 'LineageOS'],
   ja: {
     name: 'MindOne — ソース非公開の端末に Android 17 を',
     href: '/ja/mindone',
     summary:
-      'MediaTek Helio G99 を積んだ市販の端末を、Android 12 世代のベンダー基盤から Android 17 へ移しました。メーカーが新しいリリースのたびに行うプラットフォームの立ち上げを、ベンダーのソースなしで独力で行ったものです。Google の android17-6.18 GKI コアに基板のドライバをベンダーモジュールとして移植し、デバイスツリーは出荷時のバイナリから復元。音声、センサー、GNSS、カメラ、V4L2 動画は、非公開の HAL に代わる自作の AIDL サービスです。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作し、普段使いの端末です。一般向けのビルドを準備中。',
+      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Android 12 世代の基盤から Android 17 へ移しました。Google の android17-6.18 GKI コアに基板のドライバをベンダーモジュールとして移植し、デバイスツリーは出荷時のバイナリから復元、音声・センサー・GNSS・カメラ・動画は非公開の HAL に代わる自作の AIDL サービスです。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作し、一般向けのビルドを準備中です。',
   },
 } as const;
 

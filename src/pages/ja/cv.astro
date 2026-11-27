@@ -9,7 +9,7 @@ const jsonLd = {
   '@type': 'Person',
   name: profile.ja.name,
   alternateName: profile.name,
-  email: `mailto:${profile.email}`,
+  email: `mailto:${profile.cvEmail}`,
   url: profile.links.site,
   jobTitle: profile.ja.headline,
   description: profile.ja.summary,
@@ -35,7 +35,7 @@ const jsonLd = {
         <p class="cv__headline">{profile.ja.headline} · {profile.ja.specialisation}</p>
 
         <ul class="cv__contact">
-          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={`mailto:${profile.cvEmail}`}>{profile.cvEmail}</a></li>
           <li><a href={profile.links.site}>nonbiri.dev</a></li>
           <li><a href={profile.links.github}>github.com/iasnezhkov</a></li>
           <li><a href={profile.links.linkedin}>linkedin.com/in/iasnezhkov</a></li>

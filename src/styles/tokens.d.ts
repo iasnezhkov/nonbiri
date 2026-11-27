@@ -29,6 +29,8 @@ export type TokenName =
   | '--brand-suji-text'
   | '--brand-gokaku'
   | '--brand-gokaku-text'
+  | '--brand-taiki'
+  | '--brand-taiki-text'
   | '--r-none'
   | '--r-sm'
   | '--r-md'
@@ -81,7 +83,7 @@ export type TokenName =
   | '--tap'
   ;
 
-export type BrandName = 'nonbiri' | 'suji' | 'gokaku';
+export type BrandName = 'nonbiri' | 'suji' | 'gokaku' | 'taiki';
 
 /** `var(--…)` for a known token. Unknown names fail to compile. */
 export declare function token(name: TokenName): string;

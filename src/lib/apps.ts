@@ -24,7 +24,7 @@ export function softwareApplicationSchema(data: App['data'], options: SchemaOpti
     '@type': 'SoftwareApplication',
     name: options.name,
     alternateName: data.ja?.name,
-    applicationCategory: 'EducationalApplication',
+    applicationCategory: data.category,
     operatingSystem: data.platforms.join(', '),
     description: options.description,
     url: options.url,

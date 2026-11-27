@@ -333,7 +333,67 @@ h3 {
   gap: clamp(var(--s-md), 2vw, var(--s-xl));
   align-items: center;
   min-height: min(88svh, 760px);
-  padding-block: clamp(var(--s-2xl), 6vw, 96px);
+  padding-block: clamp(var(--s-lg), 7svh, 96px) clamp(var(--s-2xl), 6vw, 96px);
+}
+
+/* A short window still shows the whole opener: display type and the gaps between its
+   lines follow the window's height as well as its width. */
+.opener .mag-1 {
+  font-size: min(clamp(56px, 11vw, 152px), 17svh);
+}
+
+.opener .mag-1--cjk {
+  font-size: min(clamp(32px, 5.4vw, 78px), 10svh);
+}
+
+.opener .mag-3 {
+  font-size: min(clamp(22px, 2.8vw, 38px), 5.2svh);
+}
+
+.opener .read {
+  max-width: 50ch;
+}
+
+@media (max-height: 860px) {
+  .opener .read {
+    line-height: 1.6;
+  }
+
+  .opener .mt-xl {
+    margin-top: var(--s-lg);
+  }
+
+  .opener .mt-lg {
+    margin-top: var(--s-md);
+  }
+}
+
+@media (max-height: 700px) {
+  .opener .mag-1 {
+    font-size: min(clamp(56px, 11vw, 152px), 13svh);
+  }
+
+  .opener .mag-1--cjk {
+    font-size: min(clamp(32px, 5.4vw, 78px), 9svh);
+  }
+
+  .opener .mag-3 {
+    font-size: min(clamp(22px, 2.8vw, 38px), 4.4svh);
+  }
+
+  .opener .read {
+    font-size: var(--t-body);
+    line-height: 1.5;
+  }
+
+  .opener .mt-xl,
+  .opener .mt-lg {
+    margin-top: var(--s-md);
+  }
+
+  .opener .mt-md {
+    margin-top: var(--s-sm);
+  }
 }
 
 .opener--compact {
@@ -363,6 +423,12 @@ h3 {
 .opener__art {
   grid-column: 8 / span 5;
   justify-self: center;
+}
+
+/* A window is wide: it takes the columns up to the vertical name, which keeps the last. */
+.opener__art.plate--mac {
+  grid-column: 7 / span 5;
+  justify-self: start;
 }
 
 .opener__art--sketch {
@@ -424,6 +490,7 @@ h3 {
 
   .opener__type,
   .opener__art,
+  .opener__art.plate--mac,
   .opener__art--sketch,
   .opener__aside {
     grid-column: 1 / -1;
@@ -591,6 +658,18 @@ h3 {
   --plate-h: clamp(180px, 22vw, 300px);
 }
 
+.plate--mac img {
+  --plate-h: clamp(200px, 26vw, 360px);
+}
+
+.plates--mac .plate--lead img {
+  --plate-h: clamp(240px, 36vw, 540px);
+}
+
+.plates--mac .plate--rest img {
+  --plate-h: clamp(150px, 19vw, 290px);
+}
+
 .opener__art img {
   --plate-h: min(62svh, 600px);
 }
@@ -599,7 +678,9 @@ h3 {
   .plate--lead img,
   .plate--rest img,
   .plates--pad .plate--lead img,
-  .plates--pad .plate--rest img {
+  .plates--pad .plate--rest img,
+  .plates--mac .plate--lead img,
+  .plates--mac .plate--rest img {
     --plate-h: 300px;
   }
 }

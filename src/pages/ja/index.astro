@@ -27,8 +27,8 @@ const schema = {
 ---
 
 <Fresh
-  title="Nonbiri — 日本語学習と運転免許学科試験のアプリ"
-  description="イリヤ・スネシコフによる2つのアプリ。日本語学習のための「筋」と、日本の運転免許学科試験のための「合格」。"
+  title="Nonbiri — 日本語学習、運転免許学科試験、AI エージェントのためのアプリ"
+  description="イリヤ・スネシコフによる3つのアプリ。日本語学習のための「筋」、日本の運転免許学科試験のための「合格」、そして Mac のためのエージェント開発環境「待機」。"
   lang="ja"
   alternate="/"
 >
@@ -65,7 +65,7 @@ const schema = {
             class:list={[
               index % 2 === 0 ? 'col-d' : 'col-c',
               'plate',
-              hero.device === 'iphone' ? 'plate--phone' : 'plate--pad',
+              hero.device === 'iphone' ? 'plate--phone' : hero.device === 'mac' ? 'plate--mac' : 'plate--pad',
               hero.framed ? 'plate--framed' : 'plate--bare',
             ]}
           >

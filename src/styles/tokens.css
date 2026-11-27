@@ -33,6 +33,8 @@
   --brand-suji-text: #6d4f13;
   --brand-gokaku: #4d6a41;
   --brand-gokaku-text: #3a5130;
+  --brand-taiki: #b3432b;
+  --brand-taiki-text: #8a3220;
 
   /* ─── radius ─── */
   --r-none: 0px;
@@ -120,6 +122,8 @@
     --brand-suji-text: #e0be7f;
     --brand-gokaku: #7f9e72;
     --brand-gokaku-text: #9dba90;
+    --brand-taiki: #e0775c;
+    --brand-taiki-text: #eda08b;
   }
 }
 
@@ -147,6 +151,8 @@
   --brand-suji-text: #e0be7f;
   --brand-gokaku: #7f9e72;
   --brand-gokaku-text: #9dba90;
+  --brand-taiki: #e0775c;
+  --brand-taiki-text: #eda08b;
 }
 
 /* ─── product tinting · only the accent channel moves ───
@@ -159,3 +165,4 @@
 :root[data-brand='nonbiri'] { --accent: var(--brand-nonbiri); --accent-text: var(--brand-nonbiri-text); }
 :root[data-brand='suji'] { --accent: var(--brand-suji); --accent-text: var(--brand-suji-text); }
 :root[data-brand='gokaku'] { --accent: var(--brand-gokaku); --accent-text: var(--brand-gokaku-text); }
+:root[data-brand='taiki'] { --accent: var(--brand-taiki); --accent-text: var(--brand-taiki-text); }

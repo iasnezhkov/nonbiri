@@ -25,8 +25,8 @@ const schema = {
 ---
 
 <Fresh
-  title="Nonbiri — apps for studying Japanese and Japan’s driving test"
-  description="Two apps by Ilia Snezhkov: Suji, for studying Japanese, and Gokaku, an offline trainer for Japan’s written driving exams."
+  title="Nonbiri — apps for studying Japanese, Japan’s driving test, and working with AI agents"
+  description="Three apps by Ilia Snezhkov: Suji, for studying Japanese; Gokaku, an offline trainer for Japan’s written driving exams; and Taiki, an agentic development environment for the Mac."
   alternate="/ja"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
@@ -67,7 +67,7 @@ const schema = {
             class:list={[
               index % 2 === 0 ? 'col-d' : 'col-c',
               'plate',
-              hero.device === 'iphone' ? 'plate--phone' : 'plate--pad',
+              hero.device === 'iphone' ? 'plate--phone' : hero.device === 'mac' ? 'plate--mac' : 'plate--pad',
               hero.framed ? 'plate--framed' : 'plate--bare',
             ]}
           >

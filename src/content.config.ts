@@ -5,10 +5,11 @@ import { foldCjk } from './lib/cjk.ts';
 
 const japaneseProse = () => z.string().transform(foldCjk);
 
-const brand = z.enum(['suji', 'gokaku']);
+const brand = z.enum(['suji', 'gokaku', 'taiki']);
 const platform = z.enum(['iOS', 'iPadOS', 'macOS', 'Android']);
 const status = z.enum(['in-development', 'testing', 'released']);
-const device = z.enum(['iphone', 'ipad', 'ipad-landscape']);
+const device = z.enum(['iphone', 'ipad', 'ipad-landscape', 'mac']);
+const category = z.enum(['EducationalApplication', 'DeveloperApplication']);
 
 const apps = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/apps' }),
@@ -20,6 +21,7 @@ const apps = defineCollection({
       summary: z.string(),
       brand,
       platforms: z.array(platform).nonempty(),
+      category: category.default('EducationalApplication'),
       status,
       features: z.array(z.object({ title: z.string(), body: z.string() })).nonempty(),
       statement: z.string().optional(),

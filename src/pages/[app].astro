@@ -28,6 +28,8 @@ const groups = d.facts.reduce<{ name: string; items: typeof d.facts }[]>((out, f
 }, []);
 
 const isPhone = d.shots[0]?.device === 'iphone';
+const isMac = d.shots[0]?.device === 'mac';
+const plateKind = isPhone ? 'plate--phone' : isMac ? 'plate--mac' : 'plate--pad';
 const LEAD_W = isPhone ? 520 : 1100;
 const REST_W = isPhone ? 280 : 620;
 const lead = d.shots[d.hero] ?? d.shots[0];
@@ -84,7 +86,7 @@ const schema = softwareApplicationSchema(d, {
           class:list={[
             'opener__art',
             'plate',
-            isPhone ? 'plate--phone' : 'plate--pad',
+            plateKind,
             lead.framed ? 'plate--framed' : 'plate--bare',
           ]}
         >
@@ -127,14 +129,14 @@ const schema = softwareApplicationSchema(d, {
   {d.shots.length > 0 && (
     <div class="page">
       <section class="spread">
-        <p class="micro">{isPhone ? 'On iPhone' : 'On iPad'}</p>
-        <div class:list={['plates', 'mt-2xl', !isPhone && 'plates--pad']}>
+        <p class="micro">{isPhone ? 'On iPhone' : isMac ? 'On the Mac' : 'On iPad'}</p>
+        <div class:list={['plates', 'mt-2xl', !isPhone && 'plates--pad', isMac && 'plates--mac']}>
           {d.shots.map((shot, index) => (
             <figure
               class:list={[
                 'plate',
                 index === 0 ? 'plate--lead' : 'plate--rest',
-                isPhone ? 'plate--phone' : 'plate--pad',
+                plateKind,
                 shot.framed ? 'plate--framed' : 'plate--bare',
               ]}
             >

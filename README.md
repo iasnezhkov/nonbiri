@@ -16,6 +16,11 @@ record. A six-section teacher side sits on the same data.
 App Store. Each of its 932 true/false questions carries a verbatim quote from
 the National Police Agency rulebook the exam is written from.
 
+**Taiki** — an agentic development environment (ADE) for the Mac. It collects what is
+known about a product and passes it to the coding agents already in use (Claude Code,
+Codex, OpenCode, Antigravity). Agents can look up data within limits a person sets, and
+the decisions stay with that person. In final testing.
+
 **MindOne** — not an app: unofficial Android 17 for the card-sized iKKO MindOne,
 whose vendor published no source. `/mindone` is one page, written for people who
 own the phone, with the two source repositories under "For developers".
@@ -210,7 +215,7 @@ the build rather than reaching the App Store review queue.
 | `npm run theme` | paired screenshots: right capture shown, only it fetched |
 | `npm run tokens` | regenerate `tokens.css` and `tokens.d.ts` |
 | `npm run cv:pdf` | reprint `/cv` to `public/cv.pdf`, and fail past three pages |
-| `npm run og` | redraw the four social cards |
+| `npm run og` | redraw the social cards |
 
 **TypeScript stays pinned at 6.** It is the one dependency that is not on its
 latest major: `astro check` runs through `@astrojs/language-server`, which needs

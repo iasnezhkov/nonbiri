@@ -144,6 +144,7 @@
   const CASE_ERRORS = [
     'Unsupported', 'InvalidArgument', 'Busy', 'NotUnlocked',
     'HardwareFault', 'StorageFull', 'VerifyFailed', 'WrongState',
+    'PresenceRequired',
   ];
   const JACKS = ['Empty', 'Headphones', 'Headset', 'Unknown'];
   const SLOTS = ['A', 'B'];
@@ -522,9 +523,9 @@
   function makeDemoState() {
     return {
       demo: true,
-      info: { protocol: 1, firmware: '1.0.1', build: 'slot', serial: 'F79D87CFC10F4951', runningFromRam: false },
+      info: { protocol: 1, firmware: '1.1.0', build: 'slot', serial: 'CAA7936F005BF157', runningFromRam: false },
       telemetry: { cpuMhz: 90, dcdcActive: true, dvddMv: 1400, wfiPercentTenths: 995, wfiWakeups: 1240, jackAdc: 203, uptimeMs: 184000 },
-      slots: { booted: 'B', slots: [{ slot: 'A', state: 'Confirmed', version: '1.0.0' }, { slot: 'B', state: 'Confirmed', version: '1.0.1' }] },
+      slots: { booted: 'A', slots: [{ slot: 'A', state: 'Confirmed', version: '1.1.0' }, { slot: 'B', state: 'Confirmed', version: '1.1.0' }] },
       audio: { jack: 'Headphones', usbAudioPresent: true, stream: { kind: 'PCM', rateHz: 96000, bits: 24, channels: 2 }, eqActive: 0 },
       output: { filter: 0, volumeLimit: 0, balance: 0, dsdDirect: false },
       dsp: { crossfeed: 0, limiter: true, mono: false, invertPhase: false, loudness: false, swapChannels: false },

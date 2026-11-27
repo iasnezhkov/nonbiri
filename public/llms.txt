@@ -81,10 +81,12 @@ Unofficial Android 17 for the iKKO MindOne, a card-sized phone on a MediaTek Hel
 that shipped with Android 15 on an Android 12-generation vendor platform, with no
 published source for its kernel, device tree or hardware layers. The whole stack was
 brought up to date from the hardware up, by one developer and from the outside: Google's
-android17-6.18 kernel core with the board's drivers ported to it, a device tree rebuilt
-from the stock binary, and open replacements for the closed audio, sensor, location,
-camera and video services. It runs LineageOS 24, and everything the phone can do works
-except the built-in virtual SIM.
+android17-6.18 kernel core with the board's drivers ported to it (including DW9781
+hardware camera OIS), a device tree rebuilt from the stock binary, pure 64-bit userspace
+with SELinux enforcing, and open replacements for the closed audio, sensor, location,
+camera, vibrator and video services, with 25+ fixes contributed upstream to Linux,
+Android Common Kernel and LineageOS. It runs LineageOS 24, and everything the phone can
+do works except the built-in virtual SIM.
 
 It is the developer's own phone. A public download, without Google apps and with a guide
 to adding them, is in preparation; the source code is already on GitHub as two
@@ -93,19 +95,23 @@ connection to iKKO, MediaTek or the LineageOS project.
 
 ## Kumi (Snap Case) — /mindone/case
 
-Source-available no_std Rust firmware, verified Ed25519 A/B bootloader, open postcard-rpc
-protocol, desktop CLI, browser WebUSB configurator, and no-root Android companion app
-(with offline physical-keyboard autocomplete Strip IME) for the iKKO MindOne Snap
-keyboard & CS43198 DAC case. Supports asynchronous UAC2 audio up to 384 kHz and DSD256,
-10-band RV32F parametric EQ with 16 presets, ISO 226 dynamic loudness, crossfeed,
-impedance check, 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK-style key layers,
-and bit-for-bit return to stock. Published at https://github.com/iasnezhkov/kumi under
-PolyForm-Noncommercial-1.0.0.
+Source-available no_std Rust firmware (Kumi 1.1.0), verified Ed25519 A/B bootloader with
+anti-rollback and FLAG_LAB separation, release-locked dev endpoints, hardware
+Shift + Backspace BootROM guard, open postcard-rpc protocol (55 endpoints), desktop CLI,
+browser WebUSB configurator, and no-root Android companion app (13 UI languages,
+20-language offline physical-keyboard autocomplete Strip IME, instant Home search) for
+the iKKO MindOne Snap keyboard & CS43198 DAC case. Supports asynchronous UAC2 audio up
+to 384 kHz and DSD256, two-layer RV32F EQ (AutoEQ + 10-band PEQ with 16 presets +
+5-band Tone), live 24-band post-DSP RTA spectrum, EBU R128 LUFS / 4x True-Peak &
+Auto-Level, ISO 226 dynamic loudness, Subsonic HPF, LR2 Mono-Bass, crossfeed, DC/AC
+impedance check, 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK key layers &
+hardware HID Consumer media gestures, and bit-for-bit return to stock. Published at
+https://github.com/iasnezhkov/kumi under PolyForm-Noncommercial-1.0.0.
 
 ## Ilia Snezhkov — /about, /cv
 
 Lead software engineer, backend and platform, specialising in application security.
-Seven years of Python across startups, a high-traffic consumer product, a bank and a
+Ten years of Python across startups, a high-traffic consumer product, a bank and a
 telecom group. Has built a company-wide application-security platform from scratch at
 two companies and led the technical side of both. Current work covers scanners in
 GitLab CI, container image scanning across Kubernetes clusters, CVE prioritisation

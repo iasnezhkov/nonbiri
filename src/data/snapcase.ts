@@ -1,9 +1,9 @@
-export const updated = new Date('2026-11-26');
+export const updated = new Date('2026-11-27');
 
 export const caseLinks = {
   repo: 'https://github.com/iasnezhkov/kumi',
   releases: 'https://github.com/iasnezhkov/kumi/releases',
-  latestRelease: 'https://github.com/iasnezhkov/kumi/releases/tag/v1.0.1',
+  latestRelease: 'https://github.com/iasnezhkov/kumi/releases/latest',
 } as const;
 
 export const caseInfo = {
@@ -50,14 +50,14 @@ export const caseLicense = {
 
 export const caseOverview = [
   {
-    title: 'Kumi 1.0.1',
-    note: 'Published on GitHub with signed firmware, no-root Android app + Strip IME, dual A/B slots and ~99.5% WFI idle.',
-    ja: { title: 'Kumi 1.0.1', note: 'GitHub で公開中。署名済みファームウェア、root 不要 Android アプリ＆Strip IME、A/B スロット、WFI 待機約 99.5%。' },
+    title: 'Kumi 1.1.0',
+    note: 'Signed A/B firmware with anti-rollback, hardware-gated BootROM, no-root Android app (13 UI languages) + 20-language Strip IME.',
+    ja: { title: 'Kumi 1.1.0', note: 'アンチロールバック付き署名 A/B ファームウェア、物理キー保護 BootROM、13 言語 Android アプリ＆20 言語 Strip IME。' },
   },
   {
-    title: '384 kHz · DSD256 · 16 EQ presets',
-    note: 'CS43198 DAC, 10-band EQ, ISO 226 dynamic loudness, crossfeed, stereo VU meters, DC + 1 kHz AC impedance.',
-    ja: { title: '384 kHz · DSD256 · 16 種 EQ', note: 'CS43198 DAC、10 バンド EQ、ISO 226 動的ラウドネス、クロスフィード、VU メーター、DC＋AC 計測。' },
+    title: '384 kHz · DSD256 · Live RTA & LUFS',
+    note: 'CS43198 DAC, two-layer EQ (AutoEQ + 10-band PEQ + 5-band Tone), 24-band post-DSP RTA, True-Peak/LUFS Auto-Level, crossfeed, DC + AC impedance.',
+    ja: { title: '384 kHz · DSD256 · RTA＆LUFS', note: 'CS43198 DAC、2 層 EQ（AutoEQ＋10 バンド PEQ＋5 バンド Tone）、24 バンド RTA、LUFS 自動レベル調整、クロスフィード、DC＋AC 計測。' },
   },
   {
     title: '100% reversible',
@@ -98,13 +98,13 @@ export const powerOptimizations = [
     },
   },
   {
-    name: 'One everyday firmware + optional lab build',
-    scale: 'Everyday ("slot") vs Lab ("slot-lab")',
-    body: 'Everyone runs one everyday firmware with full audio, keyboard, telemetry, crash logs and timed read-only diagnostics (`dev/unlock` + `dev/peek`) right from the app. Raw MMIO writes (`poke`), raw I2C and audio bench stay locked out unless you explicitly flash the `--features lab` build or boot an ELF in RAM.',
+    name: 'Hardened release slots + separate lab build',
+    scale: 'Production ("slot") vs Lab ("slot-lab") · anti-rollback',
+    body: 'Production slots expose only safe telemetry and crash logs: `dev/unlock`, `dev/peek`, `dev/fault`, `dev/poke`, raw I2C and UART mirroring stay disabled (`Unsupported`). Monotonic generation anti-rollback and `FLAG_LAB` separation block downgrades or lab images on release bootloaders, and entering BootROM service mode requires holding `Shift + Backspace` on the case keyboard for 2 s.',
     ja: {
-      name: '単一の常用ファームウェア＋開発向け Lab ビルド',
-      scale: '常用版（"slot"）vs 研究用（"slot-lab"）',
-      body: '普段使いは 1 本の常用ファームウェアで完結し、全機能に加えて安全な読み取り診断（テレメトリ・クラッシュ記録・時間制限付き `dev/peek`）をアプリから使えます。生のレジスタ書き込みや I2C 直接操作は、明示的に Lab 版を入れるか RAM 起動したときだけ解禁されます。',
+      name: '常用スロットの保護と研究用 Lab ビルドの分離',
+      scale: '常用版（"slot"）vs 研究用（"slot-lab"）· アンチロールバック',
+      body: '常用スロットでは安全なテレメトリとクラッシュ記録のみを公開し、`dev/unlock`・`dev/peek`・`dev/fault`・`dev/poke`・生 I2C・UART ミラーリングは完全に無効化（`Unsupported`）。世代番号のアンチロールバックと `FLAG_LAB` 分離でダウングレードや Lab イメージを防ぎ、BootROM サービスモード移行にはケース本体キーボードで `Shift + Backspace` の 2 秒長押しが必要です。',
     },
   },
 ] as const;
@@ -123,11 +123,11 @@ export const comparison = [
   {
     feature: 'Equalizer & DSP',
     stock: 'No companion app or user-facing audio controls.',
-    kumi: '10-band RV32F parametric EQ, 16 presets (Harman Target, ISO 226, genres…), volume-adaptive ISO 226 dynamic loudness, crossfeed, soft limiter, L/R swap, live stereo VU meters and volume limit.',
+    kumi: 'Two-layer RV32F EQ (AutoEQ headphone base + 10-band PEQ with 16 presets + 5-band Tone), live 24-band post-DSP RTA spectrum, EBU R128 LUFS / 4× True-Peak & optional Auto-Level, ISO 226 dynamic loudness, Subsonic HPF, LR2 Mono-Bass, crossfeed, soft limiter, L/R swap and volume limit.',
     ja: {
       feature: 'イコライザーと DSP',
       stock: '公式アプリやユーザー向けの音質設定手段がありません。',
-      kumi: '10 バンド RV32F EQ、16 種のプリセット、音量連動 ISO 226 ラウドネス、クロスフィード、リミッター、左右入替、VU メーター、音量上限。',
+      kumi: '2 層 RV32F EQ（AutoEQ＋10 バンド PEQ 16 プリセット＋5 バンド Tone）、24 バンド RTA スペクトル、LUFS・4× True-Peak＆自動レベル調整、ISO 226 動的ラウドネス、サブソニック・モノベース、クロスフィード、リミッター、音量上限。',
     },
   },
   {
@@ -143,11 +143,11 @@ export const comparison = [
   {
     feature: 'Keyboard customization',
     stock: 'Fixed matrix; remapping requires an Android Accessibility workaround.',
-    kumi: '4 layers, Tap/Hold keys, sticky modifiers, Caps Word, 8 key combos (chords), HID mouse keys, 8 × 16-step macros and 9 case hotkeys inside the case — works on phone and PC.',
+    kumi: '4 layers, Tap/Hold keys, sticky modifiers, Caps Word, 8 key combos (chords), HID mouse keys, 8 × 16-step macros, hardware HID Consumer double-tap media gestures (works screen-off & on PC) and 9 case hotkeys inside the case.',
     ja: {
       feature: 'キーボードのカスタマイズ',
       stock: '固定配列。変更には Android のユーザー補助機能が必要です。',
-      kumi: '4 レイヤー、タップ／長押し、ワンショット修飾、Caps Word、8 スロットのコンボ、HID マウスキー、8 マクロ、9 ケースホットキーをケース内で処理。',
+      kumi: '4 レイヤー、タップ／長押し、ワンショット修飾、Caps Word、8 コンボ、HID マウスキー、8 マクロ、画面オフや PC でも効くハードウェア 2 回押しメディア操作、9 ケースホットキーをケース内で処理。',
     },
   },
   {
@@ -163,11 +163,11 @@ export const comparison = [
   {
     feature: 'Updates & safety',
     stock: 'Windows vendor tool; single image.',
-    kumi: 'Ed25519-signed A/B updates from Android or CLI, 30 s auto-confirm, hardware watchdog and full return to stock.',
+    kumi: 'Ed25519-signed A/B updates with monotonic anti-rollback and FLAG_LAB separation, release-locked dev endpoints, hardware Shift + Backspace BootROM guard, emergency keymap passthrough, hardware watchdog and full return to stock.',
     ja: {
       feature: '更新と安全性',
       stock: 'Windows 専用ツール、単一イメージ。',
-      kumi: 'Ed25519 署名付き A/B 更新、30 秒自動確認・ロールバック、ウォッチドッグ、純正ファームウェアへの復元。',
+      kumi: 'アンチロールバック＆FLAG_LAB 分離付き Ed25519 署名 A/B 更新、常用スロットでの dev 機能遮断、Shift + Backspace 長押し BootROM 保護、緊急パススルー、ウォッチドッグ、純正復元。',
     },
   },
 ] as const;
@@ -187,10 +187,10 @@ export const browserMatrix = [
     env: 'Kumi firmware · Android Chrome (on MindOne)',
     state: 'works',
     mark: '●',
-    note: 'Works directly in Chrome on the phone over WebUSB with no root and no app needed — Kumi exposes a dedicated vendor interface (FF/4B/01) with WebUSB & MS OS 2.0 descriptors.',
+    note: 'Works directly in Chrome on the phone over WebUSB with no root and no app needed — Kumi exposes a dedicated vendor interface (FF/4B/01) with MS OS 2.0 WinUSB descriptors (WebUSB landing-page BOS is opt-in via `--features webusb`).',
     ja: {
       env: 'Kumi · Android 版 Chrome（MindOne 本体）',
-      note: 'MindOne 上の Chrome から WebUSB で直接操作できます（root 不要・アプリ不要）。Kumi は専用のベンダーインターフェース（FF/4B/01）を公開しています。',
+      note: 'MindOne 上の Chrome から WebUSB で直接操作できます（root 不要・アプリ不要）。Kumi は MS OS 2.0 WinUSB 対応の専用ベンダーインターフェース（FF/4B/01）を公開しています（WebUSB BOS 通知は安全のため `--features webusb` のオプトイン）。',
     },
   },
   {
@@ -250,10 +250,10 @@ export const hardwareBlocks = [
   },
   {
     label: 'USB interfaces',
-    value: 'MUSB High Speed (480 Mb/s) VID:PID 1209:0001 — combined HID keyboard + consumer + 3-button mouse/wheel (Report IDs 1–3), UAC2 audio (auto-enabled on jack), vendor postcard-rpc (class FF / subclass 4B / proto 01, bulk 0x03 OUT / 0x82 IN) + MS OS 2.0 WinUSB & WebUSB BOS',
+    value: 'MUSB High Speed (480 Mb/s) VID:PID 1209:0001 — combined HID keyboard + consumer + optional 3-button mouse/wheel (Report IDs 1–3), UAC2 audio (auto-enabled on jack), vendor postcard-rpc (class FF / subclass 4B / proto 01, bulk 0x03 OUT / 0x82 IN) + MS OS 2.0 WinUSB (opt-in WebUSB BOS), keyed SipHash-2-4 serial',
     ja: {
       label: 'USB 構成',
-      value: 'MUSB High Speed（1209:0001）— HID キーボード＋コンシューマ＋マウス複合、UAC2 オーディオ、ベンダー postcard-rpc（FF/4B/01、Bulk 0x03/0x82）+ MS OS 2.0 / WebUSB',
+      value: 'MUSB High Speed（1209:0001）— HID キーボード＋コンシューマ＋マウス複合、UAC2 オーディオ、ベンダー postcard-rpc（FF/4B/01、Bulk 0x03/0x82）+ MS OS 2.0 WinUSB（WebUSB BOS はオプトイン）、鍵付き SipHash-2-4 シリアル',
     },
   },
   {
@@ -278,11 +278,11 @@ export const sdkCrates = [
   {
     name: 'kumi-icd',
     scale: 'no_std · postcard-rpc schema',
-    body: 'Single source of truth for all 45 RPC endpoints, 4 event topics, data structures, validation limits, and packet framing shared across firmware, host tools and web clients.',
+    body: 'Single source of truth for all 55 RPC endpoints (+ ping), 4 event topics, data structures, validation limits, and packet framing shared across firmware, host tools and web clients.',
     ja: {
       name: 'kumi-icd',
       scale: 'no_std · postcard-rpc スキーマ',
-      body: '45 個の RPC エンドポイント、4 種のイベントトピック、型定義、バリデーション境界を一つに集約した共通プロトコルクレート。',
+      body: '55 個の RPC エンドポイント（＋ping）、4 種のイベントトピック、型定義、バリデーション境界を一つに集約した共通プロトコルクレート。',
     },
   },
   {

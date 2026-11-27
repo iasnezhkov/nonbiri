@@ -47,12 +47,12 @@ export const profile = {
     github: 'https://github.com/iasnezhkov',
     linkedin: 'https://linkedin.com/in/iasnezhkov',
   },
-  summary: `Software engineer with seven years of professional Python across backend and platform work — startups, high-traffic consumer products, regulated fintech and telecom — specialising in application security. Builds the platforms and automation that put security scanning, triage and remediation inside the CI/CD pipelines teams already use. Has built an application-security platform from scratch at two companies, leading the technical side of both.`,
+  summary: `Software engineer with ten years of professional Python across backend and platform work — startups, high-traffic consumer products, regulated fintech and telecom — specialising in application security. Builds the platforms and automation that put security scanning, triage and remediation inside the CI/CD pipelines teams already use. Has built an application-security platform from scratch at two companies, leading the technical side of both.`,
   ja: {
     name: 'イリヤ・スネシコフ',
     headline: 'リードソフトウェアエンジニア — バックエンド・プラットフォーム',
     specialisation: 'アプリケーションセキュリティ',
-    summary: `バックエンドとプラットフォームの領域で 7年間 Python を用いて開発してきたソフトウェアエンジニアです。スタートアップ、大規模トラフィックのコンシューマ向け製品、規制の厳しい金融、通信と経験し、アプリケーションセキュリティを専門としています。セキュリティのスキャン・トリアージ・修正を、開発チームがすでに使っている CI/CD パイプラインの中に組み込むためのプラットフォームと自動化を構築してきました。2社でアプリケーションセキュリティ基盤をゼロから立ち上げ、いずれも技術面を主導しています。`,
+    summary: `バックエンドとプラットフォームの領域で 10年間 Python を用いて開発してきたソフトウェアエンジニアです。スタートアップ、大規模トラフィックのコンシューマ向け製品、規制の厳しい金融、通信と経験し、アプリケーションセキュリティを専門としています。セキュリティのスキャン・トリアージ・修正を、開発チームがすでに使っている CI/CD パイプラインの中に組み込むためのプラットフォームと自動化を構築してきました。2社でアプリケーションセキュリティ基盤をゼロから立ち上げ、いずれも技術面を主導しています。`,
   },
 } as const;
 
@@ -406,13 +406,13 @@ export const kumiCaseProject: CvProject = {
   repoHref: 'https://github.com/iasnezhkov/kumi',
   reposLabel: 'github.com/iasnezhkov/kumi',
   summary:
-    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard-and-DAC phone case with source-available no_std Rust firmware and an Ed25519-verified A/B bootloader with automatic rollback: asynchronous UAC2 audio up to 384 kHz / DSD256, a 10-band parametric EQ, DVFS with ~99.5% idle sleep, an in-case keyboard engine, a WebUSB configurator and a no-root Android companion app with an offline autocomplete keyboard.',
+    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard-and-DAC phone case with source-available no_std Rust firmware and an Ed25519-verified A/B bootloader with anti-rollback, release-locked diagnostics and hardware-chord BootROM gating: async UAC2 up to 384 kHz / DSD256, two-layer EQ, live 24-band RTA & LUFS auto-leveling, ~99% WFI idle DVFS, in-case QMK layers & media gestures, WebUSB configurator and a no-root Android app with a 20-language offline keyboard.',
   tech: ['Rust (no_std)', 'RISC-V', 'Embassy USB', 'UAC2 / DSP', 'Kotlin', 'Jetpack Compose', 'WebUSB'],
   ja: {
     name: 'Kumi — iKKO Snap ケース向けカスタム Rust ファームウェアと Android アプリ',
     href: '/ja/mindone/case',
     summary:
-      'RISC-V（SPV5048）搭載のキーボード＆ DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと、自動ロールバック付きの Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、10 バンドのパラメトリック EQ、約 99.5% を待機で過ごす DVFS、ケース内キーボードエンジン、WebUSB 設定ツール、オフライン予測変換キーボードを備えた root 不要の Android アプリ。',
+      'RISC-V（SPV5048）搭載のキーボード＆ DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと、アンチロールバック・常用スロット保護・物理キー保護 BootROM を備えた Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、2 層 EQ・24 バンド RTA・LUFS 自動レベル調整、約 99% を WFI 待機で過ごす DVFS、ケース内 QMK レイヤー＆メディア操作、WebUSB 設定ツール、20 言語オフライン予測変換キーボードを備えた root 不要の Android アプリ。',
   },
 };
 
@@ -429,26 +429,44 @@ export const taikiProject: CvProject = {
   },
 };
 
-export const cvProjects: readonly CvProject[] = [taikiProject, kumiCaseProject];
-
-/**
- * Not an app, so not in `projects`: no store listing, and the apps copy on
- * /about would stop being true if it joined that list.
- */
+/** The phone: not an app, so not in `projects`, which the home page and the share cards read. */
 export const research = {
   name: 'MindOne — Android 17 for a phone with no published source',
   href: '/mindone',
   reposLabel: 'github.com/iasnezhkov — kernel · device tree',
   summary:
-    'Moved a retail MediaTek Helio G99 phone from its Android 12-generation vendor platform to Android 17 without vendor source: Google’s android17-6.18 GKI core with the board’s drivers ported as vendor modules, a device tree rebuilt from the stock binary, and own AIDL services in place of closed HALs for audio, sensors, GNSS, camera and video. Runs LineageOS 24 with everything working except the built-in virtual SIM; a public build is in preparation.',
+    'Moved a retail MediaTek Helio G99 phone from its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s android17-6.18 GKI core with the board’s drivers ported as vendor modules (including DW9781 hardware camera OIS), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera and video, and 25+ fixes contributed upstream to Linux, ACK and LineageOS. Runs LineageOS 24 with everything working except the built-in virtual SIM; a public build is in preparation.',
   tech: ['Linux 6.18', 'Android GKI', 'C', 'C++', 'Rust', 'AIDL', 'Device Tree', 'Kleaf', 'AOSP', 'LineageOS'],
   ja: {
     name: 'MindOne — ソース非公開の端末に Android 17 を',
     href: '/ja/mindone',
     summary:
-      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Android 12 世代の基盤から Android 17 へ移しました。Google の android17-6.18 GKI コアに基板のドライバをベンダーモジュールとして移植し、デバイスツリーは出荷時のバイナリから復元、音声・センサー・GNSS・カメラ・動画は非公開の HAL に代わる自作の AIDL サービスです。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作し、一般向けのビルドを準備中です。',
+      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google の android17-6.18 GKI コアに基板ドライバ（DW9781 光学手ぶれ補正 OIS を含む）をベンダーモジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・動画は自作の AIDL サービス。開発中に見つけた 25 件以上の修正を Linux・ACK・LineageOS 本流へ還元しています。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作し、一般向けビルドを準備中です。',
   },
 } as const;
+
+/** The phone as the CV and About list it, beside the other projects. */
+export const mindoneProject: CvProject = {
+  name: research.name,
+  href: research.href,
+  repoHref: 'https://github.com/iasnezhkov',
+  reposLabel: research.reposLabel,
+  summary: research.summary,
+  tech: research.tech,
+  ja: research.ja,
+};
+
+/** One list, no research apart: Taiki, then the phone and its case. */
+export const cvProjects: readonly CvProject[] = [taikiProject, mindoneProject, kumiCaseProject];
+
+/** About lists the same three, then the two apps for Japan. */
+export const aboutProjects = [
+  projects.find((project) => project.name === 'Taiki')!,
+  { ...research, name: 'MindOne', ja: { ...research.ja, name: 'MindOne' } },
+  { ...kumiCaseProject, name: 'Kumi', ja: { ...kumiCaseProject.ja, name: 'Kumi' } },
+  projects.find((project) => project.name === 'Suji')!,
+  projects.find((project) => project.name === 'Gokaku')!,
+] as const;
 
 export const education = {
   institution: 'Southern Federal University (SFEDU)',

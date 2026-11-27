@@ -1,4 +1,4 @@
-export const updated = new Date('2026-11-26');
+export const updated = new Date('2026-11-27');
 
 export const keywords = [
   'iKKO MindOne',
@@ -25,11 +25,11 @@ export const device = {
   specs: [
     { label: 'Chip', value: 'MediaTek Helio G99', ja: { label: 'チップ', value: 'MediaTek Helio G99' } },
     { label: 'Memory', value: '8 GB RAM · 256 GB storage', ja: { label: 'メモリ', value: 'RAM 8 GB · ストレージ 256 GB' } },
-    { label: 'Screen', value: 'Square AMOLED under sapphire glass', ja: { label: '画面', value: 'サファイアガラスの正方形 AMOLED' } },
-    { label: 'Camera', value: '50 MP, flips between back and front', ja: { label: 'カメラ', value: '5000 万画素、回転して背面と前面を兼ねる' } },
+    { label: 'Screen', value: '4.02" 96 Hz square AMOLED under sapphire glass', ja: { label: '画面', value: '4.02 型 96 Hz 正方形 AMOLED（サファイアガラス）' } },
+    { label: 'Camera', value: '50 MP Sony IMX766 with OIS, flips between back and front', ja: { label: 'カメラ', value: '5000 万画素 Sony IMX766（OIS 光学手ぶれ補正）、回転して背面と前面を兼ねる' } },
     { label: 'Size', value: '86 × 72 mm, about a credit card', ja: { label: 'サイズ', value: '86 × 72 mm、クレジットカードほど' } },
     { label: 'Shipped with', value: 'Android 15', ja: { label: '出荷時', value: 'Android 15' } },
-    { label: 'Runs now', value: 'Android 17 · LineageOS 24', ja: { label: '現在', value: 'Android 17 · LineageOS 24' } },
+    { label: 'Runs now', value: 'Android 17 · LineageOS 24 (64-bit only)', ja: { label: '現在', value: 'Android 17 · LineageOS 24（完全 64 ビット）' } },
   ],
   ja: {
     blurb:
@@ -78,9 +78,9 @@ export const built = [
   },
   {
     name: 'Open replacements for closed parts',
-    scale: 'own Android services: audio, sensors, location, camera, video',
-    body: 'Sound, sensors, location, the camera and video each go through a service written for this phone instead of the original closed one. Open code is what lets them move to new versions of Android, and what lets them be improved.',
-    ja: { name: '閉じた部品をオープンな実装に', scale: '自作の Android サービス：音声、センサー、位置情報、カメラ、動画', body: '音声、センサー、位置情報、カメラ、動画は、元の非公開のものではなく、この端末のために書いたサービスを通ります。オープンなコードだから新しい Android に移せますし、改良もできます。' },
+    scale: 'own AIDL services, hardware OIS & 64-bit only',
+    body: 'Sound, sensors, location, the camera (including the DW9781 optical image stabiliser), haptics and video each go through services written for this phone instead of the original closed ones. Everything runs pure 64-bit with SELinux enforcing, and 25+ bugs found along the way have been sent upstream to Linux, Android Common Kernel and LineageOS.',
+    ja: { name: '閉じた部品をオープンな実装に', scale: '自作 AIDL サービス・光学手ぶれ補正 OIS・完全 64 ビット', body: '音声、センサー、位置情報、カメラ（DW9781 光学手ぶれ補正 OIS を含む）、振動、動画は、元の非公開実装ではなくこの端末のために書いたサービスを通ります。SELinux enforcing・完全 64 ビットで動作し、開発中に見つかった 25 件以上の不具合修正を Linux・Android Common Kernel・LineageOS 本流へ還元しています。' },
   },
   {
     name: 'Newer parts from sister phones',
@@ -96,10 +96,10 @@ export const features = [
   { en: 'Wi-Fi', ja: 'Wi-Fi' },
   { en: 'Bluetooth', ja: 'Bluetooth' },
   { en: 'NFC', ja: 'NFC' },
-  { en: 'Flip camera', ja: '回転カメラ' },
+  { en: 'Flip camera & OIS', ja: '回転カメラ＆光学手ぶれ補正' },
   { en: 'Fingerprint', ja: '指紋認証' },
   { en: 'Speaker and microphone', ja: 'スピーカーとマイク' },
-  { en: 'Smooth screen', ja: 'なめらかな画面' },
+  { en: '96 Hz screen', ja: '96 Hz 画面' },
   { en: 'GPS', ja: 'GPS' },
   { en: 'Video', ja: '動画' },
   { en: 'Charging and sleep', ja: '充電とスリープ' },
@@ -110,8 +110,8 @@ export const features = [
 export const development = [
   {
     name: 'A version you can install',
-    body: 'A download on GitHub with step-by-step instructions, and later updates delivered through the phone’s own Updater app. It will come without Google apps, with a guide to adding them.',
-    ja: { name: '自分の端末に入れられる版', body: 'GitHub でのダウンロードと、一つずつ説明したインストール手順。その後の更新は端末のアップデーターアプリから届きます。Google アプリは含めず、追加する方法を案内します。' },
+    body: 'A ready-to-install download with step-by-step instructions from stock Android 15, and later updates delivered through the phone’s own Updater app. It will come without Google apps, with a guide to adding them.',
+    ja: { name: '自分の端末に入れられる版', body: '出荷時 Android 15 から順を追って導入できるビルドと手順書。その後の更新は端末のアップデーターアプリから届きます。Google アプリは含めず、追加する方法を案内します。' },
   },
   {
     name: 'Everyday polish',
@@ -120,8 +120,8 @@ export const development = [
   },
   {
     name: 'Software for the Snap case',
-    body: 'Kumi 1.0.1 — custom Rust firmware, signed A/B updates, 10-band EQ, in-case key layers, Strip IME and a no-root Android app — is now live on GitHub.',
-    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、署名付き A/B 更新、10 バンド EQ、ケース内キーレイヤー、Strip IME、root 不要 Android アプリを備えた Kumi 1.0.1 を GitHub で公開しました。' },
+    body: 'Kumi 1.1.0 — custom Rust firmware, signed A/B updates with anti-rollback, keyboard-chord security, live 24-band RTA & LUFS auto-leveling, two-layer EQ, in-case key layers, 20-language Strip IME and a no-root Android app — is published on GitHub.',
+    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、アンチロールバック付き署名 A/B 更新、物理キーコード認証、24 バンド RTA ＆ LUFS 自動レベル調整、2 層 EQ、ケース内キーレイヤー、20 言語対応 Strip IME、root 不要 Android アプリを備えた Kumi 1.1.0 を GitHub で公開しています。' },
   },
   {
     name: 'Staying current',
@@ -134,20 +134,20 @@ export const repos = [
   {
     name: 'Device tree · lineage-24.0',
     href: 'https://github.com/iasnezhkov/android_device_ikko_mindone',
-    body: 'LineageOS 24 / Android 17: own AIDL services for audio, sensors, GNSS, the camera provider and the vibrator, in-tree V4L2 Codec2 video and Rust modem helpers, 64-bit only. The lineage-23.2 branch keeps Android 16 on Linux 6.12.',
-    ja: { body: 'LineageOS 24 / Android 17。音声、センサー、GNSS、カメラプロバイダ、バイブレーターの自作 AIDL サービス、ツリー内の V4L2 Codec2 による動画、Rust によるモデム補助ツール。64 ビットのみ。lineage-23.2 ブランチには Linux 6.12 の Android 16 版が残っています。' },
+    body: 'LineageOS 24 / Android 17: own AIDL services for audio, sensors, GNSS, camera (with DW9781 OIS) and vibrator, in-tree V4L2 Codec2 video, and Rust modem / external-SIM helpers — 64-bit only, SELinux enforcing. The lineage-23.2 branch keeps Android 16 on Linux 6.12.',
+    ja: { body: 'LineageOS 24 / Android 17。音声、センサー、GNSS、カメラ（DW9781 OIS 対応）、バイブレーターの自作 AIDL サービス、ツリー内の V4L2 Codec2 動画、Rust によるモデム／外部 SIM 補助サービス。完全 64 ビット・SELinux enforcing。lineage-23.2 ブランチには Linux 6.12 の Android 16 版が残っています。' },
   },
   {
     name: 'Kernel · android17-6.18',
     href: 'https://github.com/iasnezhkov/android_kernel_ikko_mindone',
-    body: 'Device modules, DTB/DTBO and a Kleaf DDK build over Google’s android17-6.18 GKI core. The previous android16-6.12 line and the earlier android14-6.1 port are kept.',
-    ja: { body: 'Google の android17-6.18 GKI コアの上に載るデバイスモジュール、DTB/DTBO、Kleaf DDK のビルド。以前の android16-6.12 系列と android14-6.1 の移植も残しています。' },
+    body: 'Device modules (including DW9781 OIS), DTB/DTBO and a Kleaf DDK build over Google’s android17-6.18 GKI core. The previous android16-6.12 line and the earlier android14-6.1 port are kept.',
+    ja: { body: 'Google の android17-6.18 GKI コアの上に載るデバイスモジュール（DW9781 OIS を含む）、DTB/DTBO、Kleaf DDK のビルド。以前の android16-6.12 系列と android14-6.1 の移植も残しています。' },
   },
   {
     name: 'Snap Case · Kumi',
     href: 'https://github.com/iasnezhkov/kumi',
-    body: 'Custom no_std Rust firmware, verified A/B bootloader, open postcard-rpc SDK, desktop CLI and no-root Android app + Strip IME for the iKKO Snap keyboard & CS43198 DAC case.',
-    ja: { body: 'iKKO Snap キーボード＆CS43198 DAC ケース向けのカスタム no_std Rust ファームウェア、署名付き A/B ブートローダ、postcard-rpc SDK、CLI、root 不要 Android アプリ＆Strip IME。' },
+    body: 'Custom no_std Rust firmware, verified A/B bootloader with anti-rollback and hardware-chord presence gating, studio DSP (24-band RTA, LUFS, two-layer EQ), open postcard-rpc SDK, desktop CLI and no-root Android app + 20-language Strip IME.',
+    ja: { body: 'iKKO Snap キーボード＆CS43198 DAC ケース向けのカスタム no_std Rust ファームウェア、アンチロールバック＆物理キー認証付き署名 A/B ブートローダ、24 バンド RTA・LUFS・2 層 EQ 対応 DSP、postcard-rpc SDK、CLI、root 不要 Android アプリ＆20 言語 Strip IME。' },
   },
 ] as const;
 

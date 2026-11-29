@@ -1,14 +1,44 @@
 ---
 import { getCollection } from 'astro:content';
 import Fresh from '../../layouts/Fresh.astro';
-import { isTranslated } from '../../lib/apps.ts';
+import { isTranslated, type TranslatedApp } from '../../lib/apps.ts';
 import Shot from '../../components/Shot.astro';
+import { DRIVING_COPY, DRIVING_REGION, isDrivingApp, pickDrivingApps } from '../../lib/driving.ts';
 import { STATUS } from '../../lib/status.ts';
 
-const apps = (await getCollection('apps'))
+type Showcase =
+  | { kind: 'single'; app: TranslatedApp; hero: TranslatedApp['data']['shots'][number] | undefined }
+  | { kind: 'driving'; apps: { app: TranslatedApp; hero: TranslatedApp['data']['shots'][number] | undefined }[] };
+
+const ordered = (await getCollection('apps'))
   .filter(isTranslated)
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((app) => ({ app, hero: app.data.shots[app.data.hero] ?? app.data.shots[0] }));
+  .sort((a, b) => a.data.order - b.data.order);
+const driving = pickDrivingApps(ordered);
+
+const showcases: Showcase[] = [];
+let addedDriving = false;
+for (const app of ordered) {
+  if (isDrivingApp(app.id)) {
+    if (!addedDriving) {
+      addedDriving = true;
+      showcases.push({
+        kind: 'driving',
+        apps: driving.map((entry) => ({
+          app: entry,
+          hero: entry.data.shots[entry.data.hero] ?? entry.data.shots[0],
+        })),
+      });
+    }
+    continue;
+  }
+  showcases.push({
+    kind: 'single',
+    app,
+    hero: app.data.shots[app.data.hero] ?? app.data.shots[0],
+  });
+}
+
+const drivingCopy = DRIVING_COPY.ja;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -45,44 +75,111 @@ const schema = {
     </section>
   </div>
 
-  {apps.map(({ app, hero }, index) => (
+  {showcases.map((entry, index) => (
     <div class="page">
       <section class="spread grid">
-        <div class={index % 2 === 0 ? 'col-c' : 'col-d'}>
-          <p class="micro micro--accent">
-            {String(index + 1).padStart(2, '0')} — {STATUS.ja[app.data.status]}
-          </p>
-          <a href={`/ja/${app.id}`}>
-            <h2 class="mag-2 mt-md">{app.data.ja.name}</h2>
-          </a>
-          <p class="mag-3 mt-lg">{app.data.ja.tagline}</p>
-          <p class="note mt-xl">{app.data.ja.summary}</p>
-          <p class="micro mt-lg">{app.data.platforms.join(' · ')}</p>
-        </div>
+        {entry.kind === 'single' ? (
+          <>
+            <div class={index % 2 === 0 ? 'col-c' : 'col-d'}>
+              <p class="micro micro--accent">
+                {String(index + 1).padStart(2, '0')} — {STATUS.ja[entry.app.data.status]}
+              </p>
+              <a href={`/ja/${entry.app.id}`}>
+                <h2 class="mag-2 mt-md">{entry.app.data.ja.name}</h2>
+              </a>
+              <p class="mag-3 mt-lg">{entry.app.data.ja.tagline}</p>
+              <p class="note mt-xl">{entry.app.data.ja.summary}</p>
+              <p class="micro mt-lg">{entry.app.data.platforms.join(' · ')}</p>
+            </div>
 
-        {hero && (
-          <figure
-            class:list={[
-              index % 2 === 0 ? 'col-d' : 'col-c',
-              'plate',
-              hero.device === 'iphone' ? 'plate--phone' : hero.device === 'mac' ? 'plate--mac' : 'plate--pad',
-              hero.framed ? 'plate--framed' : 'plate--bare',
-            ]}
-          >
-            <input class="plate__toggle" type="checkbox" id={`shot-${app.id}`} />
-            <label class="plate__open" for={`shot-${app.id}`}>
-              <Shot src={hero.src} srcDark={hero.srcDark} alt={hero.alt} width={900} eager={index === 0} />
-            </label>
-            <label class="plate__zoom" for={`shot-${app.id}`} aria-label="閉じる">
-              <Shot
-                src={hero.src}
-                srcDark={hero.srcDark}
-                alt={hero.alt}
-                width={hero.src.width}
-                decorative
-              />
-            </label>
-          </figure>
+            {entry.hero && (
+              <figure
+                class:list={[
+                  index % 2 === 0 ? 'col-d' : 'col-c',
+                  'plate',
+                  entry.hero.device === 'iphone'
+                    ? 'plate--phone'
+                    : entry.hero.device === 'mac'
+                      ? 'plate--mac'
+                      : 'plate--pad',
+                  entry.hero.framed ? 'plate--framed' : 'plate--bare',
+                ]}
+              >
+                <input class="plate__toggle" type="checkbox" id={`shot-${entry.app.id}`} />
+                <label class="plate__open" for={`shot-${entry.app.id}`}>
+                  <Shot
+                    src={entry.hero.src}
+                    srcDark={entry.hero.srcDark}
+                    alt={entry.hero.alt}
+                    width={900}
+                    eager={index === 0}
+                  />
+                </label>
+                <label class="plate__zoom" for={`shot-${entry.app.id}`} aria-label="閉じる">
+                  <Shot
+                    src={entry.hero.src}
+                    srcDark={entry.hero.srcDark}
+                    alt={entry.hero.alt}
+                    width={entry.hero.src.width}
+                    decorative
+                  />
+                </label>
+              </figure>
+            )}
+          </>
+        ) : (
+          <>
+            <div class={index % 2 === 0 ? 'col-c' : 'col-d'}>
+              <p class="micro micro--accent">
+                {String(index + 1).padStart(2, '0')} — {drivingCopy.eyebrow}
+              </p>
+              <a href="/ja/driving">
+                <h2 class="mag-2 mt-md">合格・及格</h2>
+              </a>
+              <p class="mag-3 mt-lg">{drivingCopy.homeTagline}</p>
+              <p class="note mt-xl">{drivingCopy.homeSummary}</p>
+              <ul class="ship ship--pair mt-xl">
+                {entry.apps.map(({ app }) => (
+                  <li>
+                    <p class="ship__name">
+                      <a href={`/ja/${app.id}`}>{app.data.ja.name}</a>
+                    </p>
+                    <p class="ship__meta micro">
+                      <span class="micro--accent">
+                        {DRIVING_REGION[app.id as keyof typeof DRIVING_REGION].ja}
+                      </span>
+                      <span>{STATUS.ja[app.data.status]}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p class="micro mt-lg">
+                <a class="link" href="/ja/driving">{drivingCopy.compare}</a>
+              </p>
+            </div>
+
+            <div class:list={[index % 2 === 0 ? 'col-d' : 'col-c', 'pair']}>
+              {entry.apps.map(({ app, hero }) =>
+                hero && (
+                  <figure class:list={['plate', 'plate--phone', hero.framed ? 'plate--framed' : 'plate--bare']}>
+                    <input class="plate__toggle" type="checkbox" id={`shot-${app.id}`} />
+                    <label class="plate__open" for={`shot-${app.id}`}>
+                      <Shot src={hero.src} srcDark={hero.srcDark} alt={hero.alt} width={440} />
+                    </label>
+                    <label class="plate__zoom" for={`shot-${app.id}`} aria-label="閉じる">
+                      <Shot
+                        src={hero.src}
+                        srcDark={hero.srcDark}
+                        alt={hero.alt}
+                        width={hero.src.width}
+                        decorative
+                      />
+                    </label>
+                  </figure>
+                ),
+              )}
+            </div>
+          </>
         )}
       </section>
     </div>

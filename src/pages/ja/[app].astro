@@ -5,6 +5,7 @@ import Fresh from '../../layouts/Fresh.astro';
 import Shot from '../../components/Shot.astro';
 import { profile } from '../../data/cv.ts';
 import { isTranslated, softwareApplicationSchema, type TranslatedApp } from '../../lib/apps.ts';
+import { DRIVING_NAV, DRIVING_REGION, isDrivingApp, pickDrivingApps } from '../../lib/driving.ts';
 import { STATUS } from '../../lib/status.ts';
 
 interface Props { app: TranslatedApp }
@@ -19,6 +20,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
 const { app } = Astro.props;
 const d = app.data;
 const ja = d.ja;
+const drivingSiblings = isDrivingApp(app.id)
+  ? pickDrivingApps((await getCollection('apps')).filter(isTranslated))
+  : [];
 
 const groups = d.facts.reduce<{ name: string; items: typeof d.facts }[]>((out, fact) => {
   const name = ja.factGroups[fact.group ?? ''] ?? fact.group ?? '';
@@ -57,6 +61,20 @@ const schema = softwareApplicationSchema(d, {
       )}
 
       <div class="opener__type">
+        {drivingSiblings.length > 0 && (
+          <nav class="series" aria-label={DRIVING_NAV.ja.aria}>
+            <a class="series__root" href="/ja/driving">{DRIVING_NAV.ja.label}</a>
+            <span class="series__sep" aria-hidden="true">/</span>
+            {drivingSiblings.map((sibling) => (
+              <a
+                href={`/ja/${sibling.id}`}
+                aria-current={sibling.id === app.id ? 'page' : undefined}
+              >
+                {DRIVING_REGION[sibling.id as keyof typeof DRIVING_REGION].ja} · {sibling.data.ja.name}
+              </a>
+            ))}
+          </nav>
+        )}
         <p class="micro micro--accent">{STATUS.ja[d.status]}</p>
         <h1 class="mag-1 mt-md">{ja.name}</h1>
         <p class="mag-3 mt-lg">{ja.tagline}</p>

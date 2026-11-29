@@ -34,6 +34,7 @@ const PROBE = [
   '.note',
   '.read',
   '.source__choices',
+  '.series',
   '.mag-1',
   '.mag-2',
   '.mag-3',

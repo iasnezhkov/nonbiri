@@ -89,6 +89,14 @@ const CARDS: Card[] = [
   },
   ...(await appCards()),
   {
+    slug: 'driving',
+    brand: 'nonbiri',
+    eyebrow: 'Driving tests · Japan & Taiwan',
+    title: 'Driving',
+    kanji: '免許',
+    subtitle: 'Gokaku (Japan) and Jige (Taiwan) — offline exam trainers',
+  },
+  {
     slug: 'about',
     brand: 'nonbiri',
     eyebrow: 'About',

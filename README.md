@@ -13,7 +13,7 @@ repetition in one offline-first iPad app, all running on a single progress
 record. A six-section teacher side sits on the same data.
 
 **Gokaku** — a free offline trainer for Japan's written driving exams, on the
-App Store. Each of its 932 true/false questions carries a verbatim quote from
+App Store. Each of its 941 true/false questions carries a verbatim quote from
 the National Police Agency rulebook the exam is written from.
 
 **Jige** — a free offline trainer for Taiwan's 2026 car and motorcycle written

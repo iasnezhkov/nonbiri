@@ -34,10 +34,10 @@ in 30 minutes with a 45 pass mark). On the App Store for iOS:
 https://apps.apple.com/app/id6799978043 — the code is cross-platform, but there is no
 Android release yet.
 
-932 true/false questions, every one carrying a verbatim quote from the 教則, the
+941 true/false questions, every one carrying a verbatim quote from the 教則, the
 National Police Agency rulebook the real exam is written from, with the chapter
-reference. The bank is machine-verified against a pinned corpus — the 49th revision of
-13 November 2024 — so a quote that stops matching flags itself. 208 official sign images
+reference. The bank is machine-verified against a pinned corpus — the 51st revision of
+6 November 2026 — so a quote that stops matching flags itself. 208 official sign images
 with 144 questions built on them, and the full catalogue is browsable and searchable on
 its own, with flashcards over any selection. Each question is tagged with one of seven
 trap types and accuracy is tracked per trap. Missed questions queue themselves; any

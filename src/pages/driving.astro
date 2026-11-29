@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import Shot from '../components/Shot.astro';
+import Fresh from '../layouts/Fresh.astro';
+import { DRIVING_COPY, DRIVING_REGION, pickDrivingApps } from '../lib/driving.ts';
+import { STATUS } from '../lib/status.ts';
+
+const apps = pickDrivingApps(await getCollection('apps'));
+const copy = DRIVING_COPY.en;
+
+const items = apps.map((app) => {
+  const lead = app.data.shots[app.data.hero] ?? app.data.shots[0];
+  const detail = app.data.shots[2] ?? lead;
+  const region = DRIVING_REGION[app.id as keyof typeof DRIVING_REGION].en;
+  return { app, lead, detail, region };
+});
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: copy.title,
+  description: copy.description,
+  url: new URL('/driving', Astro.site).href,
+  inLanguage: 'en',
+  hasPart: items.map(({ app }) => ({
+    '@type': 'SoftwareApplication',
+    name: app.data.name,
+    url: new URL(`/${app.id}`, Astro.site).href,
+  })),
+};
+---
+
+<Fresh title={copy.title} description={copy.description} alternate="/ja/driving">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <div class="page">
+    <section class="opener opener--compact">
+      <div class="opener__field"></div>
+      <div class="opener__spine vertical vertical--huge mincho" lang="ja" aria-hidden="true">免許</div>
+
+      <div class="opener__type">
+        <p class="micro micro--accent">{copy.eyebrow}</p>
+        <h1 class="mag-1 mt-md">{copy.heading}</h1>
+        <p class="mag-3 mt-lg">{copy.tagline}</p>
+        <p class="read mt-xl">{copy.summary}</p>
+      </div>
+
+      <div class="opener__art opener__art--pair">
+        <div class="pair">
+          {items.map(({ app, lead }) =>
+            lead && (
+              <figure class:list={['plate', 'plate--phone', lead.framed ? 'plate--framed' : 'plate--bare']}>
+                <input class="plate__toggle" type="checkbox" id={`driving-lead-${app.id}`} />
+                <label class="plate__open" for={`driving-lead-${app.id}`}>
+                  <Shot src={lead.src} srcDark={lead.srcDark} alt={lead.alt} width={360} eager />
+                </label>
+                <label class="plate__zoom" for={`driving-lead-${app.id}`} aria-label="Close">
+                  <Shot src={lead.src} srcDark={lead.srcDark} alt={lead.alt} width={lead.src.width} decorative />
+                </label>
+              </figure>
+            ),
+          )}
+        </div>
+      </div>
+
+      <div class="opener__strip">
+        <ul class="ship ship--pair">
+          {items.map(({ app, region }) => (
+            <li>
+              <p class="ship__name">
+                <a href={`/${app.id}`}>
+                  {app.data.name}
+                  {app.data.kanji && <span class="mincho"> {app.data.kanji}</span>}
+                </a>
+              </p>
+              <p class="ship__meta micro">
+                <span class="micro--accent">{region}</span>
+                <span>{STATUS.en[app.data.status]}</span>
+                <span>{app.data.platforms.join(' · ')}</span>
+              </p>
+              <p class="note mt-sm">{app.data.tagline}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  {items.map(({ app, detail, region }, index) => (
+    <div class="page">
+      <section class="spread grid">
+        <div class={index % 2 === 0 ? 'col-c' : 'col-d'}>
+          <p class="micro micro--accent">
+            {String(index + 1).padStart(2, '0')} · {region} — {STATUS.en[app.data.status]}
+          </p>
+          <a href={`/${app.id}`}>
+            <h2 class="mag-2 mt-md">
+              {app.data.name}
+              {app.data.kanji && <span class="mincho"> {app.data.kanji}</span>}
+            </h2>
+          </a>
+          <p class="mag-3 mt-lg">{app.data.tagline}</p>
+          <p class="note mt-xl">{app.data.summary}</p>
+          <ul class="tags mt-xl">
+            <li><a class="link" href={`/${app.id}`}>{copy.open} {app.data.name}</a></li>
+            {app.data.links.appStore && (
+              <li>
+                <a class="link" href={app.data.links.appStore} target="_blank" rel="noopener">
+                  {copy.appStore}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {detail && (
+          <figure
+            class:list={[
+              index % 2 === 0 ? 'col-d' : 'col-c',
+              'plate',
+              'plate--phone',
+              detail.framed ? 'plate--framed' : 'plate--bare',
+            ]}
+          >
+            <input class="plate__toggle" type="checkbox" id={`driving-shot-${app.id}`} />
+            <label class="plate__open" for={`driving-shot-${app.id}`}>
+              <Shot src={detail.src} srcDark={detail.srcDark} alt={detail.alt} width={520} />
+            </label>
+            <label class="plate__zoom" for={`driving-shot-${app.id}`} aria-label="Close">
+              <Shot src={detail.src} srcDark={detail.srcDark} alt={detail.alt} width={detail.src.width} decorative />
+            </label>
+          </figure>
+        )}
+      </section>
+    </div>
+  ))}
+
+  <section class="statement statement--soft">
+    <div class="page">
+      <p class="micro">{copy.whyEyebrow}</p>
+      <p class="statement__t mt-lg">{copy.whyTitle}</p>
+      <p class="note mt-xl">{copy.whyBody}</p>
+    </div>
+  </section>
+</Fresh>

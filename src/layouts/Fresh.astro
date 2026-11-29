@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import type { BrandName } from '../styles/tokens.d.ts';
+import { DRIVING_NAV, isDrivingApp, isDrivingPath } from '../lib/driving.ts';
 import '../styles/tokens.css';
 import '../styles/fresh.css';
 
@@ -80,6 +81,29 @@ const docsFor = (app: (typeof ordered)[number]) =>
 const appHref = (app: (typeof ordered)[number]) =>
   lang === 'ja' && app.data.ja ? `/ja/${app.id}` : `/${app.id}`;
 
+type NavItem = { label: string; href: string; active: boolean };
+const navApps: NavItem[] = [];
+let addedDriving = false;
+for (const app of ordered) {
+  if (isDrivingApp(app.id)) {
+    if (!addedDriving) {
+      addedDriving = true;
+      navApps.push({
+        label: DRIVING_NAV[lang].label,
+        href: `${root}/driving`,
+        active: isDrivingPath(path, root),
+      });
+    }
+    continue;
+  }
+  const href = appHref(app);
+  navApps.push({
+    label: lang === 'ja' ? (app.data.ja?.name ?? app.data.name) : app.data.name,
+    href,
+    active: path === href || path.startsWith(`${href}/`),
+  });
+}
+
 const other = lang === 'ja' ? 'en' : 'ja';
 const alt = alternate ? { href: alternate, lang: other } : null;
 
@@ -90,9 +114,11 @@ const englishHref = path.replace(/^\/ja/, '') || '/';
 const card =
   path === `${root}/about` || path === `${root}/cv`
     ? 'about'
-    : brand === 'nonbiri'
-      ? 'default'
-      : brand;
+    : path === `${root}/driving`
+      ? 'driving'
+      : brand === 'nonbiri'
+        ? 'default'
+        : brand;
 const cardUrl = absolute(`/og/${card}.png`);
 
 const LANGS = [
@@ -183,9 +209,9 @@ const LANGS = [
           </div>
 
         <nav class="masthead__nav" aria-label="Primary">
-          {ordered.map((app) => (
-            <a href={appHref(app)} aria-current={path === appHref(app) ? 'page' : undefined}>
-              {lang === 'ja' ? (app.data.ja?.name ?? app.data.name) : app.data.name}
+          {navApps.map((item) => (
+            <a href={item.href} aria-current={item.active ? 'page' : undefined}>
+              {item.label}
             </a>
           ))}
           <a href={`${root}/mindone`} aria-current={path === `${root}/mindone` || path.startsWith(`${root}/mindone/`) ? 'page' : undefined}>

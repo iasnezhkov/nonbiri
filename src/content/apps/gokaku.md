@@ -4,7 +4,7 @@ kanji: 合格
 tagline: A trainer for Japan’s written driving exam
 summary: >-
   A free trainer for Japan’s written driving exams — 外免切替, 仮免 and 本免. Each of
-  its 932 true/false questions carries a verbatim quote from the 教則, the National
+  its 941 true/false questions carries a verbatim quote from the 教則, the National
   Police Agency rulebook the exam is written from, so an answer you disagree with
   can be checked against the source rather than taken on trust.
 brand: gokaku
@@ -28,7 +28,7 @@ features:
       away.
   - title: Written over the rulebook, not from memory
     body: >-
-      All 932 statements are built on the rulebook's own wording rather than
+      All 941 statements are built on the rulebook's own wording rather than
       paraphrased from it, and every quote is machine-checked against that text.
       When the rules are amended, a question whose quote no longer matches raises
       a flag instead of quietly going stale.
@@ -90,11 +90,11 @@ sample:
   ruleEn: Designation of the minimum speed for motor vehicles.
   ruleJa: 自動車の最低速度の指定
   reference: 教則 付表3（1）26（規制標識）
-  edition: 49th revision · 13 November 2024
+  edition: Consolidated text · 6 November 2026 (51st revision)
 facts:
   - group: 問題 · questions
     label: Total
-    value: '932'
+    value: '941'
   - group: 問題 · questions
     label: Built on signs
     value: '144'
@@ -106,7 +106,7 @@ facts:
     value: '208'
   - group: 出典 · sources
     label: 教則 revision
-    value: '49'
+    value: '51'
   - group: 出典 · sources
     label: Topics
     value: '13'
@@ -193,7 +193,7 @@ ja:
   # opening clause has been told the app is for foreigners before being told
   # what it is.
   summary: >-
-    仮免・本免・外免切替に対応した無料の学科試験練習アプリ。932問すべてに、
+    仮免・本免・外免切替に対応した無料の学科試験練習アプリ。941問すべてに、
     試験の出典である警察庁『交通の教則』からの原文引用が付いています。答えに
     納得できないときは、鵜呑みにせず出典そのものを確認できます。
   statement: >-
@@ -207,7 +207,7 @@ ja:
         いときは鵜呑みにせず確かめられますし、日本語原文はワンタップで開けます。
     - title: 教則の記述の上に作られている
       body: >-
-        932問はすべて、教則を言い換えるのではなく、その原文の上に作られています。
+        941問はすべて、教則を言い換えるのではなく、その原文の上に作られています。
         引用は機械的に照合され、規則が改まって原文と食い違った問題は、黙って古び
         るのではなく要確認の印が付きます。
     - title: クイズではなく、試験の形式で

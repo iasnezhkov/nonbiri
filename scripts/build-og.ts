@@ -85,7 +85,7 @@ const CARDS: Card[] = [
     brand: 'nonbiri',
     eyebrow: 'Nonbiri — のんびり',
     title: 'Small apps,\nunhurried.',
-    subtitle: 'Suji, Gokaku and Taiki',
+    subtitle: 'Suji, Gokaku, Jige and Taiki',
   },
   ...(await appCards()),
   {

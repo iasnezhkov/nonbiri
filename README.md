@@ -16,6 +16,12 @@ record. A six-section teacher side sits on the same data.
 App Store. Each of its 932 true/false questions carries a verbatim quote from
 the National Police Agency rulebook the exam is written from.
 
+**Jige** — a free offline trainer for Taiwan's 2026 car and motorcycle written
+driving exams, built from the same multi-flavor Flutter codebase as Gokaku.
+2,154 official Highway Bureau three-choice questions, 136 offline hazard video
+questions, explanations in ten languages and 1,300 verbatim ROC statute
+citations. In final testing for iOS and iPadOS.
+
 **Taiki** — an agentic development environment (ADE) for the Mac. It collects what is
 known about a product and passes it to the coding agents already in use (Claude Code,
 Codex, OpenCode, Antigravity). Agents can look up data within limits a person sets, and

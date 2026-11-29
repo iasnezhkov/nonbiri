@@ -5,7 +5,7 @@ import { foldCjk } from './lib/cjk.ts';
 
 const japaneseProse = () => z.string().transform(foldCjk);
 
-const brand = z.enum(['suji', 'gokaku', 'taiki']);
+const brand = z.enum(['suji', 'gokaku', 'jige', 'taiki']);
 const platform = z.enum(['iOS', 'iPadOS', 'macOS', 'Android']);
 const status = z.enum(['in-development', 'testing', 'released']);
 const device = z.enum(['iphone', 'ipad', 'ipad-landscape', 'mac']);
@@ -51,10 +51,13 @@ const apps = defineCollection({
       sample: z
         .object({
           claim: z.string(),
-          correct: z.boolean(),
+          choices: z.array(z.string()).optional(),
+          correct: z.boolean().optional(),
+          mark: z.string().optional(),
+          verdict: z.string().optional(),
           note: z.string(),
           ruleEn: z.string(),
-          /** The 教則's own wording, transcribed verbatim — never translated. */
+          /** Verbatim Japanese rule text (教則) or Japanese translation of a foreign statute. */
           ruleJa: z.string().optional(),
           reference: z.string(),
           edition: z.string(),
@@ -94,7 +97,14 @@ const apps = defineCollection({
             .default([]),
           body: japaneseProse(),
           disclaimer: japaneseProse().optional(),
-          sample: z.object({ claim: japaneseProse(), note: japaneseProse() }).optional(),
+          sample: z
+            .object({
+              claim: japaneseProse(),
+              choices: z.array(japaneseProse()).optional(),
+              verdict: japaneseProse().optional(),
+              note: japaneseProse(),
+            })
+            .optional(),
           notes: z.array(z.object({ term: z.string(), body: japaneseProse() })).default([]),
         })
         .optional(),

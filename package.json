@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "description": "nonbiri.dev — Ilia Snezhkov: Suji, Gokaku and Taiki",
+  "description": "nonbiri.dev — Ilia Snezhkov: Suji, Gokaku, Jige and Taiki",
   "engines": {
     "node": ">=24.0.0"
   },

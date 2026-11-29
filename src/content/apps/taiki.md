@@ -11,7 +11,7 @@ brand: taiki
 category: DeveloperApplication
 platforms: [macOS]
 status: testing
-order: 3
+order: 4
 features:
   - title: Tasks from anywhere, with everything about them
     body: >-

@@ -372,6 +372,19 @@ export const projects = [
     },
   },
   {
+    name: 'Jige',
+    href: '/jige',
+    summary:
+      'Offline trainer for Taiwan’s 2026 car and motorcycle written driving exams, built from the same multi-flavor Flutter codebase as Gokaku. 2,154 official Highway Bureau three-choice questions, 136 hazard-perception video questions bundled offline (119 clips), 1,300 verbatim ROC statute citations, explanations in ten languages and five independent official exam languages; no account, no network, no data collected.',
+    tech: ['Flutter', 'Dart', 'Swift / Live Activity', 'Python'],
+    ja: {
+      name: '及格',
+      href: '/ja/jige',
+      summary:
+        '合格と同じマルチフレーバー Flutter 基盤から構築した、台湾2026年新制度の普通車・バイク学科試験オフライン練習アプリ。交通部公路局の公式3択2,154問、オフライン収録の危険予測動画136問（119本）、現行台湾法令の逐語引用1,300問、10言語の解説と5言語の公式出題言語に対応。アカウントなし・通信なし・データ収集なし。',
+    },
+  },
+  {
     name: 'Taiki',
     href: '/taiki',
     summary:
@@ -459,13 +472,14 @@ export const mindoneProject: CvProject = {
 /** One list, no research apart: Taiki, then the phone and its case. */
 export const cvProjects: readonly CvProject[] = [taikiProject, mindoneProject, kumiCaseProject];
 
-/** About lists the same three, then the two apps for Japan. */
+/** About lists the same three, then the study and exam apps. */
 export const aboutProjects = [
   projects.find((project) => project.name === 'Taiki')!,
   { ...research, name: 'MindOne', ja: { ...research.ja, name: 'MindOne' } },
   { ...kumiCaseProject, name: 'Kumi', ja: { ...kumiCaseProject.ja, name: 'Kumi' } },
   projects.find((project) => project.name === 'Suji')!,
   projects.find((project) => project.name === 'Gokaku')!,
+  projects.find((project) => project.name === 'Jige')!,
 ] as const;
 
 export const education = {

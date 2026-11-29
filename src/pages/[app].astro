@@ -169,9 +169,18 @@ const schema = softwareApplicationSchema(d, {
         <div class="col-a">
           <p class="micro">One question, in full</p>
           <blockquote class="source__claim mt-lg">{d.sample.claim}</blockquote>
+          {d.sample.choices && (
+            <ol class="caps mt-lg">
+              {d.sample.choices.map((choice, index) => (
+                <li>{`${['①', '②', '③'][index] ?? `${index + 1}.`} ${choice}`}</li>
+              ))}
+            </ol>
+          )}
           <p class="micro micro--accent mt-lg">
-            <span class="source__mark" aria-hidden="true">{d.sample.correct ? '○' : '×'}</span>
-            {d.sample.correct ? ' True' : ' False'}
+            <span class="source__mark" aria-hidden="true">
+              {d.sample.mark ?? (d.sample.correct ? '○' : '×')}
+            </span>
+            {' '}{d.sample.verdict ?? (d.sample.correct ? 'True' : 'False')}
           </p>
         </div>
         <div class="col-b">

@@ -961,10 +961,40 @@ h3 {
   margin: 0;
 }
 
+.source__choices {
+  display: grid;
+  gap: var(--s-sm);
+  list-style: none;
+  padding: 0;
+}
+
+.source__choices li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--s-sm);
+  font-size: var(--t-body);
+  line-height: var(--lh-normal);
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.source__choice-n {
+  color: var(--faint);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.source__verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+}
+
 .source__mark {
   font-size: clamp(28px, 3vw, 44px);
   line-height: 1;
   color: var(--accent-text);
+  flex: none;
 }
 
 .source__ref {

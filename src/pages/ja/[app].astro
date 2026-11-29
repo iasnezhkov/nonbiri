@@ -170,17 +170,22 @@ const schema = softwareApplicationSchema(d, {
           <p class="micro">一問まるごと</p>
           <blockquote class="source__claim mt-lg">{ja.sample?.claim ?? d.sample.claim}</blockquote>
           {(ja.sample?.choices ?? d.sample.choices) && (
-            <ol class="caps mt-lg">
+            <ol class="source__choices mt-lg">
               {(ja.sample?.choices ?? d.sample.choices ?? []).map((choice, index) => (
-                <li>{`${['①', '②', '③'][index] ?? `${index + 1}.`} ${choice}`}</li>
+                <li>
+                  <span class="source__choice-n" aria-hidden="true">
+                    {['①', '②', '③'][index] ?? `${index + 1}.`}
+                  </span>
+                  <span>{choice}</span>
+                </li>
               ))}
             </ol>
           )}
-          <p class="micro micro--accent mt-lg">
+          <p class="source__verdict micro micro--accent mt-lg">
             <span class="source__mark" aria-hidden="true">
               {d.sample.mark ?? (d.sample.correct ? '○' : '×')}
             </span>
-            {' '}{ja.sample?.verdict ?? d.sample.verdict ?? (d.sample.correct ? '正しい' : '誤り')}
+            <span>{ja.sample?.verdict ?? d.sample.verdict ?? (d.sample.correct ? '正しい' : '誤り')}</span>
           </p>
         </div>
         <div class="col-b">

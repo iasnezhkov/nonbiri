@@ -33,6 +33,7 @@ const PROBE = [
   '.micro',
   '.note',
   '.read',
+  '.source__choices',
   '.mag-1',
   '.mag-2',
   '.mag-3',

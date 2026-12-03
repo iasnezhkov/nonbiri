@@ -1,0 +1,443 @@
+---
+import Fresh from '../../../layouts/Fresh.astro';
+import Liability from '../../../components/Liability.astro';
+import MindOneSketch from '../../../components/MindOneSketch.astro';
+import { updated } from '../../../data/mindone.ts';
+
+const updatedOn = new Intl.DateTimeFormat('ja-JP', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(updated);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'iKKO MindOne LineageOS 24 WebUSB インストーラ',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Desktop Chromium (WebUSB)',
+  description:
+    'iKKO MindOne 向け LineageOS 24（Android 17・Linux 6.18 GKI）のブラウザ WebUSB インストーラ。書き込み前にすべての SHA-256 をローカル検証します。',
+  url: new URL('/ja/mindone/install', Astro.site).href,
+  inLanguage: 'ja',
+  dateModified: updated.toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Ilia Snezhkov', url: 'https://nonbiri.dev/about' },
+};
+---
+
+<Fresh
+  title="MindOne に LineageOS 24 を導入 — WebUSB インストーラ"
+  description="iKKO MindOne 向け LineageOS 24（Android 17・Linux 6.18 GKI）の WebUSB インストーラ。すべての SHA-256 をブラウザ内で検証してから書き込みます。"
+  lang="ja"
+  alternate="/mindone/install"
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <script type="module" src="/mindone-installer/app.mjs"></script>
+
+  <div class="page">
+    <section class="opener opener--compact">
+      <div class="opener__field"></div>
+
+      <div class="opener__type">
+        <p class="micro micro--accent">
+          <a class="link" href="/ja/mindone">iKKO MindOne</a> · LineageOS 24（Android 17）
+        </p>
+        <h1 class="mag-1 mag-1--cjk mt-md">導入ツール</h1>
+        <p class="mag-3 mt-lg">デスクトップ版 Chromium から WebUSB で LineageOS 24 を導入します。</p>
+        <p class="read mt-xl">
+          リリース一式を手元にダウンロードして選択してください。端末へ 1 バイトも送る前に、すべてのイメージと zip の SHA-256 をブラウザ内で検証します。書き込み先は 6 つの起動パーティションに限定しています。
+        </p>
+        <div class="inst__actions mt-xl">
+          <span class="inst__badge" id="env-badge">ブラウザを確認中…</span>
+          <span class="inst__badge" id="overall-progress-badge">0 / 9 steps done</span>
+          <a class="link" href="/ja/mindone">MindOne の概要へ戻る</a>
+        </div>
+        <p class="micro mt-lg">
+          <span>Linux 6.18 GKI · 完全 64 ビット · 更新 </span>
+          <time datetime={updated.toISOString()}>{updatedOn}</time>
+        </p>
+      </div>
+
+      <div class="opener__art opener__art--sketch">
+        <MindOneSketch lang="ja" />
+      </div>
+    </section>
+  </div>
+
+  <div class="page">
+    <nav class="inst__strip" id="step-strip" aria-label="インストール手順"></nav>
+    <section id="env-warnings" class="inst__stack mt-md" aria-live="polite"></section>
+
+    <section class="spread--tight inst__workspace">
+      <div class="inst__steps inst">
+        <article class="inst__step" id="step-0">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-0">0</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">はじめる前に</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-0">Waiting</span>
+              </div>
+              <p class="note">端末をつなぐ前に前提を確認してください。ブートローダ解除と初期化によりユーザーデータは消去されます。</p>
+            </div>
+          </div>
+          <div class="inst__checks">
+            <label class="inst__check">
+              <input type="checkbox" id="chk-stock-ota" />
+              <span>純正 Android 15 を最新の公式 iKKO OTA まで更新済みである（コミュニティ OTA は純正モデム・TEE・ブートローダを書き換えません）。</span>
+            </label>
+            <label class="inst__check">
+              <input type="checkbox" id="chk-backup" />
+              <span>大切なデータをバックアップ済みで、解除と初期化で <code>/data</code> が消去されることを理解している。</span>
+            </label>
+            <label class="inst__check">
+              <input type="checkbox" id="chk-power" />
+              <span>電池残量が 50% 以上あり、信頼できるデータ通信用 USB ケーブルを使い、platform-tools がある場合は事前に <code>adb kill-server</code> を実行した。</span>
+            </label>
+          </div>
+          <div class="callout callout-info">
+            <strong>パーティション保護：</strong>書き込めるのは
+            <code>boot</code>・<code>vendor_boot</code>・<code>dtbo</code>・<code>vbmeta</code>・<code>vbmeta_system</code>・<code>vbmeta_vendor</code> の 6 つのみです。
+            <code>preloader</code>・<code>gpt</code>・<code>lk</code>・<code>tee</code>・<code>nvram</code>・<code>proinfo</code>・<code>super</code> への書き込みはコード上で拒否します。
+          </div>
+        </article>
+
+        <article class="inst__step" id="step-1">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-1">1</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">リリースファイルを選択して SHA-256 を検証</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-1">Waiting</span>
+              </div>
+              <p class="note">ダウンロードしたリリースフォルダ（<code>SHA256SUMS</code>、6 つの <code>.img</code>、<code>copy-partitions-mindone.zip</code>、<code>lineage-24.0-*.zip</code>）を選ぶか、個別ファイルを選択してください。</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <label class="inst__btn inst__btn--primary" for="input-release-dir">リリースフォルダを選択</label>
+            <input id="input-release-dir" type="file" {...({ webkitdirectory: '' } as Record<string, string>)} multiple hidden />
+            <label class="inst__btn" for="input-release-files">ファイルを個別に選択</label>
+            <input id="input-release-files" type="file" multiple hidden />
+          </div>
+          <div class="inst__progress hidden" id="hash-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="hash-progress-label">検証中…</span>
+              <span id="hash-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="hash-progress" max="100" value="0"></progress>
+          </div>
+          <p id="bundle-status" class="status-line muted">ファイルが未選択です。</p>
+          <div id="manifest-meta" class="inst__meta hidden"></div>
+          <div class="inst__table-wrap">
+            <table class="inst__table hidden" id="file-table">
+              <thead>
+                <tr>
+                  <th>ファイル</th>
+                  <th>サイズ</th>
+                  <th>SHA-256</th>
+                  <th>状態</th>
+                </tr>
+              </thead>
+              <tbody id="file-table-body"></tbody>
+            </table>
+          </div>
+
+          <details class="inst__details">
+            <summary>任意：MindTheGapps 17（Android 17 arm64）を初回起動前に入れる</summary>
+            <p class="note"><code>MindTheGapps-17.0.0-arm64-*.zip</code> と、あれば <code>.sha256sum</code> を選択します。Google アプリなし（Vanilla）で使う場合は未選択のままにします。</p>
+            <div class="inst__actions">
+              <label class="inst__btn" for="input-gapps">GApps zip を選択（+.sha256sum 可）</label>
+              <input id="input-gapps" type="file" multiple hidden />
+              <button type="button" class="inst__btn inst__btn--ghost" id="btn-clear-gapps">GApps を解除</button>
+            </div>
+            <p id="gapps-status" class="status-line muted">GApps 未選択（Vanilla 導入）。</p>
+          </details>
+        </article>
+
+        <article class="inst__step" id="step-2">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-2">2</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">MindOne を接続（ADB 自動誘導または Fastboot）</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-2">Waiting</span>
+              </div>
+              <p class="note">Android 側で USB デバッグが有効なら ADB 接続から端末確認・Fastboot 再起動まで自動で行えます。すでに Fastboot 画面にいる場合はスキップしてください。</p>
+            </div>
+          </div>
+
+          <div class="inst__substep" id="adb-block">
+            <div class="inst__substep-head">
+              <h3>方法 A · 通常起動中の Android（USB デバッグ・任意）</h3>
+              <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-skip-adb">スキップ（すでに Fastboot）</button>
+            </div>
+            <p class="note">ブラウザ内で WebCrypto により ADB 認証を行い、MindOne の機種・電池・OEM ロック解除を確認して Fastboot へ再起動します。</p>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--primary" id="btn-connect-adb">Android に接続（ADB）</button>
+              <button type="button" class="inst__btn hidden" id="btn-recheck-adb">再確認</button>
+              <button type="button" class="inst__btn inst__btn--primary hidden" id="btn-adb-reboot-fb">Fastboot へ再起動</button>
+              <button type="button" class="inst__btn inst__btn--ghost hidden" id="btn-disconnect-adb">ADB 切断</button>
+            </div>
+            <div id="adb-device-info" class="inst__meta hidden"></div>
+            <div id="adb-guidance" class="callout hidden" aria-live="polite"></div>
+            <p id="adb-status" class="status-line muted">任意 — 通常起動中の Android を接続するか、下の Fastboot へ進んでください。</p>
+          </div>
+
+          <div class="inst__substep" id="fb-block">
+            <div class="inst__substep-head">
+              <h3>方法 B · ブートローダ（Fastboot）</h3>
+              <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm hidden" id="btn-show-adb">ADB 手順を表示</button>
+            </div>
+            <p class="note">端末に <code>=&gt; FASTBOOT mode...</code> が表示されたら接続してスロットとロック状態を確認します。</p>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--primary" id="btn-connect-fb">Fastboot に接続（WebUSB）</button>
+              <button type="button" class="inst__btn inst__btn--warn hidden" id="btn-unlock-fb">ブートローダ解除（データ消去）</button>
+              <button type="button" class="inst__btn inst__btn--ghost hidden" id="btn-disconnect-fb">切断</button>
+            </div>
+            <details class="inst__details">
+              <summary>USB 転送オプション（詳細設定）</summary>
+              <div class="inst__transport">
+                <label class="inst__field">
+                  <span>転送チャンクサイズ：</span>
+                  <select id="select-fb-chunk">
+                    <option value="1048576" selected>1 MiB（既定）</option>
+                    <option value="262144">256 KiB</option>
+                    <option value="16384">16 KiB</option>
+                    <option value="4096">4 KiB</option>
+                  </select>
+                </label>
+                <label class="inst__check">
+                  <input type="checkbox" id="chk-fb-zlp" />
+                  <span>パケットサイズ境界で末尾 USB Zero-Length Packet（ZLP）を送る</span>
+                </label>
+              </div>
+            </details>
+            <div id="fb-device-info" class="inst__meta hidden"></div>
+            <p id="fb-status" class="status-line muted">未接続。</p>
+          </div>
+        </article>
+
+        <article class="inst__step" id="step-3">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-3">3</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">6 つの起動イメージを書き込む</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-3">Waiting</span>
+              </div>
+              <p class="note">検証済みの <code>boot</code>・<code>vendor_boot</code>・<code>dtbo</code>・<code>vbmeta</code>・<code>vbmeta_system</code>・<code>vbmeta_vendor</code> を現在のスロットに書き込みます。</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-flash-images" disabled>現在のスロットへ 6 イメージを書き込む</button>
+          </div>
+          <div class="inst__progress hidden" id="flash-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="flash-progress-label">待機中</span>
+              <span id="flash-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="flash-progress" max="100" value="0"></progress>
+          </div>
+          <p id="flash-status" class="status-line muted">先に手順 0〜2 を完了してください。</p>
+        </article>
+
+        <article class="inst__step" id="step-4">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-4">4</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">LineageOS Recovery を起動して ADB Sideload を開く</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-4">Waiting</span>
+              </div>
+              <p class="note">Recovery へ再起動し、端末画面で ADB サイドロード待機状態にします。</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-reboot-recovery" disabled>reboot-recovery を送信</button>
+          </div>
+          <div class="phone-action-box">
+            <div class="phone-action-title">MindOne の画面での操作</div>
+            <ol class="phone-steps">
+              <li>約 10 秒待って黒い <strong>LineageOS Recovery</strong> メニューが出るのを待ちます。</li>
+              <li><strong>Apply update</strong> をタップします。</li>
+              <li><strong>Apply from ADB</strong> をタップします（<em>"Now send the package…"</em> と表示されます）。</li>
+            </ol>
+          </div>
+          <label class="inst__check">
+            <input type="checkbox" id="chk-recovery-ready" />
+            <span>MindOne が LineageOS Recovery の <strong>Apply update → Apply from ADB</strong> 待機画面になっている。</span>
+          </label>
+          <details class="inst__details" id="details-manual-combo">
+            <summary>電源オフから手動で Recovery に入るキー操作（必要な場合のみ）</summary>
+            <p class="note">
+              <strong>左上の iKKO OS キー＋電源ボタン</strong>を長押しして起動メニューを開きます（音量上＋電源ではありません）。
+              左上キーで <code>[Recovery Mode]</code> を選び、<strong>音量下</strong>で確定します。電源投入時に音量下を押し続けないでください（Factory Mode に入ります）。
+            </p>
+          </details>
+        </article>
+
+        <article class="inst__step" id="step-5">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-5">5</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3"><code>copy-partitions-mindone.zip</code> をサイドロード</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-5">Waiting</span>
+              </div>
+              <p class="note">非アクティブ側のスロットへ純正ファームウェアを安全に複製します（<code>tee_a</code> 5 MiB / <code>tee_b</code> 6 MiB のサイズ差に対応）。</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-sideload-copy" disabled>Recovery ADB に接続して copy-partitions を送信</button>
+          </div>
+          <div class="inst__progress hidden" id="copy-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="copy-progress-label">待機中…</span>
+              <span id="copy-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="copy-progress" max="100" value="0"></progress>
+          </div>
+          <p id="copy-status" class="status-line muted">端末に "Now send the package…" と表示されてから実行します。</p>
+        </article>
+
+        <article class="inst__step" id="step-6">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-6">6</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">データ初期化と Recovery 再起動</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-6">Waiting</span>
+              </div>
+              <p class="note">暗号化データを初期化し、<code>copy-partitions</code> 後の論理パーティションを解除するため Recovery を再起動します。</p>
+            </div>
+          </div>
+          <div class="phone-action-box">
+            <div class="phone-action-title">MindOne の画面での操作（順番に 3 回）</div>
+            <ol class="phone-steps">
+              <li><strong>Factory reset → Format data/factory reset → Format data</strong> をタップ。</li>
+              <li>メインメニューへ戻り、<strong>Advanced → Reboot to recovery</strong> をタップ（必須）。</li>
+              <li>再起動後、<strong>Apply update → Apply from ADB</strong> をタップ。</li>
+            </ol>
+          </div>
+          <label class="inst__check">
+            <input type="checkbox" id="chk-formatted" />
+            <span>データ初期化、<strong>Advanced → Reboot to recovery</strong>、および <strong>Apply update → Apply from ADB</strong> を完了した。</span>
+          </label>
+        </article>
+
+        <article class="inst__step" id="step-7">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-7">7</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">LineageOS 24 本体をサイドロード</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-7">Waiting</span>
+              </div>
+              <p class="note">検証済みの <code>lineage-24.0-*.zip</code> をメモリに一括展開せず、WebUSB <code>sideload-host</code> でストリーミング転送します。</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-sideload-rom" disabled>Recovery ADB に接続して LineageOS 24 を送信</button>
+          </div>
+          <div class="inst__progress hidden" id="rom-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="rom-progress-label">待機中…</span>
+              <span id="rom-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="rom-progress" max="100" value="0"></progress>
+          </div>
+          <div id="rom-pause-callout" class="callout callout-info hidden" aria-live="polite"></div>
+          <p id="rom-status" class="status-line muted">先に手順 1 と 6 を完了してください。</p>
+          <div id="post-rom-prompt-callout" class="phone-action-box hidden" aria-live="polite"></div>
+        </article>
+
+        <article class="inst__step" id="step-8">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-8">8</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">任意：MindTheGapps 17 と初回起動</h2>
+                <span class="step-badge step-badge-optional" id="badge-step-8">Final step</span>
+              </div>
+              <p class="note">手順 1 で MindTheGapps 17 を選んだ場合は初回起動前に入れます。Vanilla 導入ならそのまま起動します。</p>
+            </div>
+          </div>
+          <div id="gapps-stopgate" class="inst__stack hidden">
+            <div class="callout callout-danger">
+              <strong>GApps 導入前の必須確認：</strong>
+              GApps を入れる前に Android を起動してはいけません。手順 7 の直後に表示される <em>"Do you want to reboot to recovery now?"</em> で <strong>Yes</strong> を選ぶ（または <strong>Advanced → Reboot to recovery</strong>）ことで新しいスロットへ切り替えます。
+            </div>
+            <div class="phone-action-box">
+              <div class="phone-action-title">MindOne の画面での操作</div>
+              <ol class="phone-steps">
+                <li>ROM 導入直後の確認画面で <strong>Yes</strong> をタップし、新しいスロットの Recovery へ再起動。</li>
+                <li>再起動後、<strong>Apply update → Apply from ADB</strong> をタップ。</li>
+                <li>下の <strong>GApps を送信</strong> を押し、端末に <strong>Signature verification failed — Install anyway?</strong> と出たら <strong>Yes</strong> をタップ（MindTheGapps 17 のみ正常動作）。</li>
+                <li>完了後、<strong>Reboot system now</strong> をタップ。</li>
+              </ol>
+            </div>
+            <label class="inst__check">
+              <input type="checkbox" id="chk-slot-switched" />
+              <span>新しいスロットの Recovery へ再起動し、<strong>Apply update → Apply from ADB</strong> を開いた。</span>
+            </label>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--primary" id="btn-sideload-gapps" disabled>Recovery ADB に接続して GApps を送信</button>
+            </div>
+            <div class="inst__progress hidden" id="gapps-progress-wrap">
+              <div class="inst__progress-meta">
+                <span id="gapps-progress-label">待機中…</span>
+                <span id="gapps-progress-pct">0%</span>
+              </div>
+              <progress class="inst__bar" id="gapps-progress" max="100" value="0"></progress>
+            </div>
+            <div id="gapps-sig-callout" class="callout callout-warn hidden" aria-live="polite">
+              <strong>MindOne の画面を確認してください：</strong>
+              MindTheGapps は独自鍵で署名されているため <em>"Signature verification failed — Install anyway?"</em> と表示されます。端末で <strong>Yes</strong> をタップしてください。
+            </div>
+            <p id="gapps-sideload-status" class="status-line muted">スロット切替の確認待ち。</p>
+          </div>
+          <div id="vanilla-finish" class="phone-action-box">
+            <div class="phone-action-title">MindOne の画面での操作（Vanilla 導入）</div>
+            <ol class="phone-steps">
+              <li>手順 7 完了後に <em>"Reboot to recovery now?"</em> と出たら <strong>No</strong> をタップします。</li>
+              <li><strong>Reboot system now</strong> をタップして LineageOS 24 を起動します。</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="inst__step">
+          <div class="inst__log-head">
+            <h2 class="mag-3">診断ログ</h2>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--ghost" id="btn-copy-log">ログをコピー</button>
+              <button type="button" class="inst__btn inst__btn--ghost" id="btn-clear-log">クリア</button>
+            </div>
+          </div>
+          <pre id="log-output" class="inst__log"></pre>
+        </article>
+      </div>
+
+      <aside class="inst__phone-rail" aria-label="iKKO MindOne 端末プレビュー">
+        <div class="inst__phone-panel">
+          <div class="inst__phone-head">
+            <span class="inst__phone-badge" id="phone-badge">Step 0 · Prerequisites</span>
+            <button type="button" class="inst__chip hidden" id="btn-phone-auto">Live follow</button>
+          </div>
+          <div class="inst__phone-stage" id="phone-svg-mount"></div>
+          <div class="inst__phone-caption">
+            <h3 id="phone-title">Prepare MindOne</h3>
+            <p class="note" id="phone-caption">左の前提チェックを確認してから USB を接続します。</p>
+            <div class="inst__phone-action" id="phone-action-hint">左の 3 つの確認項目をチェック</div>
+          </div>
+          <div class="inst__phone-nav">
+            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-prev">← Prev</button>
+            <span class="inst__phone-pos" id="phone-nav-pos">Live · 0 / 8</span>
+            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-next">Next →</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <Liability tight lang="ja" />
+  </div>
+</Fresh>

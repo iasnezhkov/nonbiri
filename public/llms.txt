@@ -104,24 +104,28 @@ macOS only.
 ## MindOne — /mindone
 
 Unofficial Android 17 for the iKKO MindOne, a card-sized phone on a MediaTek Helio G99
-that shipped with Android 15 on an Android 12-generation vendor platform, with no
-published source for its kernel, device tree or hardware layers. The whole stack was
-brought up to date from the hardware up, by one developer and from the outside: Google's
-android17-6.18 kernel core with the board's drivers ported to it (including DW9781
-hardware camera OIS), a device tree rebuilt from the stock binary, pure 64-bit userspace
-with SELinux enforcing, and open replacements for the closed audio, sensor, location,
-camera, vibrator and video services, with 25+ fixes contributed upstream to Linux,
-Android Common Kernel and LineageOS. It runs LineageOS 24, and everything the phone can
-do works except the built-in virtual SIM.
+that shipped with Android 15 on Linux 5.10 LTS (EOL December 2026) and an Android
+12-generation vendor platform, with no published source for its kernel, device tree or
+hardware layers. The whole stack was brought up to date from the hardware up, by one
+developer and from the outside: Google's prebuilt android17-6.18 GKI kernel core with
+~210 board drivers ported as Kleaf modules (including 50 MP IMX766 capture, hardware OIS
+on i2c-4@0x69 fw 0x5A30, and DW9800W autofocus), a device tree rebuilt from the stock
+binary, pure 64-bit userspace with SELinux enforcing, and open AIDL replacements for the
+closed audio, sensor, location, camera, side fingerprint, vibrator and V4L2 Codec2 video
+services, with 25+ fixes contributed upstream to Linux, Android Common Kernel and
+LineageOS. It runs LineageOS 24, and everything the phone can do works except the
+built-in virtual SIM.
 
-It is the developer's own phone. A public download, without Google apps and with a guide
-to adding them, is in preparation; the source code is already on GitHub as two
-repositories, the device tree and the kernel. Independent and unofficial, with no
-connection to iKKO, MediaTek or the LineageOS project.
+It is the developer's own phone. A zero-backend WebUSB browser installer (supporting ADB
+autopilot, 6-image Fastboot allowlist, and Recovery sideload with a live MindOne preview)
+is published at /mindone/install; the first public community release archive and OTA
+updater feed (/updater/lineageos.json) are in final release-candidate testing. The source
+code is on GitHub as two repositories, the device tree and the kernel. Independent and
+unofficial, with no connection to iKKO, MediaTek or the LineageOS project.
 
 ## Kumi (Snap Case) — /mindone/case
 
-Source-available no_std Rust firmware (Kumi 1.1.0), verified Ed25519 A/B bootloader with
+Source-available no_std Rust firmware (Kumi 1.2.0), verified Ed25519 A/B bootloader with
 anti-rollback and FLAG_LAB separation, release-locked dev endpoints, hardware
 Shift + Backspace BootROM guard, open postcard-rpc protocol (55 endpoints), desktop CLI,
 browser WebUSB configurator, and no-root Android companion app (13 UI languages,
@@ -153,6 +157,7 @@ driven by exploitation signals, and automated remediation. Contact: iasnezhkov@n
 - [About](https://nonbiri.dev/about): short professional read
 - [CV](https://nonbiri.dev/cv): full record, also at /cv.pdf
 - [MindOne](https://nonbiri.dev/mindone): the kernel and device tree, what runs on them and what does not
+- [MindOne WebUSB Installer](https://nonbiri.dev/mindone/install): zero-backend browser installer for LineageOS 24 over WebUSB
 - [Snap Case & Kumi](https://nonbiri.dev/mindone/case): custom Rust firmware, Android app, WebUSB configurator and SDK
 - [Japanese edition](https://nonbiri.dev/ja): every page above, translated
 

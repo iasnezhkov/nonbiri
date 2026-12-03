@@ -1,0 +1,444 @@
+---
+import Fresh from '../../layouts/Fresh.astro';
+import Liability from '../../components/Liability.astro';
+import MindOneSketch from '../../components/MindOneSketch.astro';
+import { updated } from '../../data/mindone.ts';
+
+const updatedOn = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(updated);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'iKKO MindOne LineageOS 24 Web Installer',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Desktop Chromium (WebUSB)',
+  description:
+    'Zero-backend WebUSB installer for LineageOS 24 (Android 17, Linux 6.18 GKI) on iKKO MindOne. Verifies SHA-256 locally before writing.',
+  url: new URL('/mindone/install', Astro.site).href,
+  inLanguage: 'en',
+  dateModified: updated.toISOString().slice(0, 10),
+  author: { '@type': 'Person', name: 'Ilia Snezhkov', url: 'https://nonbiri.dev/about' },
+};
+---
+
+<Fresh
+  title="Install LineageOS 24 on MindOne — WebUSB Installer"
+  description="Zero-backend browser installer for LineageOS 24 (Android 17, Linux 6.18 GKI) on iKKO MindOne. Verifies every SHA-256 locally before flashing."
+  alternate="/ja/mindone/install"
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <script type="module" src="/mindone-installer/app.mjs"></script>
+
+  <div class="page">
+    <section class="opener opener--compact">
+      <div class="opener__field"></div>
+
+      <div class="opener__type">
+        <p class="micro micro--accent">
+          <a class="link" href="/mindone">iKKO MindOne</a> · LineageOS 24 (Android 17)
+        </p>
+        <h1 class="mag-1 mt-md">Install</h1>
+        <p class="mag-3 mt-lg">Flash LineageOS 24 from a desktop Chromium browser over WebUSB.</p>
+        <p class="read mt-xl">
+          Download the release folder yourself. Every image and zip is hashed locally in your browser before a single byte is sent to the phone, and only the six Android boot partitions are ever allowed to be written.
+        </p>
+        <div class="inst__actions mt-xl">
+          <span class="inst__badge" id="env-badge">Checking browser…</span>
+          <span class="inst__badge" id="overall-progress-badge">0 / 9 steps done</span>
+          <a class="link" href="/mindone">Back to MindOne overview</a>
+        </div>
+        <p class="micro mt-lg">
+          <span>Linux 6.18 GKI · 64-bit only · updated </span>
+          <time datetime={updated.toISOString()}>{updatedOn}</time>
+        </p>
+      </div>
+
+      <div class="opener__art opener__art--sketch">
+        <MindOneSketch lang="en" />
+      </div>
+    </section>
+  </div>
+
+  <div class="page">
+    <nav class="inst__strip" id="step-strip" aria-label="Installation steps"></nav>
+    <section id="env-warnings" class="inst__stack mt-md" aria-live="polite"></section>
+
+    <section class="spread--tight inst__workspace">
+      <div class="inst__steps inst">
+        <article class="inst__step" id="step-0">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-0">0</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Before you start</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-0">Waiting</span>
+              </div>
+              <p class="note">Confirm these prerequisites before connecting the phone. Unlocking and formatting will wipe user data.</p>
+            </div>
+          </div>
+          <div class="inst__checks">
+            <label class="inst__check">
+              <input type="checkbox" id="chk-stock-ota" />
+              <span>Stock Android 15 is updated to the latest official iKKO OTA (community OTA does not touch stock modem, TEE, or bootloader firmware).</span>
+            </label>
+            <label class="inst__check">
+              <input type="checkbox" id="chk-backup" />
+              <span>Personal data is backed up and I understand that unlocking and formatting will wipe <code>/data</code>.</span>
+            </label>
+            <label class="inst__check">
+              <input type="checkbox" id="chk-power" />
+              <span>Battery is at least 50%, using a reliable USB data cable, and local <code>adb kill-server</code> has been run if platform-tools are installed.</span>
+            </label>
+          </div>
+          <div class="callout callout-info">
+            <strong>Partition allowlist:</strong> This installer can only flash
+            <code>boot</code>, <code>vendor_boot</code>, <code>dtbo</code>, <code>vbmeta</code>, <code>vbmeta_system</code>, and <code>vbmeta_vendor</code>.
+            MediaTek firmware and identity partitions (<code>preloader</code>, <code>gpt</code>, <code>lk</code>, <code>tee</code>, <code>nvram</code>, <code>proinfo</code>, <code>super</code>) are rejected in code.
+          </div>
+        </article>
+
+        <article class="inst__step" id="step-1">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-1">1</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Select release files &amp; verify SHA-256</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-1">Waiting</span>
+              </div>
+              <p class="note">Select the downloaded release folder (<code>SHA256SUMS</code>, six <code>.img</code> files, <code>copy-partitions-mindone.zip</code>, and <code>lineage-24.0-*.zip</code>) or pick the files individually.</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <label class="inst__btn inst__btn--primary" for="input-release-dir">Choose release folder</label>
+            <input id="input-release-dir" type="file" {...({ webkitdirectory: '' } as Record<string, string>)} multiple hidden />
+            <label class="inst__btn" for="input-release-files">Choose individual files</label>
+            <input id="input-release-files" type="file" multiple hidden />
+          </div>
+          <div class="inst__progress hidden" id="hash-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="hash-progress-label">Verifying…</span>
+              <span id="hash-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="hash-progress" max="100" value="0"></progress>
+          </div>
+          <p id="bundle-status" class="status-line muted">No release files selected yet.</p>
+          <div id="manifest-meta" class="inst__meta hidden"></div>
+          <div class="inst__table-wrap">
+            <table class="inst__table hidden" id="file-table">
+              <thead>
+                <tr>
+                  <th>Artifact</th>
+                  <th>Size</th>
+                  <th>SHA-256</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="file-table-body"></tbody>
+            </table>
+          </div>
+
+          <details class="inst__details">
+            <summary>Optional: MindTheGapps 17 (Android 17 arm64) — select now to install before first boot</summary>
+            <p class="note">Select <code>MindTheGapps-17.0.0-arm64-*.zip</code> and optionally its <code>.sha256sum</code> file. Leave empty for a vanilla install.</p>
+            <div class="inst__actions">
+              <label class="inst__btn" for="input-gapps">Choose GApps zip (+ optional .sha256sum)</label>
+              <input id="input-gapps" type="file" multiple hidden />
+              <button type="button" class="inst__btn inst__btn--ghost" id="btn-clear-gapps">Clear GApps</button>
+            </div>
+            <p id="gapps-status" class="status-line muted">No GApps package selected (vanilla LineageOS install).</p>
+          </details>
+        </article>
+
+        <article class="inst__step" id="step-2">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-2">2</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Connect MindOne (ADB autopilot or Fastboot)</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-2">Waiting</span>
+              </div>
+              <p class="note">If USB debugging is enabled in Android, connect over ADB to verify the phone and reboot to Fastboot automatically, or skip directly to Fastboot.</p>
+            </div>
+          </div>
+
+          <div class="inst__substep" id="adb-block">
+            <div class="inst__substep-head">
+              <h3>Option A · Booted Android with USB debugging (optional)</h3>
+              <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-skip-adb">Skip — already in Fastboot</button>
+            </div>
+            <p class="note">The browser signs ADB authentication locally via WebCrypto, checks MindOne identity, battery, and OEM unlocking, and reboots into Fastboot without hardware key combos.</p>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--primary" id="btn-connect-adb">Connect Android (ADB)</button>
+              <button type="button" class="inst__btn hidden" id="btn-recheck-adb">Re-check</button>
+              <button type="button" class="inst__btn inst__btn--primary hidden" id="btn-adb-reboot-fb">Reboot to Fastboot</button>
+              <button type="button" class="inst__btn inst__btn--ghost hidden" id="btn-disconnect-adb">Disconnect ADB</button>
+            </div>
+            <div id="adb-device-info" class="inst__meta hidden"></div>
+            <div id="adb-guidance" class="callout hidden" aria-live="polite"></div>
+            <p id="adb-status" class="status-line muted">Optional — connect booted Android or skip to Fastboot below.</p>
+          </div>
+
+          <div class="inst__substep" id="fb-block">
+            <div class="inst__substep-head">
+              <h3>Option B · Bootloader (Fastboot)</h3>
+              <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm hidden" id="btn-show-adb">Show ADB step</button>
+            </div>
+            <p class="note">Once MindOne shows <code>=&gt; FASTBOOT mode...</code>, connect here to inspect active slot and unlock status.</p>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--primary" id="btn-connect-fb">Connect Fastboot (WebUSB)</button>
+              <button type="button" class="inst__btn inst__btn--warn hidden" id="btn-unlock-fb">Unlock Bootloader (wipes data)</button>
+              <button type="button" class="inst__btn inst__btn--ghost hidden" id="btn-disconnect-fb">Disconnect</button>
+            </div>
+            <details class="inst__details">
+              <summary>USB transport options (advanced)</summary>
+              <div class="inst__transport">
+                <label class="inst__field">
+                  <span>Transfer chunk size:</span>
+                  <select id="select-fb-chunk">
+                    <option value="1048576" selected>1 MiB (default)</option>
+                    <option value="262144">256 KiB</option>
+                    <option value="16384">16 KiB</option>
+                    <option value="4096">4 KiB</option>
+                  </select>
+                </label>
+                <label class="inst__check">
+                  <input type="checkbox" id="chk-fb-zlp" />
+                  <span>Send trailing USB Zero-Length Packet (ZLP) on exact packet-size boundaries</span>
+                </label>
+              </div>
+            </details>
+            <div id="fb-device-info" class="inst__meta hidden"></div>
+            <p id="fb-status" class="status-line muted">Not connected.</p>
+          </div>
+        </article>
+
+        <article class="inst__step" id="step-3">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-3">3</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Flash 6 boot images</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-3">Waiting</span>
+              </div>
+              <p class="note">Writes verified <code>boot</code>, <code>vendor_boot</code>, <code>dtbo</code>, <code>vbmeta</code>, <code>vbmeta_system</code>, and <code>vbmeta_vendor</code> to the active slot.</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-flash-images" disabled>Flash 6 Images to Active Slot</button>
+          </div>
+          <div class="inst__progress hidden" id="flash-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="flash-progress-label">Ready</span>
+              <span id="flash-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="flash-progress" max="100" value="0"></progress>
+          </div>
+          <p id="flash-status" class="status-line muted">Complete steps 0 to 2 first.</p>
+        </article>
+
+        <article class="inst__step" id="step-4">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-4">4</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Boot into LineageOS Recovery &amp; open ADB Sideload</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-4">Waiting</span>
+              </div>
+              <p class="note">Reboot into LineageOS Recovery and open ADB sideload mode on the phone.</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-reboot-recovery" disabled>Send reboot-recovery</button>
+          </div>
+          <div class="phone-action-box">
+            <div class="phone-action-title">On your MindOne screen</div>
+            <ol class="phone-steps">
+              <li>Wait ~10 seconds for the black <strong>LineageOS Recovery</strong> menu to appear.</li>
+              <li>Tap <strong>Apply update</strong>.</li>
+              <li>Tap <strong>Apply from ADB</strong> (screen will say <em>"Now send the package…"</em>).</li>
+            </ol>
+          </div>
+          <label class="inst__check">
+            <input type="checkbox" id="chk-recovery-ready" />
+            <span>MindOne is in LineageOS Recovery on <strong>Apply update → Apply from ADB</strong>.</span>
+          </label>
+          <details class="inst__details" id="details-manual-combo">
+            <summary>Manual Recovery hardware key combo (only if booting from power-off)</summary>
+            <p class="note">
+              Hold the <strong>top-left iKKO OS key + Power</strong> to open "Select Boot Mode" (Volume Up + Power does nothing on MindOne).
+              The top-left key moves the selection; confirm <code>[Recovery Mode]</code> with <strong>Volume Down</strong>.
+              Never hold Volume Down while powering on (that enters MediaTek Factory Mode).
+            </p>
+          </details>
+        </article>
+
+        <article class="inst__step" id="step-5">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-5">5</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Sideload <code>copy-partitions-mindone.zip</code></h2>
+                <span class="step-badge step-badge-pending" id="badge-step-5">Waiting</span>
+              </div>
+              <p class="note">Copies stock firmware partitions to the inactive slot safely, respecting MindOne’s 5 MiB <code>tee_a</code> / 6 MiB <code>tee_b</code> layout.</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-sideload-copy" disabled>Connect Recovery ADB &amp; Sideload copy-partitions</button>
+          </div>
+          <div class="inst__progress hidden" id="copy-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="copy-progress-label">Waiting…</span>
+              <span id="copy-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="copy-progress" max="100" value="0"></progress>
+          </div>
+          <p id="copy-status" class="status-line muted">Wait until Recovery shows "Now send the package…".</p>
+        </article>
+
+        <article class="inst__step" id="step-6">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-6">6</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Format user data &amp; reboot Recovery</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-6">Waiting</span>
+              </div>
+              <p class="note">Wipe encrypted stock data and restart Recovery so logical partitions mapped by <code>copy-partitions</code> are unmapped before flashing the A/B ROM.</p>
+            </div>
+          </div>
+          <div class="phone-action-box">
+            <div class="phone-action-title">On your MindOne screen (3 taps in order)</div>
+            <ol class="phone-steps">
+              <li>Tap <strong>Factory reset → Format data/factory reset → Format data</strong>.</li>
+              <li>Return to the main menu and tap <strong>Advanced → Reboot to recovery</strong> (mandatory).</li>
+              <li>Once Recovery restarts, tap <strong>Apply update → Apply from ADB</strong>.</li>
+            </ol>
+          </div>
+          <label class="inst__check">
+            <input type="checkbox" id="chk-formatted" />
+            <span>I formatted data, ran <strong>Advanced → Reboot to recovery</strong>, and reopened <strong>Apply update → Apply from ADB</strong>.</span>
+          </label>
+        </article>
+
+        <article class="inst__step" id="step-7">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-7">7</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Sideload LineageOS 24 ROM</h2>
+                <span class="step-badge step-badge-pending" id="badge-step-7">Waiting</span>
+              </div>
+              <p class="note">Streams the verified <code>lineage-24.0-*.zip</code> archive over WebUSB <code>sideload-host</code> without loading the entire zip into RAM.</p>
+            </div>
+          </div>
+          <div class="inst__actions">
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-sideload-rom" disabled>Connect Recovery ADB &amp; Sideload LineageOS 24</button>
+          </div>
+          <div class="inst__progress hidden" id="rom-progress-wrap">
+            <div class="inst__progress-meta">
+              <span id="rom-progress-label">Waiting…</span>
+              <span id="rom-progress-pct">0%</span>
+            </div>
+            <progress class="inst__bar" id="rom-progress" max="100" value="0"></progress>
+          </div>
+          <div id="rom-pause-callout" class="callout callout-info hidden" aria-live="polite"></div>
+          <p id="rom-status" class="status-line muted">Complete steps 1 and 6 first.</p>
+          <div id="post-rom-prompt-callout" class="phone-action-box hidden" aria-live="polite"></div>
+        </article>
+
+        <article class="inst__step" id="step-8">
+          <div class="inst__head">
+            <span class="inst__num" id="num-step-8">8</span>
+            <div class="inst__title-wrap">
+              <div class="inst__title-row">
+                <h2 class="mag-3">Optional MindTheGapps 17 &amp; first boot</h2>
+                <span class="step-badge step-badge-optional" id="badge-step-8">Final step</span>
+              </div>
+              <p class="note">Install MindTheGapps 17 before first boot if selected in step 1, or boot straight into vanilla LineageOS 24.</p>
+            </div>
+          </div>
+          <div id="gapps-stopgate" class="inst__stack hidden">
+            <div class="callout callout-danger">
+              <strong>Mandatory slot switch before GApps:</strong>
+              Do <strong>not</strong> boot Android before sideloading MindTheGapps.
+              Right after step 7 finishes, Recovery asks <em>"Do you want to reboot to recovery now?"</em> — tap <strong>Yes</strong> (or choose <strong>Advanced → Reboot to recovery</strong>) so Recovery switches to the new slot.
+            </div>
+            <div class="phone-action-box">
+              <div class="phone-action-title">On your MindOne screen</div>
+              <ol class="phone-steps">
+                <li>At the post-ROM prompt, tap <strong>Yes</strong> to reboot Recovery into the new slot.</li>
+                <li>After Recovery restarts, tap <strong>Apply update → Apply from ADB</strong>.</li>
+                <li>Click <strong>Sideload GApps</strong> below. When Recovery shows <strong>Signature verification failed — Install anyway?</strong>, tap <strong>Yes</strong> (expected for MindTheGapps 17 only).</li>
+                <li>When finished, tap <strong>Reboot system now</strong>.</li>
+              </ol>
+            </div>
+            <label class="inst__check">
+              <input type="checkbox" id="chk-slot-switched" />
+              <span>I rebooted Recovery into the new slot and opened <strong>Apply update → Apply from ADB</strong>.</span>
+            </label>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--primary" id="btn-sideload-gapps" disabled>Connect Recovery ADB &amp; Sideload GApps</button>
+            </div>
+            <div class="inst__progress hidden" id="gapps-progress-wrap">
+              <div class="inst__progress-meta">
+                <span id="gapps-progress-label">Waiting…</span>
+                <span id="gapps-progress-pct">0%</span>
+              </div>
+              <progress class="inst__bar" id="gapps-progress" max="100" value="0"></progress>
+            </div>
+            <div id="gapps-sig-callout" class="callout callout-warn hidden" aria-live="polite">
+              <strong>Look at your MindOne screen now:</strong>
+              Recovery will show <em>"Signature verification failed — Install anyway?"</em> because MindTheGapps uses its own key. Tap <strong>Yes</strong> on MindOne to continue.
+            </div>
+            <p id="gapps-sideload-status" class="status-line muted">Waiting for slot-switch confirmation.</p>
+          </div>
+          <div id="vanilla-finish" class="phone-action-box">
+            <div class="phone-action-title">On your MindOne screen (vanilla install)</div>
+            <ol class="phone-steps">
+              <li>When step 7 finishes, if Recovery asks <em>"Reboot to recovery now?"</em>, tap <strong>No</strong>.</li>
+              <li>Tap <strong>Reboot system now</strong> to boot into LineageOS 24.</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="inst__step">
+          <div class="inst__log-head">
+            <h2 class="mag-3">Diagnostic log</h2>
+            <div class="inst__actions">
+              <button type="button" class="inst__btn inst__btn--ghost" id="btn-copy-log">Copy log</button>
+              <button type="button" class="inst__btn inst__btn--ghost" id="btn-clear-log">Clear</button>
+            </div>
+          </div>
+          <pre id="log-output" class="inst__log"></pre>
+        </article>
+      </div>
+
+      <aside class="inst__phone-rail" aria-label="Interactive iKKO MindOne device preview">
+        <div class="inst__phone-panel">
+          <div class="inst__phone-head">
+            <span class="inst__phone-badge" id="phone-badge">Step 0 · Prerequisites</span>
+            <button type="button" class="inst__chip hidden" id="btn-phone-auto">Live follow</button>
+          </div>
+          <div class="inst__phone-stage" id="phone-svg-mount"></div>
+          <div class="inst__phone-caption">
+            <h3 id="phone-title">Prepare MindOne</h3>
+            <p class="note" id="phone-caption">Confirm prerequisites on the left before connecting USB.</p>
+            <div class="inst__phone-action" id="phone-action-hint">Tick the 3 safety checks on the left</div>
+          </div>
+          <div class="inst__phone-nav">
+            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-prev">← Prev</button>
+            <span class="inst__phone-pos" id="phone-nav-pos">Live · 0 / 8</span>
+            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-next">Next →</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <Liability tight />
+  </div>
+</Fresh>

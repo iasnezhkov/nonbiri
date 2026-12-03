@@ -1,4 +1,4 @@
-export const updated = new Date('2026-11-27');
+export const updated = new Date('2026-12-03');
 
 export const caseLinks = {
   repo: 'https://github.com/iasnezhkov/kumi',
@@ -50,9 +50,9 @@ export const caseLicense = {
 
 export const caseOverview = [
   {
-    title: 'Kumi 1.1.0',
-    note: 'Signed A/B firmware with anti-rollback, hardware-gated BootROM, no-root Android app (13 UI languages) + 20-language Strip IME.',
-    ja: { title: 'Kumi 1.1.0', note: 'アンチロールバック付き署名 A/B ファームウェア、物理キー保護 BootROM、13 言語 Android アプリ＆20 言語 Strip IME。' },
+    title: 'Kumi 1.2.0',
+    note: 'Signed A/B firmware with anti-rollback, OPSP-1 host pairing & hardware-gated BootROM, no-root Android app (13 UI languages) + 20-language Strip IME.',
+    ja: { title: 'Kumi 1.2.0', note: 'アンチロールバック付き署名 A/B ファームウェア、OPSP-1 ホストペアリング＆物理キー保護 BootROM、13 言語 Android アプリ＆20 言語 Strip IME。' },
   },
   {
     title: '384 kHz · DSD256 · Live RTA & LUFS',

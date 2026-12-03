@@ -448,13 +448,13 @@ export const research = {
   href: '/mindone',
   reposLabel: 'github.com/iasnezhkov — kernel · device tree',
   summary:
-    'Moved a retail MediaTek Helio G99 phone from its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s android17-6.18 GKI core with the board’s drivers ported as vendor modules (including DW9781 hardware camera OIS), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera and video, and 25+ fixes contributed upstream to Linux, ACK and LineageOS. Runs LineageOS 24 with everything working except the built-in virtual SIM; a public build is in preparation.',
+    'Moved a retail MediaTek Helio G99 phone from Linux 5.10 and its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s prebuilt android17-6.18 GKI core with ~210 board drivers ported as Kleaf vendor modules (including hardware camera OIS on i2c-4@0x69 and DW9800W autofocus), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera, fingerprint and video, a zero-backend WebUSB browser installer, and 25+ fixes sent upstream to Linux, ACK and LineageOS. Runs LineageOS 24 with everything working except the built-in virtual SIM.',
   tech: ['Linux 6.18', 'Android GKI', 'C', 'C++', 'Rust', 'AIDL', 'Device Tree', 'Kleaf', 'AOSP', 'LineageOS'],
   ja: {
     name: 'MindOne — ソース非公開の端末に Android 17 を',
     href: '/ja/mindone',
     summary:
-      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google の android17-6.18 GKI コアに基板ドライバ（DW9781 光学手ぶれ補正 OIS を含む）をベンダーモジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・動画は自作の AIDL サービス。開発中に見つけた 25 件以上の修正を Linux・ACK・LineageOS 本流へ還元しています。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作し、一般向けビルドを準備中です。',
+      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Linux 5.10・Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google のプレビルド android17-6.18 GKI コアに約 210 個の基板ドライバ（i2c-4@0x69 の光学手ぶれ補正 OIS と DW9800W オートフォーカスを含む）を Kleaf モジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・指紋・動画は自作の AIDL サービス、さらにブラウザ WebUSB インストーラも構築。25 件以上の修正を Linux・ACK・LineageOS 本流へ還元しています。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作します。',
   },
 } as const;
 

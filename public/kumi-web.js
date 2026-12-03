@@ -229,10 +229,11 @@
   function decodeHeader(frame) {
     if (frame.length < 2) throw new Error('Short frame');
     const tag = frame[0];
-    const keyBits = (tag >> 4) & 0x3;
-    const seqBits = (tag >> 6) & 0x3;
+    const keyBits = (tag >> 6) & 0x3;
+    const seqBits = (tag >> 4) & 0x3;
     const keyLen = [1, 2, 4, 8][keyBits];
-    const seqLen = [0, 1, 2, 4][seqBits];
+    const seqLen = [1, 2, 4][seqBits];
+    if (!seqLen || frame.length < 1 + keyLen + seqLen) throw new Error('Invalid frame header');
     const keyHex = bytesToHex(frame.subarray(1, 1 + keyLen));
     let seq = 0;
     for (let i = 0; i < seqLen; i++) seq |= frame[1 + keyLen + i] << (8 * i);
@@ -523,9 +524,9 @@
   function makeDemoState() {
     return {
       demo: true,
-      info: { protocol: 1, firmware: '1.1.0', build: 'slot', serial: 'CAA7936F005BF157', runningFromRam: false },
+      info: { protocol: 1, firmware: '1.2.0', build: 'slot', serial: 'CAA7936F005BF157', runningFromRam: false },
       telemetry: { cpuMhz: 90, dcdcActive: true, dvddMv: 1400, wfiPercentTenths: 995, wfiWakeups: 1240, jackAdc: 203, uptimeMs: 184000 },
-      slots: { booted: 'A', slots: [{ slot: 'A', state: 'Confirmed', version: '1.1.0' }, { slot: 'B', state: 'Confirmed', version: '1.1.0' }] },
+      slots: { booted: 'A', slots: [{ slot: 'A', state: 'Confirmed', version: '1.2.0' }, { slot: 'B', state: 'Confirmed', version: '1.2.0' }] },
       audio: { jack: 'Headphones', usbAudioPresent: true, stream: { kind: 'PCM', rateHz: 96000, bits: 24, channels: 2 }, eqActive: 0 },
       output: { filter: 0, volumeLimit: 0, balance: 0, dsdDirect: false },
       dsp: { crossfeed: 0, limiter: true, mono: false, invertPhase: false, loudness: false, swapChannels: false },
@@ -930,6 +931,9 @@
           state = null;
           render();
         }
+      });
+      window.addEventListener('pagehide', () => {
+        if (usb.device) usb.disconnect();
       });
     }
 

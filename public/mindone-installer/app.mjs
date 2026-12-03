@@ -3,7 +3,13 @@
 
 import { AdbDeviceClient } from './adb-device-usb.mjs';
 import { AdbSideloadClient } from './adb-sideload-usb.mjs';
-import { indexSelectedFiles, verifyGappsPackage, verifyReleaseBundle } from './bundle.mjs';
+import {
+  indexSelectedFiles,
+  parseSha256Sums,
+  validateReleaseManifest,
+  verifyGappsPackage,
+  verifyReleaseBundle,
+} from './bundle.mjs';
 import { FastbootClient } from './fastboot-usb.mjs';
 import {
   STEP_META,
@@ -12,11 +18,17 @@ import {
   renderMindOnePhoneSvg,
   resolvePhoneScene,
 } from './phone-preview.mjs';
-import { ALLOWED_PARTITIONS, detectHostEnvironment } from './policy.mjs';
+import { ALLOWED_PARTITIONS, COPY_PARTITIONS_FILENAME, detectHostEnvironment } from './policy.mjs';
+
+const FEED_PATH = '/updater/lineageos.json';
+const ALLOWED_R2_PREFIX = 'https://dl.nonbiri.dev/releases/';
+const OPFS_ROOT_DIR = 'mindone-r2-cache';
 
 const state = {
   bundle: null,
   gapps: null,
+  r2Release: null,
+  r2Cached: false,
   adbClient: null,
   adbInfo: null,
   adbSkipped: false,
@@ -224,6 +236,16 @@ function refreshControls() {
   const adbMindOne = Boolean(state.adbInfo && state.adbInfo.isMindOne);
   const fbUnlocked = Boolean(state.fbClient && state.fbInfo && state.fbInfo.unlocked);
 
+  const btnLoadR2 = el('btn-load-r2');
+  if (btnLoadR2) {
+    btnLoadR2.disabled = state.busy || !state.r2Release;
+  }
+  const btnClearR2 = el('btn-clear-r2-cache');
+  if (btnClearR2) {
+    btnClearR2.classList.toggle('hidden', !state.r2Cached);
+    btnClearR2.disabled = state.busy;
+  }
+
   el('adb-block').classList.toggle('hidden', state.adbSkipped);
   el('btn-show-adb').classList.toggle('hidden', !state.adbSkipped);
   el('btn-skip-adb').disabled = state.busy;
@@ -354,6 +376,256 @@ function renderBundleTable(bundle) {
     renderMetaGrid('manifest-meta', pairs);
   } else {
     el('manifest-meta').classList.add('hidden');
+  }
+}
+
+async function getOpfsReleaseDir(tag, create) {
+  if (!navigator.storage || typeof navigator.storage.getDirectory !== 'function') {
+    throw new Error('Browser storage (OPFS) is unavailable in this context; download the release folder from GitHub and use "Choose local folder".');
+  }
+  const root = await navigator.storage.getDirectory();
+  const cacheRoot = await root.getDirectoryHandle(OPFS_ROOT_DIR, { create });
+  if (create) {
+    for await (const [entryName] of cacheRoot.entries()) {
+      if (entryName !== tag) {
+        await cacheRoot.removeEntry(entryName, { recursive: true }).catch(() => {});
+      }
+    }
+  }
+  return cacheRoot.getDirectoryHandle(tag, { create });
+}
+
+async function hasOpfsCachedRelease(tag, romFilename, romSize) {
+  try {
+    const dir = await getOpfsReleaseDir(tag, false);
+    const handle = await dir.getFileHandle(romFilename);
+    const file = await handle.getFile();
+    return typeof romSize === 'number' && romSize > 0 ? file.size === romSize : file.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+function updateR2ButtonLabel() {
+  const btn = el('btn-load-r2');
+  if (!btn || !state.r2Release) {
+    return;
+  }
+  const isJa = document.documentElement.lang === 'ja';
+  const tag = state.r2Release.tag;
+  if (state.r2Cached) {
+    btn.textContent = isJa ? `キャッシュ済み ${tag} を検証（R2）` : `Verify cached ${tag} (R2)`;
+  } else {
+    btn.textContent = isJa ? `公式リリースを取得（${tag} · R2）` : `Download official release (${tag} · R2)`;
+  }
+}
+
+async function discoverR2Release() {
+  const btn = el('btn-load-r2');
+  if (!btn) {
+    return;
+  }
+  try {
+    const resp = await fetch(FEED_PATH, { cache: 'no-cache' });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
+    }
+    const feed = await resp.json();
+    const first = Array.isArray(feed) ? feed[0] : null;
+    const rom = first && Array.isArray(first.files) ? first.files[0] : null;
+    if (!rom || typeof rom.url !== 'string' || !rom.url.startsWith(ALLOWED_R2_PREFIX)) {
+      throw new Error('No R2 release URL in updater feed');
+    }
+    const slash = rom.url.lastIndexOf('/');
+    const baseUrl = rom.url.slice(0, slash);
+    const tag = baseUrl.slice(ALLOWED_R2_PREFIX.length);
+    if (!/^[A-Za-z0-9._-]+$/.test(tag) || !/^lineage-[A-Za-z0-9._-]+\.zip$/i.test(String(rom.filename || ''))) {
+      throw new Error('Unexpected R2 release tag or filename');
+    }
+    state.r2Release = {
+      tag,
+      baseUrl,
+      romFilename: rom.filename,
+      romSize: typeof rom.size === 'number' ? rom.size : null,
+      romSha256: typeof rom.sha256 === 'string' ? rom.sha256.toLowerCase() : '',
+    };
+    state.r2Cached = await hasOpfsCachedRelease(tag, rom.filename, state.r2Release.romSize);
+    updateR2ButtonLabel();
+    appendLog(`Official R2 release available: ${tag} (${baseUrl})`);
+  } catch (err) {
+    state.r2Release = null;
+    btn.classList.add('hidden');
+    appendLog(`R2 release auto-discovery skipped (${err.message}); local folder selection remains available.`);
+  } finally {
+    refreshControls();
+  }
+}
+
+async function fetchToOpfsFile(dir, url, filename, expectedSize, onChunk) {
+  if (typeof expectedSize === 'number' && expectedSize > 0) {
+    try {
+      const existingHandle = await dir.getFileHandle(filename);
+      const existingFile = await existingHandle.getFile();
+      if (existingFile.size === expectedSize) {
+        onChunk(expectedSize);
+        appendLog(`Reusing cached OPFS artifact: ${filename} (${formatBytes(expectedSize)})`);
+        return existingFile;
+      }
+    } catch {
+    }
+  }
+  const resp = await fetch(url, { mode: 'cors', cache: 'no-cache' });
+  if (!resp.ok || !resp.body) {
+    throw new Error(`Failed to fetch ${filename} from R2 (HTTP ${resp.status})`);
+  }
+  const fileHandle = await dir.getFileHandle(filename, { create: true });
+  const writable = await fileHandle.createWritable();
+  const reader = resp.body.getReader();
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      await writable.write(value);
+      onChunk(value.byteLength);
+    }
+    await writable.close();
+  } catch (err) {
+    await writable.abort().catch(() => {});
+    await dir.removeEntry(filename).catch(() => {});
+    throw err;
+  }
+  return fileHandle.getFile();
+}
+
+async function loadReleaseFromR2() {
+  if (!state.r2Release) {
+    return;
+  }
+  const { tag, baseUrl, romFilename, romSha256 } = state.r2Release;
+  state.busy = true;
+  state.busyStep = 1;
+  state.previewOverrideStep = null;
+  state.bundle = null;
+  el('file-table').classList.add('hidden');
+  el('manifest-meta').classList.add('hidden');
+  setStatus('bundle-status', `Fetching ${tag} metadata from Cloudflare R2…`);
+  setProgress('hash', 0, `Connecting to dl.nonbiri.dev (${tag})…`);
+  refreshControls();
+  try {
+    const [sumsResp, manifestResp] = await Promise.all([
+      fetch(`${baseUrl}/SHA256SUMS`, { mode: 'cors', cache: 'no-cache' }),
+      fetch(`${baseUrl}/release-manifest.json`, { mode: 'cors', cache: 'no-cache' }),
+    ]);
+    if (!sumsResp.ok) {
+      throw new Error(`Failed to fetch SHA256SUMS (HTTP ${sumsResp.status})`);
+    }
+    if (!manifestResp.ok) {
+      throw new Error(`Failed to fetch release-manifest.json (HTTP ${manifestResp.status})`);
+    }
+    const sumsText = await sumsResp.text();
+    const manifestText = await manifestResp.text();
+    const expectedHashes = parseSha256Sums(sumsText);
+    const manifest = JSON.parse(manifestText);
+    const expectedSizes = validateReleaseManifest(manifest, expectedHashes);
+    if (manifest.release_tag && manifest.release_tag !== tag) {
+      throw new Error(`Release tag mismatch: manifest=${manifest.release_tag}, feed=${tag}`);
+    }
+    if (romSha256 && expectedHashes.get(romFilename) !== romSha256) {
+      throw new Error(`Feed vs SHA256SUMS mismatch for ${romFilename}`);
+    }
+
+    const artifactNames = [
+      ...ALLOWED_PARTITIONS.map((part) => `${part}.img`),
+      COPY_PARTITIONS_FILENAME,
+      romFilename,
+    ];
+    const totalExpected = artifactNames.reduce((acc, name) => acc + (expectedSizes.get(name) || 0), 0);
+    const dir = await getOpfsReleaseDir(tag, true);
+
+    const fileMap = new Map();
+    fileMap.set('SHA256SUMS', new File([sumsText], 'SHA256SUMS', { type: 'text/plain' }));
+    fileMap.set('release-manifest.json', new File([manifestText], 'release-manifest.json', { type: 'application/json' }));
+
+    let downloadedBytes = 0;
+    appendLog(`Loading ${artifactNames.length} artifacts for ${tag} from Cloudflare R2…`);
+    for (const name of artifactNames) {
+      const expectedSize = expectedSizes.get(name) || 0;
+      const fileObj = await fetchToOpfsFile(dir, `${baseUrl}/${name}`, name, expectedSize, (delta) => {
+        downloadedBytes += delta;
+        const pct = totalExpected > 0 ? Math.min(100, (downloadedBytes * 100) / totalExpected) : 0;
+        setProgress('hash', pct, `R2 download: ${name} (${formatBytes(downloadedBytes)} / ${formatBytes(totalExpected)})`);
+      });
+      fileMap.set(name, fileObj);
+    }
+
+    setStatus('bundle-status', 'Verifying SHA-256 checksums locally…');
+    appendLog('Download complete; verifying SHA-256 checksums locally…');
+    let bundle;
+    try {
+      bundle = await verifyReleaseBundle(fileMap, {
+        onFileProgress: ({ filename, done, total }) => {
+          const pct = total > 0 ? (done * 100) / total : 100;
+          setProgress('hash', pct, `SHA-256: ${filename} (${formatBytes(done)} / ${formatBytes(total)})`);
+        },
+      });
+    } catch (verifyErr) {
+      const root = await navigator.storage.getDirectory();
+      const cacheRoot = await root.getDirectoryHandle(OPFS_ROOT_DIR, { create: false }).catch(() => null);
+      if (cacheRoot) {
+        await cacheRoot.removeEntry(tag, { recursive: true }).catch(() => {});
+      }
+      state.r2Cached = false;
+      updateR2ButtonLabel();
+      throw verifyErr;
+    }
+
+    state.bundle = bundle;
+    state.r2Cached = true;
+    updateR2ButtonLabel();
+    setProgress('hash', 100, 'All 8 release artifacts verified (R2)');
+    renderBundleTable(bundle);
+    const certSuffix =
+      bundle.otaCertStatus === 'community'
+        ? ' Community OTA signing key verified.'
+        : bundle.otaCertStatus === 'custom'
+          ? ' WARNING: non-community OTA signing key in manifest — verify release origin.'
+          : '';
+    setStatus(
+      'bundle-status',
+      `Verified from R2: 6 images, ${bundle.copyZip.filename}, and ${bundle.romZip.filename}.${certSuffix}`,
+      bundle.otaCertStatus === 'custom' ? 'err' : 'ok',
+    );
+    appendLog(
+      `R2 release bundle verified OK: ${bundle.romZip.filename} (otaCert=${bundle.otaCertStatus}${
+        bundle.manifest?.ota_cert_sha256 ? ` ${bundle.manifest.ota_cert_sha256}` : ''
+      })`,
+    );
+  } catch (err) {
+    setStatus('bundle-status', `R2 load failed: ${err.message}`, 'err');
+    appendLog(`ERROR [r2]: ${err.message}`);
+  } finally {
+    state.busy = false;
+    state.busyStep = null;
+    refreshControls();
+  }
+}
+
+async function clearR2Cache() {
+  state.busy = true;
+  refreshControls();
+  try {
+    if (navigator.storage && typeof navigator.storage.getDirectory === 'function') {
+      const root = await navigator.storage.getDirectory();
+      await root.removeEntry(OPFS_ROOT_DIR, { recursive: true }).catch(() => {});
+    }
+    state.r2Cached = false;
+    updateR2ButtonLabel();
+    appendLog('Cleared cached R2 release files from browser storage.');
+  } finally {
+    state.busy = false;
+    refreshControls();
   }
 }
 
@@ -910,6 +1182,12 @@ function wireEvents() {
     renderStepProgressAndPhone();
   });
 
+  if (el('btn-load-r2')) {
+    el('btn-load-r2').addEventListener('click', loadReleaseFromR2);
+  }
+  if (el('btn-clear-r2-cache')) {
+    el('btn-clear-r2-cache').addEventListener('click', clearR2Cache);
+  }
   el('input-release-dir').addEventListener('change', (ev) => handleReleaseSelection(ev.target.files));
   el('input-release-files').addEventListener('change', (ev) => handleReleaseSelection(ev.target.files));
   el('input-gapps').addEventListener('change', (ev) => handleGappsSelection(ev.target.files));
@@ -1057,4 +1335,5 @@ renderEnvironmentBanners();
 wireEvents();
 applyQueryPreview();
 refreshControls();
+discoverR2Release();
 appendLog('iKKO MindOne LineageOS 24 Web Installer ready.');

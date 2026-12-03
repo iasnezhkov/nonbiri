@@ -43,18 +43,26 @@
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(self)
 
 /mindone/install
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://dl.nonbiri.dev; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests
   ! Permissions-Policy
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(self)
 
 /mindone/install/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://dl.nonbiri.dev; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests
   ! Permissions-Policy
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(self)
 
 /ja/mindone/install
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://dl.nonbiri.dev; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests
   ! Permissions-Policy
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(self)
 
 /ja/mindone/install/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://dl.nonbiri.dev; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests
   ! Permissions-Policy
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(self)
 

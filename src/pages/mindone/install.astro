@@ -44,7 +44,7 @@ const schema = {
         <h1 class="mag-1 mt-md">Install</h1>
         <p class="mag-3 mt-lg">Flash LineageOS 24 from a desktop Chromium browser over WebUSB.</p>
         <p class="read mt-xl">
-          Download the <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 release folder</a> from GitHub Releases first. Every image and zip is hashed locally in your browser before a single byte is sent to the phone, and only the six Android boot partitions are ever allowed to be written.
+          Fetch the signed release directly from Cloudflare R2 (<a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203</a>) in one click, or select your own local release folder. Every image and zip is hashed locally in your browser before a single byte is sent to the phone, and only the six Android boot partitions are ever allowed to be written.
         </p>
         <div class="inst__actions mt-xl">
           <span class="inst__badge" id="env-badge">Checking browser…</span>
@@ -109,14 +109,16 @@ const schema = {
                 <h2 class="mag-3">Select release files &amp; verify SHA-256</h2>
                 <span class="step-badge step-badge-pending" id="badge-step-1">Waiting</span>
               </div>
-              <p class="note">Download the <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 release assets</a> into one folder, then select that folder (<code>SHA256SUMS</code>, <code>release-manifest.json</code>, six <code>.img</code> files, <code>copy-partitions-mindone.zip</code>, and <code>lineage-24.0-*.zip</code>) or pick the files individually.</p>
+              <p class="note">Download the official release directly from Cloudflare R2 (cached locally in your browser and SHA-256 verified against <code>SHA256SUMS</code> and <code>release-manifest.json</code>), or pick your own local <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">release folder</a> / custom build files.</p>
             </div>
           </div>
           <div class="inst__actions">
-            <label class="inst__btn inst__btn--primary" for="input-release-dir">Choose release folder</label>
+            <button type="button" class="inst__btn inst__btn--primary" id="btn-load-r2">Load official release (R2)</button>
+            <label class="inst__btn" for="input-release-dir">Choose local folder</label>
             <input id="input-release-dir" type="file" {...({ webkitdirectory: '' } as Record<string, string>)} multiple hidden />
-            <label class="inst__btn" for="input-release-files">Choose individual files</label>
+            <label class="inst__btn" for="input-release-files">Choose local files</label>
             <input id="input-release-files" type="file" multiple hidden />
+            <button type="button" class="inst__btn inst__btn--ghost hidden" id="btn-clear-r2-cache">Clear R2 cache</button>
           </div>
           <div class="inst__progress hidden" id="hash-progress-wrap">
             <div class="inst__progress-meta">

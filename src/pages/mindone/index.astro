@@ -49,7 +49,12 @@ const schema = {
         <h1 class="mag-1 mt-md">MindOne</h1>
         <p class="mag-3 mt-lg">{device.tagline}</p>
         <p class="read mt-xl">{device.summary}</p>
-        <p class="micro mt-xl">
+        <div class="inst__actions mt-xl">
+          <a class="inst__btn inst__btn--primary" href="/mindone/install">Install from browser (WebUSB) →</a>
+          <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">GitHub Release</a>
+          <a class="link" href="/mindone/case">Snap Case &amp; Kumi →</a>
+        </div>
+        <p class="micro mt-lg">
           <span>Released · <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203</a> · updated </span>
           <time datetime={updated.toISOString()}>{updatedOn}</time>
         </p>

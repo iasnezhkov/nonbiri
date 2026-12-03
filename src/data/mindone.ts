@@ -16,7 +16,7 @@ export const device = {
     'Android 17 for the iKKO MindOne. The phone’s whole software stack, brought from Linux 5.10 and the Android 12 vendor layer up to Linux 6.18 GKI and LineageOS 24 without the manufacturer’s source code.',
   tagline: 'Android 17 for a card-sized phone, built without the manufacturer’s source code.',
   summary:
-    'The iKKO MindOne shipped with Android 15 over an Android 12-generation vendor layer and Linux 5.10 LTS (which reaches end of life in December 2026), with no published source code. I rebuilt the software stack from the hardware up: Google’s prebuilt Linux 6.18 GKI kernel, ~210 loadable vendor modules, open 64-bit AIDL services, and LineageOS 24 (Android 17). Everything on the phone works except the built-in virtual SIM. It is the phone I use every day, and the browser WebUSB installer is live on this site while the first public release finishes final testing.',
+    'The iKKO MindOne shipped with Android 15 over an Android 12-generation vendor layer and Linux 5.10 LTS (which reaches end of life in December 2026), with no published source code. I rebuilt the software stack from the hardware up: Google’s prebuilt Linux 6.18.32 GKI r15 kernel, 24 GKI system modules, ~210 loadable vendor modules, open 64-bit AIDL services, and LineageOS 24 (Android 17). Everything on the phone works except the built-in virtual SIM. It is the phone I use every day, and the first signed public release (lineage-24.0-20261203) is live with a browser WebUSB installer and streaming A/B OTA updates.',
   about:
     'The MindOne is about the size of a credit card: a 4.02-inch square AMOLED screen under sapphire glass, a side power-button fingerprint reader, and a single 50 MP Sony IMX766 camera on a 180-degree hinge that flips round for selfies. Phones this small are rare, and that is the reason to keep this one current.',
   statementTitle:
@@ -30,14 +30,14 @@ export const device = {
     { label: 'Camera', value: '50 MP Sony IMX766 with hardware OIS (i2c-4@0x69) & DW9800W AF, 180° flip', ja: { label: 'カメラ', value: '5000 万画素 Sony IMX766（OIS 光学手ぶれ補正 i2c-4@0x69・DW9800W AF）、180° 回転式' } },
     { label: 'Size', value: '86 × 72 × 8.9 mm, about a credit card', ja: { label: 'サイズ', value: '86 × 72 × 8.9 mm、クレジットカードほど' } },
     { label: 'Shipped with', value: 'Android 15 on Linux 5.10 LTS (EOL Dec 2026)', ja: { label: '出荷時', value: 'Android 15（Linux 5.10 LTS・2026 年 12 月 EOL）' } },
-    { label: 'Runs now', value: 'Android 17 · LineageOS 24 · Linux 6.18.32 GKI (64-bit only)', ja: { label: '現在', value: 'Android 17 · LineageOS 24 · Linux 6.18.32 GKI（完全 64 ビット）' } },
+    { label: 'Runs now', value: 'Android 17 · LineageOS 24 (20261203) · Linux 6.18.32 GKI r15 (64-bit only)', ja: { label: '現在', value: 'Android 17 · LineageOS 24（20261203）· Linux 6.18.32 GKI r15（完全 64 ビット）' } },
   ],
   ja: {
     blurb:
       'iKKO MindOne で Android 17 を。Linux 5.10 と Android 12 世代のベンダー層だった端末のソフトウェア一式を、メーカーのソースコードなしで Linux 6.18 GKI と LineageOS 24 へ引き上げました。',
     tagline: 'カードサイズの端末に Android 17 を。メーカーのソースコードなしで。',
     summary:
-      'iKKO MindOne は Android 15 で発売されましたが、その下は Android 12 世代のベンダー層と 2026 年 12 月で保守終了となる Linux 5.10 LTS のままで、ソースコードも公開されていません。Google のプレビルド Linux 6.18 GKI カーネル、約 210 個のベンダーモジュール、完全 64 ビットの自作 AIDL サービスまで下から作り直し、いまは LineageOS 24（Android 17）が動いています。内蔵の仮想 SIM を除き、端末の機能はすべて使えます。毎日使っている自分の端末で、ブラウザ WebUSB インストーラもこのサイトで公開済みです。初回の公開リリースは最終検証を進めています。',
+      'iKKO MindOne は Android 15 で発売されましたが、その下は Android 12 世代のベンダー層と 2026 年 12 月で保守終了となる Linux 5.10 LTS のままで、ソースコードも公開されていません。Google のプレビルド Linux 6.18.32 GKI r15 カーネル、24 個の GKI システムモジュール、約 210 個のベンダーモジュール、完全 64 ビットの自作 AIDL サービスまで下から作り直し、いまは LineageOS 24（Android 17）が動いています。内蔵の仮想 SIM を除き、端末の機能はすべて使えます。毎日使っている自分の端末で、署名済みの初回公開リリース（lineage-24.0-20261203）とブラウザ WebUSB インストーラ、ストリーミング A/B OTA 更新を公開しています。',
     about:
       'MindOne はクレジットカードほどの大きさのスマートフォンです。サファイアガラスの下に 4.02 型正方形 AMOLED、側面の電源ボタン指紋センサー、180° 回転して背面と自撮りを兼ねる 5000 万画素 Sony IMX766 カメラを備えています。ここまで小さな端末はめったにありません。新しいソフトウェアで使い続ける理由はそこにあります。',
     statementTitle: '古い部品に新しい塗装をしたのではなく、ハードウェアに近い層から順に、すべてを現在の Android へ。',
@@ -48,28 +48,28 @@ export const device = {
 
 export const overview = [
   {
-    title: 'Android 17 · Linux 6.18 GKI',
-    note: 'LineageOS 24 (64-bit, SELinux enforcing) on Google’s prebuilt 6.18.32 GKI core.',
-    ja: { title: 'Android 17 · Linux 6.18 GKI', note: 'Google のプレビルド 6.18.32 GKI コア上で動く完全 64 ビット・SELinux enforcing の LineageOS 24。' },
+    title: 'Android 17 · Linux 6.18 GKI r15',
+    note: 'LineageOS 24 (64-bit, SELinux enforcing) on Google’s prebuilt 6.18.32 GKI core + 24 GKI system_dlkm modules.',
+    ja: { title: 'Android 17 · Linux 6.18 GKI r15', note: 'Google のプレビルド 6.18.32 GKI コアと 24 個の GKI system_dlkm モジュール上で動く完全 64 ビット・SELinux enforcing の LineageOS 24。' },
   },
   {
     title: 'Everything works',
-    note: '50 MP IMX766 + OIS, VoLTE/Wi-Fi Calling, BT calls, NFC, side fingerprint, Snap case. Only built-in vSIM is excluded.',
-    ja: { title: 'すべての主要機能に対応', note: '50 MP カメラ＆OIS、VoLTE/Wi-Fi 通話、BT 通話、NFC、側面指紋、Snap ケースまで動作（内蔵 vSIM のみ対象外）。' },
+    note: '50 MP IMX766 + OIS, live 4G VoLTE/Wi-Fi Calling, dual-speaker stereo, bit-perfect USB-C audio, NFC, side fingerprint, Snap case. Only built-in vSIM is excluded.',
+    ja: { title: 'すべての主要機能に対応', note: '50 MP カメラ＆OIS、4G VoLTE/Wi-Fi 通話、デュアルスピーカーのステレオ再生、ビットパーフェクト USB-C 音声、NFC、側面指紋、Snap ケースまで動作（内蔵 vSIM のみ対象外）。' },
   },
   {
-    title: 'WebUSB installer live',
-    note: 'Verified end-to-end on Chrome (macOS, Linux, Windows). First public RC build in final testing.',
-    ja: { title: 'WebUSB インストーラ公開中', note: 'Chrome（macOS・Linux・Windows）で全手順を実機検証済み。初回公開 RC は最終テスト中。' },
+    title: 'Public release & OTA live',
+    note: 'Signed lineage-24.0-20261203 release with browser WebUSB unlock/flash and streaming A/B OTA updates via Cloudflare R2.',
+    ja: { title: '公開リリース＆OTA 稼働中', note: '署名済み lineage-24.0-20261203 を公開中。Chrome の WebUSB 解除・導入と Cloudflare R2 経由のストリーミング A/B OTA に対応。' },
   },
 ] as const;
 
 export const built = [
   {
     name: 'A current kernel',
-    scale: 'Linux 6.18.32 · Google android17-6.18 GKI',
-    body: 'The kernel talks directly to the hardware. Stock shipped Linux 5.10 LTS (EOL December 2026); MindOne now boots Google’s unmodified prebuilt android17-6.18 GKI image so security updates apply directly, while ~210 MindOne drivers load cleanly as Kleaf vendor and ramdisk modules.',
-    ja: { name: '新しいカーネル', scale: 'Linux 6.18.32 · Google android17-6.18 GKI', body: '出荷時は 2026 年 12 月で保守終了となる Linux 5.10 LTS でした。現在は Google 配布そのままの android17-6.18 GKI イメージで起動し、MindOne 固有のドライバ約 210 個を Kleaf のベンダー／ramdisk モジュールとして読み込んでいます。' },
+    scale: 'Linux 6.18.32 · Google android17-6.18 GKI r15',
+    body: 'The kernel talks directly to the hardware. Stock shipped Linux 5.10 LTS (EOL December 2026); MindOne now boots Google’s unmodified prebuilt android17-6.18 GKI r15 image with 24 GKI system_dlkm modules so security updates apply directly, while ~210 MindOne drivers load cleanly as Kleaf vendor and ramdisk modules.',
+    ja: { name: '新しいカーネル', scale: 'Linux 6.18.32 · Google android17-6.18 GKI r15', body: '出荷時は 2026 年 12 月で保守終了となる Linux 5.10 LTS でした。現在は Google 配布そのままの android17-6.18 GKI r15 イメージと 24 個の GKI system_dlkm モジュールで起動し、MindOne 固有のドライバ約 210 個を Kleaf のベンダー／ramdisk モジュールとして読み込んでいます。' },
   },
   {
     name: 'The hardware, described again',
@@ -80,8 +80,8 @@ export const built = [
   {
     name: 'Open replacements for closed parts',
     scale: '64-bit AIDL HALs, Rust modem helpers & upstream patches',
-    body: 'Audio (earpiece, speakerphone, USB-C DAC and Bluetooth HFP/A2DP), sensors, GNSS, camera provider, side power-button fingerprint, AW862xx haptics, LiveDisplay, charging bypass and V4L2 Codec2 video all run through open 64-bit AIDL services with SELinux enforcing. More than 35 fixes discovered during bring-up have been sent upstream to Linux, Android Common Kernel and LineageOS, with five already applied or merged.',
-    ja: { name: '閉じた部品をオープンな 64 ビット実装に', scale: '自作 AIDL HAL・Rust モデム補助・本流パッチ還元', body: '音声（受話・スピーカー・USB-C DAC・Bluetooth 通話）、センサー、GNSS、カメラ、側面電源ボタン指紋、AW862xx 振動、LiveDisplay、バイパス充電、V4L2 Codec2 動画をすべて SELinux enforcing の完全 64 ビット AIDL サービスとして実装しました。開発中に見つけた 35 件以上の修正を Linux・ACK・LineageOS 本流へ送り、すでに 5 件がマージまたは採用されています。' },
+    body: 'Audio (dual-speaker stereo, earpiece, bit-perfect USB-C DAC with Snap-In Case docked OTG support, and Bluetooth HFP/A2DP), sensors, GNSS, camera provider, side power-button fingerprint, AW862xx haptics, LiveDisplay, charging bypass and V4L2 Codec2 video all run through open 64-bit AIDL services with SELinux enforcing. More than 35 fixes discovered during bring-up have been sent upstream to Linux, Android Common Kernel and LineageOS, with five already applied or merged.',
+    ja: { name: '閉じた部品をオープンな 64 ビット実装に', scale: '自作 AIDL HAL・Rust モデム補助・本流パッチ還元', body: '音声（デュアルスピーカーのステレオ再生、受話、Snap ケース装着 OTG 対応のビットパーフェクト USB-C DAC、Bluetooth 通話）、センサー、GNSS、カメラ、側面電源ボタン指紋、AW862xx 振動、LiveDisplay、バイパス充電、V4L2 Codec2 動画をすべて SELinux enforcing の完全 64 ビット AIDL サービスとして実装しました。開発中に見つけた 35 件以上の修正を Linux・ACK・LineageOS 本流へ送り、すでに 5 件がマージまたは採用されています。' },
   },
   {
     name: 'Newer parts from sister phones',
@@ -92,27 +92,27 @@ export const built = [
 ] as const;
 
 export const features = [
-  { en: 'Calls, VoLTE & Wi-Fi Calling', ja: '通話・VoLTE・Wi-Fi 通話' },
+  { en: 'Calls, 4G VoLTE & Wi-Fi Calling', ja: '通話・4G VoLTE・Wi-Fi 通話' },
   { en: 'Mobile data & hotspot', ja: 'モバイルデータ・テザリング' },
   { en: 'Wi-Fi', ja: 'Wi-Fi' },
   { en: 'Bluetooth audio & calls', ja: 'Bluetooth 音楽・通話' },
   { en: 'NFC', ja: 'NFC' },
   { en: '50 MP flip camera & OIS', ja: '50 MP 回転カメラ＆OIS' },
   { en: 'Side power-button fingerprint', ja: '側面電源ボタン指紋認証' },
-  { en: 'Speaker, earpiece & USB-C audio', ja: 'スピーカー・受話・USB-C 音声' },
+  { en: 'Dual-speaker stereo & bit-perfect USB-C audio', ja: 'デュアルステレオ＆ビットパーフェクト USB-C 音声' },
   { en: '96 Hz AMOLED & LiveDisplay', ja: '96 Hz AMOLED・LiveDisplay' },
   { en: 'GPS / GNSS', ja: 'GPS / GNSS' },
   { en: 'HW video decode & encode', ja: 'ハードウェア動画再生・録画' },
   { en: 'Charging control & deep sleep', ja: '充電制御とディープスリープ' },
-  { en: 'USB & WebUSB', ja: 'USB・WebUSB' },
+  { en: 'USB OTG & WebUSB', ja: 'USB OTG・WebUSB' },
   { en: 'Snap keyboard & DAC case', ja: 'Snap キーボード＆DAC ケース' },
 ] as const;
 
 export const development = [
   {
-    name: 'Public community release & OTA updates',
-    body: 'Signed community builds (vanilla LineageOS 24, optional MindTheGapps 17) installed straight from the browser via the WebUSB installer, with subsequent A/B updates delivered through the phone’s own Updater app.',
-    ja: { name: '公開コミュニティ版と OTA 更新', body: '署名済みコミュニティビルド（Vanilla LineageOS 24、任意で MindTheGapps 17）をブラウザの WebUSB インストーラから直接導入でき、以降の更新は端末のアップデーターアプリから A/B OTA で届きます。' },
+    name: 'Signed community releases & streaming A/B OTA',
+    body: 'Published on GitHub Releases (starting with lineage-24.0-20261203, vanilla LineageOS 24 with optional MindTheGapps 17) with SLSA build provenance attestations. Install straight from Chrome via the WebUSB installer (including one-click bootloader unlock confirmed with Volume Up), and receive subsequent streaming A/B updates through the phone’s Updater app over Cloudflare R2.',
+    ja: { name: '署名済み公開リリースとストリーミング A/B OTA', body: 'GitHub Releases（初回 lineage-24.0-20261203・Vanilla LineageOS 24／任意で MindTheGapps 17）と SLSA ビルド来歴証明つきで公開しています。Chrome の WebUSB インストーラ（音量上キー確認によるブートローダ解除にも対応）から導入でき、以降は端末のアップデーターから Cloudflare R2 経由のストリーミング A/B 更新が届きます。' },
   },
   {
     name: 'Everyday polish',
@@ -135,8 +135,8 @@ export const repos = [
   {
     name: 'Device tree · lineage-24.0',
     href: 'https://github.com/iasnezhkov/android_device_ikko_mindone',
-    body: 'LineageOS 24 / Android 17: own 64-bit AIDL services for audio, sensors, GNSS, camera (50 MP IMX766, i2c-4@0x69 OIS, DW9800W AF), fingerprint and vibrator, in-tree V4L2 Codec2 video, Rust modem helpers and ephemeral GCP build pipelines. The lineage-23.2 branch keeps Android 16 on Linux 6.12.',
-    ja: { body: 'LineageOS 24 / Android 17。音声、センサー、GNSS、カメラ（50 MP IMX766・i2c-4@0x69 OIS・DW9800W AF）、指紋、バイブレーターの完全 64 ビット自作 AIDL サービス、ツリー内 V4L2 Codec2 動画、Rust モデム補助、GCP ビルドパイプライン。lineage-23.2 ブランチには Linux 6.12 の Android 16 版が残っています。' },
+    body: 'LineageOS 24 / Android 17: own 64-bit AIDL services for dual-speaker stereo & bit-perfect USB-C audio, sensors, GNSS, camera (50 MP IMX766, i2c-4@0x69 OIS, DW9800W AF), fingerprint and vibrator, in-tree V4L2 Codec2 video, Rust modem helpers and ephemeral GCP build pipelines. The lineage-23.2 branch keeps Android 16 on Linux 6.12.',
+    ja: { body: 'LineageOS 24 / Android 17。デュアルステレオ＆ビットパーフェクト USB-C 音声、センサー、GNSS、カメラ（50 MP IMX766・i2c-4@0x69 OIS・DW9800W AF）、指紋、バイブレーターの完全 64 ビット自作 AIDL サービス、ツリー内 V4L2 Codec2 動画、Rust モデム補助、GCP ビルドパイプライン。lineage-23.2 ブランチには Linux 6.12 の Android 16 版が残っています。' },
   },
   {
     name: 'Kernel · android17-6.18',
@@ -153,15 +153,17 @@ export const repos = [
 ] as const;
 
 export const copy = {
-  works: 'Everything the phone can do, except the built-in virtual SIM.',
+  works:
+    'Everything the phone can do, except the built-in virtual SIM. Note: NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (DEVICE/STRONG) do not pass on an unlocked bootloader — standard for LineageOS and unlocked custom ROMs, with no Play Integrity spoofing shipped.',
   install:
-    'The zero-backend WebUSB browser installer is live below (verified end-to-end from Stock Android 15 to LineageOS 24 + MindTheGapps 17 on Chrome). The first public community release archive and OTA feed are in final release-candidate testing.',
+    'The first public release (lineage-24.0-20261203) and the zero-backend WebUSB browser installer are live below (verified end-to-end from Stock Android 15 to LineageOS 24 + MindTheGapps 17 on Chrome, including bootloader unlock). Subsequent updates stream over Wi-Fi from mindone.nonbiri.dev/updater/lineageos.json.',
   source:
     'Everything is on GitHub under open licences. Proprietary vendor blobs are never stored in Git; the build extracts them locally with SHA-256 verification.',
   ja: {
-    works: '内蔵の仮想 SIM を除き、端末の機能はすべて使えます。',
+    works:
+      '内蔵の仮想 SIM を除き、端末の機能はすべて使えます。なお NFC ハードウェア自体は動作しますが、ブートローダ解除状態では Google ウォレットのタッチ決済や厳格な Play Integrity（DEVICE／STRONG）を要求するアプリは利用できません（公式 LineageOS と同様で、偽装パッチは同梱していません）。',
     install:
-      'ブラウザ上で完結する WebUSB インストーラは下のページで公開しています（Chrome で純正 Android 15 から LineageOS 24＋MindTheGapps 17 まで全手順を実機検証済み）。初回公開用のコミュニティビルドと OTA 配信フィードは最終検証中です。',
+      '初回の公開リリース（lineage-24.0-20261203）とブラウザ完結の WebUSB インストーラを下のページで公開しています（Chrome でブートローダ解除から純正 Android 15 → LineageOS 24＋MindTheGapps 17 まで全手順を実機検証済み）。以降の更新は mindone.nonbiri.dev/updater/lineageos.json から Wi-Fi 経由でストリーミング配信されます。',
     source:
       'すべて GitHub でオープンなライセンスのもとに公開しています。プロプライエタリなベンダーファイルはリポジトリに含めず、ビルド時に SHA-256 検証付きでローカル抽出します。',
   },

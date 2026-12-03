@@ -50,7 +50,7 @@ const schema = {
         <p class="mag-3 mt-lg">{device.tagline}</p>
         <p class="read mt-xl">{device.summary}</p>
         <p class="micro mt-xl">
-          <span>In development · updated </span>
+          <span>Released · <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203</a> · updated </span>
           <time datetime={updated.toISOString()}>{updatedOn}</time>
         </p>
       </div>
@@ -129,7 +129,7 @@ const schema = {
         <p class="micro micro--accent">Companion accessory · Kumi firmware</p>
         <h2 class="mag-2 mt-md">Snap Keyboard &amp; DAC Case</h2>
         <p class="read mt-lg">
-          Source-available Rust firmware for the Snap Case: 384 kHz / DSD256 audio, two-layer studio EQ with live 24-band RTA &amp; LUFS auto-leveling, in-case key layers &amp; media gestures, 20-language Strip IME, signed A/B anti-rollback and hardware SDK — 100% reversible to stock.
+          Source-available Rust firmware (Kumi 1.3.0) for the Snap Case: 384 kHz / DSD256 audio, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), two-layer studio EQ with live 24-band RTA &amp; LUFS auto-leveling, hardware HOLD lock, in-case key layers, 20-language Strip IME, signed A/B anti-rollback with OPSP-1 host pairing, and hardware SDK — 100% reversible to stock.
         </p>
         <p class="mt-xl">
           <a class="link" href="/mindone/case">Explore the Snap Case, WebUSB tool &amp; SDK →</a>
@@ -138,11 +138,11 @@ const schema = {
       <div class="col-d">
         <p class="micro">What it adds</p>
         <ul class="tags mt-lg">
-          <li>CS43198 DAC · 384 kHz</li>
-          <li>Two-layer EQ &amp; 24-band RTA</li>
-          <li>LUFS &amp; Auto-Level</li>
-          <li>4 key layers &amp; media gestures</li>
-          <li>Signed A/B + anti-rollback</li>
+          <li>CS43198 DAC · 120-step HW vol</li>
+          <li>HPLOAD auto-gain &amp; Sound Engine DSP</li>
+          <li>Two-layer EQ &amp; 24-band RTA / LUFS</li>
+          <li>Hardware HOLD lock &amp; 4 key layers</li>
+          <li>Signed A/B + OPSP-1 pairing</li>
           <li>20-language Strip IME</li>
         </ul>
       </div>
@@ -167,6 +167,9 @@ const schema = {
         <p class="read mt-lg">{copy.install}</p>
         <p class="mt-xl">
           <a class="link" href="/mindone/install">Open WebUSB ROM installer →</a>
+        </p>
+        <p class="mt-md">
+          <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">Download lineage-24.0-20261203 release →</a>
         </p>
       </div>
       <div class="col-d">

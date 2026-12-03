@@ -565,6 +565,7 @@
           eqSlot: (n) => `スロット ${n + 1}`,
           keysClear: 'すべてのキーを初期化',
           keysApplied: 'キー設定をケースに書き込みました。',
+          presenceRequired: '物理確認が必要です：ケース本体のキーボードで LShift + Backspace を 2 秒長押ししてから再試行するか、ペアリング済みの Kumi アプリ／CLI を使ってください。',
         }
       : {
           noWebUsb: 'This browser does not support WebUSB. Open this page in Chrome, Edge, or Brave (on desktop or Android), or try Demo preview below.',
@@ -589,6 +590,7 @@
           eqSlot: (n) => `Slot ${n + 1}`,
           keysClear: 'Restore all keys',
           keysApplied: 'Key setup written to case.',
+          presenceRequired: 'Physical confirmation required: hold LShift + Backspace on the case keyboard for 2 s and retry, or use the paired Kumi Android app / CLI.',
         };
 
     const usb = new WebUsbKumi();
@@ -630,7 +632,8 @@
 
     function setMessage(text, isErr) {
       if (!elMsg) return;
-      elMsg.textContent = text || '';
+      const out = isErr && text === 'PresenceRequired' ? T.presenceRequired : (text || '');
+      elMsg.textContent = out;
       elMsg.dataset.error = isErr ? '1' : '';
     }
 

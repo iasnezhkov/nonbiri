@@ -107,21 +107,27 @@ Unofficial Android 17 for the iKKO MindOne, a card-sized phone on a MediaTek Hel
 that shipped with Android 15 on Linux 5.10 LTS (EOL December 2026) and an Android
 12-generation vendor platform, with no published source for its kernel, device tree or
 hardware layers. The whole stack was brought up to date from the hardware up, by one
-developer and from the outside: Google's prebuilt android17-6.18 GKI kernel core with
-~210 board drivers ported as Kleaf modules (including 50 MP IMX766 capture, hardware OIS
-on i2c-4@0x69 fw 0x5A30, and DW9800W autofocus), a device tree rebuilt from the stock
-binary, pure 64-bit userspace with SELinux enforcing, and open AIDL replacements for the
-closed audio, sensor, location, camera, side fingerprint, vibrator and V4L2 Codec2 video
-services, with 35+ fixes contributed upstream to Linux, Android Common Kernel and
-LineageOS (5 applied or merged). It runs LineageOS 24, and everything the phone can do works except the
-built-in virtual SIM.
+developer and from the outside: Google's prebuilt android17-6.18 GKI r15 kernel core
+(Linux 6.18.32) with 24 GKI system_dlkm modules and ~210 board drivers ported as Kleaf
+modules (including 50 MP IMX766 capture, hardware OIS on i2c-4@0x69 fw 0x5A30, and
+DW9800W autofocus), a device tree rebuilt from the stock binary, pure 64-bit userspace
+with SELinux enforcing, and open AIDL replacements for the closed audio (dual-speaker
+stereo and bit-perfect USB-C audio with Snap-In Case docked OTG support), sensor,
+location, camera, side fingerprint, vibrator and V4L2 Codec2 video services, with 35+
+fixes contributed upstream to Linux, Android Common Kernel and LineageOS (5 applied or
+merged). It runs LineageOS 24, with live 4G VoLTE/Wi-Fi Calling, and everything the phone
+can do works except the built-in virtual SIM (note: NFC hardware works, but Google Wallet
+tap-to-pay and strict Play Integrity DEVICE/STRONG apps do not pass on an unlocked
+bootloader, consistent with LineageOS policy).
 
-It is the developer's own phone. A zero-backend WebUSB browser installer (supporting ADB
-autopilot, 6-image Fastboot allowlist, and Recovery sideload with a live MindOne preview)
-is published at /mindone/install; the first public community release archive and OTA
-updater feed (/updater/lineageos.json) are in final release-candidate testing. The source
-code is on GitHub as two repositories, the device tree and the kernel. Independent and
-unofficial, with no connection to iKKO, MediaTek or the LineageOS project.
+It is the developer's own phone. The first signed public community release
+(lineage-24.0-20261203) is published on GitHub Releases with SLSA build provenance
+attestations, a zero-backend WebUSB browser installer (supporting ADB autopilot,
+bootloader unlock via Volume Up, 6-image Fastboot allowlist, and Recovery sideload with a
+live MindOne preview) at /mindone/install, and streaming A/B OTA updates served over
+Cloudflare R2 from https://mindone.nonbiri.dev/updater/lineageos.json. The source code is
+on GitHub as two repositories, the device tree and the kernel. Independent and unofficial,
+with no connection to iKKO, MediaTek or the LineageOS project.
 
 ## Kumi (Snap Case) — /mindone/case
 

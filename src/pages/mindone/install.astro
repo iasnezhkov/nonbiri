@@ -44,7 +44,7 @@ const schema = {
         <h1 class="mag-1 mt-md">Install</h1>
         <p class="mag-3 mt-lg">Flash LineageOS 24 from a desktop Chromium browser over WebUSB.</p>
         <p class="read mt-xl">
-          Download the release folder yourself. Every image and zip is hashed locally in your browser before a single byte is sent to the phone, and only the six Android boot partitions are ever allowed to be written.
+          Download the <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 release folder</a> from GitHub Releases first. Every image and zip is hashed locally in your browser before a single byte is sent to the phone, and only the six Android boot partitions are ever allowed to be written.
         </p>
         <div class="inst__actions mt-xl">
           <span class="inst__badge" id="env-badge">Checking browser…</span>
@@ -109,7 +109,7 @@ const schema = {
                 <h2 class="mag-3">Select release files &amp; verify SHA-256</h2>
                 <span class="step-badge step-badge-pending" id="badge-step-1">Waiting</span>
               </div>
-              <p class="note">Select the downloaded release folder (<code>SHA256SUMS</code>, six <code>.img</code> files, <code>copy-partitions-mindone.zip</code>, and <code>lineage-24.0-*.zip</code>) or pick the files individually.</p>
+              <p class="note">Download the <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 release assets</a> into one folder, then select that folder (<code>SHA256SUMS</code>, <code>release-manifest.json</code>, six <code>.img</code> files, <code>copy-partitions-mindone.zip</code>, and <code>lineage-24.0-*.zip</code>) or pick the files individually.</p>
             </div>
           </div>
           <div class="inst__actions">
@@ -143,7 +143,7 @@ const schema = {
 
           <details class="inst__details">
             <summary>Optional: MindTheGapps 17 (Android 17 arm64) — select now to install before first boot</summary>
-            <p class="note">Select <code>MindTheGapps-17.0.0-arm64-*.zip</code> and optionally its <code>.sha256sum</code> file. Leave empty for a vanilla install.</p>
+            <p class="note">Download from <a class="link" href="https://github.com/MindTheGapps/17.0.0-arm64/releases">MindTheGapps 17.0.0 arm64 releases</a>, then select <code>MindTheGapps-17.0.0-arm64-*.zip</code> and optionally its <code>.sha256sum</code> file. Leave empty for a vanilla install. Note: NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (<code>DEVICE</code>/<code>STRONG</code>) do not pass on an unlocked bootloader.</p>
             <div class="inst__actions">
               <label class="inst__btn" for="input-gapps">Choose GApps zip (+ optional .sha256sum)</label>
               <input id="input-gapps" type="file" multiple hidden />

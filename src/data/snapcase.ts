@@ -12,7 +12,7 @@ export const caseInfo = {
     'Source-available Rust firmware, Android companion app, browser WebUSB configurator and hardware SDK for the iKKO MindOne Snap keyboard and CS43198 DAC case.',
   tagline: 'Custom Rust firmware, studio DSP and hardware SDK for the iKKO Snap keyboard & DAC case.',
   summary:
-    'The iKKO Snap Case adds a physical QWERTY keyboard and a Cirrus Logic CS43198 Hi-Fi DAC to the MindOne, powered by a SpaceTouch SPV5048 RISC-V chip. Its factory firmware resets sound settings on sleep and locks out custom key layers. Kumi replaces it with source-available Rust firmware, dual A/B slots, a 10-band parametric EQ, and a documented control protocol — with a full backup so you can return to stock at any time.',
+    'The iKKO Snap Case adds a physical QWERTY keyboard and a Cirrus Logic CS43198 Hi-Fi DAC to the MindOne, powered by a SpaceTouch SPV5048 RISC-V chip. Its factory firmware resets sound settings on sleep and locks out custom key layers. Kumi 1.3.0 replaces it with source-available Rust firmware, signed A/B slots with anti-rollback, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP, two-layer parametric EQ, hardware HOLD lock, OPSP-1 host pairing, and a documented control protocol — with a full backup so you can return to stock at any time.',
   statementTitle:
     'One documented protocol from the silicon up: Android app, desktop CLI, browser WebUSB and a reusable Rust SDK.',
   statement:
@@ -22,7 +22,7 @@ export const caseInfo = {
       'iKKO MindOne Snap キーボード・CS43198 DAC ケース向けのソース公開 Rust ファームウェア「Kumi」、Android アプリ、WebUSB 設定ツール、ハードウェア SDK。',
     tagline: 'iKKO Snap キーボード＆DAC ケースのためのカスタム Rust ファームウェアと SDK。',
     summary:
-      'iKKO Snap ケースは MindOne に物理 QWERTY キーボードと Cirrus Logic CS43198 Hi-Fi DAC を追加する拡張ケースです。出荷時ファームウェアはスリープのたびに音設定が消え、キーのカスタマイズも制限されています。Kumi はこれをソース公開の Rust ファームウェアに置き換え、A/B スロット、10 バンド EQ、キーレイヤー、そしていつでも純正へ戻せる完全バックアップを提供します。',
+      'iKKO Snap ケースは MindOne に物理 QWERTY キーボードと Cirrus Logic CS43198 Hi-Fi DAC を追加する拡張ケースです。出荷時ファームウェアはスリープのたびに音設定が消え、キーのカスタマイズも制限されています。Kumi 1.3.0 はこれをソース公開の Rust ファームウェアに置き換え、アンチロールバック付き署名 A/B スロット、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP、2 層 EQ、物理 HOLD ロック、OPSP-1 ホストペアリング、そしていつでも純正へ戻せる完全バックアップを提供します。',
     statementTitle:
       'チップの層から一つのプロトコルで：Android アプリ、CLI、ブラウザ WebUSB、再利用できる Rust SDK。',
     statement:
@@ -36,13 +36,13 @@ export const caseLicense = {
   url: 'https://polyformproject.org/licenses/noncommercial/1.0.0/',
   email: 'iasnezhkov@nonbiri.dev',
   summary:
-    'Kumi firmware, the Snap Case Android app, the Rust SDK, the WebUSB configurator and hardware documentation are source-available under the PolyForm Noncommercial License 1.0.0. Free for personal, hobbyist, educational and non-commercial research use; use in commercial products or commercial offerings is not permitted.',
+    'Kumi firmware, the Kumi Android app, the Rust SDK, the WebUSB configurator and hardware documentation are source-available under the PolyForm Noncommercial License 1.0.0. Free for personal, hobbyist, educational and non-commercial research use; use in commercial products or commercial offerings is not permitted.',
   collaboration:
     'Interested in commercial licensing, OEM integration, custom hardware/firmware work or collaboration? Get in touch directly.',
   ja: {
     name: 'PolyForm Noncommercial License 1.0.0',
     summary:
-      'Kumi ファームウェア、Snap Case Android アプリ、Rust SDK、WebUSB 設定ツールおよびハードウェア資料は PolyForm Noncommercial License 1.0.0 のもとでソース公開しています。個人利用・趣味・教育・非商用の研究目的では自由に利用できますが、商用製品や商用サービスへの組み込みは許可されていません。',
+      'Kumi ファームウェア、Kumi Android アプリ、Rust SDK、WebUSB 設定ツールおよびハードウェア資料は PolyForm Noncommercial License 1.0.0 のもとでソース公開しています。個人利用・趣味・教育・非商用の研究目的では自由に利用できますが、商用製品や商用サービスへの組み込みは許可されていません。',
     collaboration:
       '商用ライセンス、OEM 統合、協業やご相談については、直接ご連絡ください。',
   },
@@ -100,11 +100,11 @@ export const powerOptimizations = [
   {
     name: 'Hardened release slots + separate lab build',
     scale: 'Production ("slot") vs Lab ("slot-lab") · anti-rollback',
-    body: 'Production slots expose only safe telemetry and crash logs: `dev/unlock`, `dev/peek`, `dev/fault`, `dev/poke`, raw I2C and UART mirroring stay disabled (`Unsupported`). Monotonic generation anti-rollback and `FLAG_LAB` separation block downgrades or lab images on release bootloaders, and entering BootROM service mode requires holding `Shift + Backspace` on the case keyboard for 2 s.',
+    body: 'Production slots expose only safe telemetry and crash logs: dev/unlock, dev/peek, dev/fault, dev/poke, raw I2C and UART mirroring stay disabled (Unsupported). Monotonic generation anti-rollback and FLAG_LAB separation block downgrades or lab images on release bootloaders, and entering BootROM service mode requires holding Shift + Backspace on the case keyboard for 2 s.',
     ja: {
       name: '常用スロットの保護と研究用 Lab ビルドの分離',
       scale: '常用版（"slot"）vs 研究用（"slot-lab"）· アンチロールバック',
-      body: '常用スロットでは安全なテレメトリとクラッシュ記録のみを公開し、`dev/unlock`・`dev/peek`・`dev/fault`・`dev/poke`・生 I2C・UART ミラーリングは完全に無効化（`Unsupported`）。世代番号のアンチロールバックと `FLAG_LAB` 分離でダウングレードや Lab イメージを防ぎ、BootROM サービスモード移行にはケース本体キーボードで `Shift + Backspace` の 2 秒長押しが必要です。',
+      body: '常用スロットでは安全なテレメトリとクラッシュ記録のみを公開し、dev/unlock・dev/peek・dev/fault・dev/poke・生 I2C・UART ミラーリングは完全に無効化（Unsupported）。世代番号のアンチロールバックと FLAG_LAB 分離でダウングレードや Lab イメージを防ぎ、BootROM サービスモード移行にはケース本体キーボードで Shift + Backspace の 2 秒長押しが必要です。',
     },
   },
 ] as const;
@@ -187,30 +187,30 @@ export const browserMatrix = [
     env: 'Kumi firmware · Android Chrome (on MindOne)',
     state: 'works',
     mark: '●',
-    note: 'Works directly in Chrome on the phone over WebUSB with no root and no app needed — Kumi exposes a dedicated vendor interface (FF/4B/01) with MS OS 2.0 WinUSB descriptors (WebUSB landing-page BOS is opt-in via `--features webusb`).',
+    note: 'Works directly in Chrome on the phone over WebUSB with no root and no app needed — Kumi exposes a dedicated vendor interface (FF/4B/01) with MS OS 2.0 WinUSB descriptors (WebUSB landing-page BOS is opt-in via --features webusb).',
     ja: {
       env: 'Kumi · Android 版 Chrome（MindOne 本体）',
-      note: 'MindOne 上の Chrome から WebUSB で直接操作できます（root 不要・アプリ不要）。Kumi は MS OS 2.0 WinUSB 対応の専用ベンダーインターフェース（FF/4B/01）を公開しています（WebUSB BOS 通知は安全のため `--features webusb` のオプトイン）。',
+      note: 'MindOne 上の Chrome から WebUSB で直接操作できます（root 不要・アプリ不要）。Kumi は MS OS 2.0 WinUSB 対応の専用ベンダーインターフェース（FF/4B/01）を公開しています（WebUSB BOS 通知は安全のため --features webusb のオプトイン）。',
     },
   },
   {
     env: 'Stock firmware · Android phone (first install)',
     state: 'partial',
     mark: '◐',
-    note: 'Android browsers do not support WebHID, so stock firmware cannot be flashed from a phone browser. Use the Snap Case Android app — it uses standard Android USB Host with no root, backs up the factory flash, and installs Kumi in ~3 minutes.',
+    note: 'Android browsers do not support WebHID, so stock firmware cannot be flashed from a phone browser. Use the Kumi Android app — it uses standard Android USB Host with no root, backs up the factory flash, and installs Kumi in ~3 minutes.',
     ja: {
       env: '純正ファームウェア · MindOne 本体（初回導入）',
-      note: 'Android ブラウザは WebHID に非対応のため、ブラウザからは純正ファームウェアを書き換えられません。Snap Case Android アプリを使えば、root 不要で純正の完全バックアップから Kumi の導入まで約 3 分で完了します。',
+      note: 'Android ブラウザは WebHID に非対応のため、ブラウザからは純正ファームウェアを書き換えられません。Kumi Android アプリを使えば、root 不要で純正の完全バックアップから Kumi の導入まで約 3 分で完了します。',
     },
   },
   {
     env: 'Stock firmware · Desktop computer',
     state: 'partial',
     mark: '◐',
-    note: 'Use the `kumi` CLI (`kumi --usb brom backup` / `install`) connected to the phone-facing USB-C plug via a USB hub or female USB-C adapter. Safari and Firefox do not support WebUSB.',
+    note: 'Use the kumi CLI (kumi --usb brom backup / install) connected to the phone-facing USB-C plug via a USB hub or female USB-C adapter. Safari and Firefox do not support WebUSB.',
     ja: {
       env: '純正ファームウェア · PC',
-      note: '電話側 USB-C プラグを変換アダプタや USB ハブ経由で PC につなぎ、`kumi` CLI でバックアップと導入ができます。なお Safari / Firefox は WebUSB 非対応です。',
+      note: '電話側 USB-C プラグを変換アダプタや USB ハブ経由で PC につなぎ、kumi CLI でバックアップと導入ができます。なお Safari / Firefox は WebUSB 非対応です。',
     },
   },
 ] as const;

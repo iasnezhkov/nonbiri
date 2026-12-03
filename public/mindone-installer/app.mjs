@@ -280,7 +280,7 @@ function renderEnvironmentBanners() {
     addBanner(
       'callout-danger',
       'Insecure context',
-      'WebUSB requires HTTPS or http://localhost (127.0.0.1). Serve this page via serve.py or HTTPS.',
+      'WebUSB requires HTTPS or http://localhost (127.0.0.1). Open this page over HTTPS or localhost.',
     );
   }
   if (!env.hasWebUsb) {

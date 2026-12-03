@@ -50,7 +50,7 @@ const schema = {
         <p class="mag-3 mt-lg">{device.ja.tagline}</p>
         <p class="read mt-xl">{device.ja.summary}</p>
         <p class="micro mt-xl">
-          <span>開発中 · 更新 </span>
+          <span>公開中 · <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203</a> · 更新 </span>
           <time datetime={updated.toISOString()}>{updatedOn}</time>
         </p>
       </div>
@@ -129,7 +129,7 @@ const schema = {
         <p class="micro micro--accent">専用アクセサリ · Kumi ファームウェア</p>
         <h2 class="mag-2 mt-md">Snap キーボード＆DAC ケース</h2>
         <p class="read mt-lg">
-          Snap ケース向けのソース公開 Rust ファームウェア：384 kHz / DSD256、24 バンド RTA・LUFS 自動レベル調整・2 層 EQ、ケース内キーレイヤー＆メディアジェスチャ、20 言語 Strip IME、アンチロールバック付き署名 A/B 更新、ハードウェア SDK。いつでも純正へ戻せます。
+          Snap ケース向けのソース公開 Rust ファームウェア（Kumi 1.3.0）：384 kHz / DSD256、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、24 バンド RTA・LUFS 自動レベル調整・2 層 EQ、物理 HOLD ロック、ケース内キーレイヤー、20 言語 Strip IME、OPSP-1 ホストペアリング付き署名 A/B 更新、ハードウェア SDK。いつでも純正へ戻せます。
         </p>
         <p class="mt-xl">
           <a class="link" href="/ja/mindone/case">Snap ケース・WebUSB ツール・SDK を見る →</a>
@@ -138,11 +138,11 @@ const schema = {
       <div class="col-d">
         <p class="micro">主な機能</p>
         <ul class="tags mt-lg">
-          <li>CS43198 DAC · 384 kHz</li>
-          <li>2 層 EQ＆24 バンド RTA</li>
-          <li>LUFS＆自動レベル調整</li>
-          <li>4 レイヤー＆メディア操作</li>
-          <li>署名 A/B＋アンチロールバック</li>
+          <li>CS43198 DAC · 120 段階音量</li>
+          <li>HPLOAD 自動ゲイン＆Sound Engine</li>
+          <li>2 層 EQ＆24 バンド RTA / LUFS</li>
+          <li>物理 HOLD ロック＆4 レイヤー</li>
+          <li>署名 A/B＋OPSP-1 ペアリング</li>
           <li>20 言語 Strip IME</li>
         </ul>
       </div>
@@ -167,6 +167,9 @@ const schema = {
         <p class="read mt-lg">{copy.ja.install}</p>
         <p class="mt-xl">
           <a class="link" href="/ja/mindone/install">WebUSB インストーラを開く →</a>
+        </p>
+        <p class="mt-md">
+          <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 リリースをダウンロード →</a>
         </p>
       </div>
       <div class="col-d">

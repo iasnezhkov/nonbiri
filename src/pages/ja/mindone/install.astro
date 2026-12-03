@@ -45,11 +45,11 @@ const schema = {
         <h1 class="mag-1 mag-1--cjk mt-md">導入ツール</h1>
         <p class="mag-3 mt-lg">デスクトップ版 Chromium から WebUSB で LineageOS 24 を導入します。</p>
         <p class="read mt-xl">
-          リリース一式を手元にダウンロードして選択してください。端末へ 1 バイトも送る前に、すべてのイメージと zip の SHA-256 をブラウザ内で検証します。書き込み先は 6 つの起動パーティションに限定しています。
+          まず GitHub Releases から <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 リリース一式</a>を手元にダウンロードしてください。端末へ 1 バイトも送る前に、すべてのイメージと zip の SHA-256 をブラウザ内で検証します。書き込み先は 6 つの起動パーティションに限定しています。
         </p>
         <div class="inst__actions mt-xl">
           <span class="inst__badge" id="env-badge">ブラウザを確認中…</span>
-          <span class="inst__badge" id="overall-progress-badge">0 / 9 steps done</span>
+          <span class="inst__badge" id="overall-progress-badge">0 / 9 手順完了</span>
           <a class="link" href="/ja/mindone">MindOne の概要へ戻る</a>
         </div>
         <p class="micro mt-lg">
@@ -76,7 +76,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">はじめる前に</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-0">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-0">待機中</span>
               </div>
               <p class="note">端末をつなぐ前に前提を確認してください。ブートローダ解除と初期化によりユーザーデータは消去されます。</p>
             </div>
@@ -108,9 +108,9 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">リリースファイルを選択して SHA-256 を検証</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-1">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-1">待機中</span>
               </div>
-              <p class="note">ダウンロードしたリリースフォルダ（<code>SHA256SUMS</code>、6 つの <code>.img</code>、<code>copy-partitions-mindone.zip</code>、<code>lineage-24.0-*.zip</code>）を選ぶか、個別ファイルを選択してください。</p>
+              <p class="note"><a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 リリース一式</a>を 1 つのフォルダに保存し、そのフォルダ（<code>SHA256SUMS</code>、<code>release-manifest.json</code>、6 つの <code>.img</code>、<code>copy-partitions-mindone.zip</code>、<code>lineage-24.0-*.zip</code>）を選ぶか、個別ファイルを選択してください。</p>
             </div>
           </div>
           <div class="inst__actions">
@@ -144,7 +144,7 @@ const schema = {
 
           <details class="inst__details">
             <summary>任意：MindTheGapps 17（Android 17 arm64）を初回起動前に入れる</summary>
-            <p class="note"><code>MindTheGapps-17.0.0-arm64-*.zip</code> と、あれば <code>.sha256sum</code> を選択します。Google アプリなし（Vanilla）で使う場合は未選択のままにします。</p>
+            <p class="note"><a class="link" href="https://github.com/MindTheGapps/17.0.0-arm64/releases">MindTheGapps 17.0.0 arm64 リリース</a>から入手した <code>MindTheGapps-17.0.0-arm64-*.zip</code> と、あれば <code>.sha256sum</code> を選択します。Google アプリなし（Vanilla）で使う場合は未選択のままにします。なお、NFC 自体は動作しますが、ブートローダ解除状態では Google ウォレットのタッチ決済など厳格な Play Integrity（<code>DEVICE</code>／<code>STRONG</code>）を要求するアプリは利用できません。</p>
             <div class="inst__actions">
               <label class="inst__btn" for="input-gapps">GApps zip を選択（+.sha256sum 可）</label>
               <input id="input-gapps" type="file" multiple hidden />
@@ -160,7 +160,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">MindOne を接続（ADB 自動誘導または Fastboot）</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-2">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-2">待機中</span>
               </div>
               <p class="note">Android 側で USB デバッグが有効なら ADB 接続から端末確認・Fastboot 再起動まで自動で行えます。すでに Fastboot 画面にいる場合はスキップしてください。</p>
             </div>
@@ -223,7 +223,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">6 つの起動イメージを書き込む</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-3">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-3">待機中</span>
               </div>
               <p class="note">検証済みの <code>boot</code>・<code>vendor_boot</code>・<code>dtbo</code>・<code>vbmeta</code>・<code>vbmeta_system</code>・<code>vbmeta_vendor</code> を現在のスロットに書き込みます。</p>
             </div>
@@ -247,7 +247,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">LineageOS Recovery を起動して ADB Sideload を開く</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-4">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-4">待機中</span>
               </div>
               <p class="note">Recovery へ再起動し、端末画面で ADB サイドロード待機状態にします。</p>
             </div>
@@ -282,7 +282,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3"><code>copy-partitions-mindone.zip</code> をサイドロード</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-5">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-5">待機中</span>
               </div>
               <p class="note">非アクティブ側のスロットへ純正ファームウェアを安全に複製します（<code>tee_a</code> 5 MiB / <code>tee_b</code> 6 MiB のサイズ差に対応）。</p>
             </div>
@@ -306,7 +306,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">データ初期化と Recovery 再起動</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-6">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-6">待機中</span>
               </div>
               <p class="note">暗号化データを初期化し、<code>copy-partitions</code> 後の論理パーティションを解除するため Recovery を再起動します。</p>
             </div>
@@ -331,7 +331,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">LineageOS 24 本体をサイドロード</h2>
-                <span class="step-badge step-badge-pending" id="badge-step-7">Waiting</span>
+                <span class="step-badge step-badge-pending" id="badge-step-7">待機中</span>
               </div>
               <p class="note">検証済みの <code>lineage-24.0-*.zip</code> をメモリに一括展開せず、WebUSB <code>sideload-host</code> でストリーミング転送します。</p>
             </div>
@@ -357,7 +357,7 @@ const schema = {
             <div class="inst__title-wrap">
               <div class="inst__title-row">
                 <h2 class="mag-3">任意：MindTheGapps 17 と初回起動</h2>
-                <span class="step-badge step-badge-optional" id="badge-step-8">Final step</span>
+                <span class="step-badge step-badge-optional" id="badge-step-8">最終手順</span>
               </div>
               <p class="note">手順 1 で MindTheGapps 17 を選んだ場合は初回起動前に入れます。Vanilla 導入ならそのまま起動します。</p>
             </div>
@@ -420,19 +420,19 @@ const schema = {
       <aside class="inst__phone-rail" aria-label="iKKO MindOne 端末プレビュー">
         <div class="inst__phone-panel">
           <div class="inst__phone-head">
-            <span class="inst__phone-badge" id="phone-badge">Step 0 · Prerequisites</span>
-            <button type="button" class="inst__chip hidden" id="btn-phone-auto">Live follow</button>
+            <span class="inst__phone-badge" id="phone-badge">手順 0 · 事前確認</span>
+            <button type="button" class="inst__chip hidden" id="btn-phone-auto">自動追従</button>
           </div>
           <div class="inst__phone-stage" id="phone-svg-mount"></div>
           <div class="inst__phone-caption">
-            <h3 id="phone-title">Prepare MindOne</h3>
+            <h3 id="phone-title">MindOne の準備</h3>
             <p class="note" id="phone-caption">左の前提チェックを確認してから USB を接続します。</p>
             <div class="inst__phone-action" id="phone-action-hint">左の 3 つの確認項目をチェック</div>
           </div>
           <div class="inst__phone-nav">
-            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-prev">← Prev</button>
-            <span class="inst__phone-pos" id="phone-nav-pos">Live · 0 / 8</span>
-            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-next">Next →</button>
+            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-prev">← 前へ</button>
+            <span class="inst__phone-pos" id="phone-nav-pos">連動 · 0 / 8</span>
+            <button type="button" class="inst__btn inst__btn--ghost inst__btn--sm" id="btn-phone-next">次へ →</button>
           </div>
         </div>
       </aside>

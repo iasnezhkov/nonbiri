@@ -50,14 +50,14 @@ export const caseLicense = {
 
 export const caseOverview = [
   {
-    title: 'Kumi 1.2.0',
-    note: 'Signed A/B firmware with anti-rollback, OPSP-1 host pairing & hardware-gated BootROM, no-root Android app (13 UI languages) + 20-language Strip IME.',
-    ja: { title: 'Kumi 1.2.0', note: 'アンチロールバック付き署名 A/B ファームウェア、OPSP-1 ホストペアリング＆物理キー保護 BootROM、13 言語 Android アプリ＆20 言語 Strip IME。' },
+    title: 'Kumi 1.3.0',
+    note: 'Signed A/B firmware with anti-rollback, OPSP-1 host pairing & hardware HOLD lock, monochrome AMOLED Android app (13 UI / 20 Strip IME languages), and cross-platform CLI.',
+    ja: { title: 'Kumi 1.3.0', note: 'アンチロールバック付き署名 A/B ファームウェア、OPSP-1 ペアリング＆物理 HOLD ロック、モノクロ AMOLED Android アプリ（13 言語 UI・20 言語 Strip IME）、クロスプラットフォーム CLI。' },
   },
   {
-    title: '384 kHz · DSD256 · Live RTA & LUFS',
-    note: 'CS43198 DAC, two-layer EQ (AutoEQ + 10-band PEQ + 5-band Tone), 24-band post-DSP RTA, True-Peak/LUFS Auto-Level, crossfeed, DC + AC impedance.',
-    ja: { title: '384 kHz · DSD256 · RTA＆LUFS', note: 'CS43198 DAC、2 層 EQ（AutoEQ＋10 バンド PEQ＋5 バンド Tone）、24 バンド RTA、LUFS 自動レベル調整、クロスフィード、DC＋AC 計測。' },
+    title: '384 kHz · DSD256 · Sound Engine & RTA',
+    note: 'CS43198 DAC with 120-step HW volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), two-layer EQ, live 24-band RTA, and LUFS Auto-Level.',
+    ja: { title: '384 kHz · DSD256 · Sound Engine＆RTA', note: '120 段階ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、2 層 EQ、24 バンド RTA、LUFS 自動レベル調整。' },
   },
   {
     title: '100% reversible',
@@ -123,31 +123,31 @@ export const comparison = [
   {
     feature: 'Equalizer & DSP',
     stock: 'No companion app or user-facing audio controls.',
-    kumi: 'Two-layer RV32F EQ (AutoEQ headphone base + 10-band PEQ with 16 presets + 5-band Tone), live 24-band post-DSP RTA spectrum, EBU R128 LUFS / 4× True-Peak & optional Auto-Level, ISO 226 dynamic loudness, Subsonic HPF, LR2 Mono-Bass, crossfeed, soft limiter, L/R swap and volume limit.',
+    kumi: '120-step CS43198 hardware volume (-60..0 dB, 0.5 dB steps), Sound Engine DSP (DC Phase Linearizer, Vinyl Processor, Classic DSEE, 2×/4× PCM NOS oversampling), two-layer RV32F EQ (AutoEQ base + 10-band PEQ with 16 presets + 5-band Tone), sound mode presets (Direct, Hi-Fi NOS, Walkman, Commute + 3 snapshots), live 24-band RTA, LUFS Auto-Level, ISO 226 loudness, Subsonic HPF, Mono-Bass, crossfeed and soft limiter.',
     ja: {
       feature: 'イコライザーと DSP',
       stock: '公式アプリやユーザー向けの音質設定手段がありません。',
-      kumi: '2 層 RV32F EQ（AutoEQ＋10 バンド PEQ 16 プリセット＋5 バンド Tone）、24 バンド RTA スペクトル、LUFS・4× True-Peak＆自動レベル調整、ISO 226 動的ラウドネス、サブソニック・モノベース、クロスフィード、リミッター、音量上限。',
+      kumi: '120 段階 CS43198 ハードウェア音量（-60〜0 dB・0.5 dB 刻み）、Sound Engine DSP（DC Phase・Vinyl・Classic DSEE・2×/4× NOS オーバーサンプリング）、2 層 RV32F EQ（AutoEQ＋10 バンド PEQ＋5 バンド Tone）、サウンドモード（Direct・Hi-Fi NOS・Walkman・Commute＋3 保存）、24 バンド RTA、LUFS 自動レベル調整、ISO 226、サブソニック、モノベース、クロスフィード、リミッター。',
     },
   },
   {
     feature: 'Headphone diagnostics',
     stock: 'None.',
-    kumi: 'CS43198 HPLOAD DC + 1 kHz AC impedance measurement, L / R / Phase 1 kHz test tones, Class-H power modes (including 1 Vrms low-gain LV) and Line-Out.',
+    kumi: 'CS43198 HPLOAD DC + 1 kHz AC auto-impedance measurement with automatic Class-H auto-gain (1 Vrms LV / Adaptive HV / 2 Vrms HV), monotonic hearing-safety caps, per-tier volume memory & auto-EQ switching, instant 24 ms unplug auto-pause, L/R/Phase test tones and fixed 2 Vrms Line-Out.',
     ja: {
       feature: 'ヘッドホン診断',
       stock: 'なし。',
-      kumi: 'CS43198 による DC＋1 kHz AC インピーダンス計測、左右・位相テストトーン、Class-H 出力切替（1 Vrms 低ゲイン対応）、ライン出力。',
+      kumi: 'CS43198 HPLOAD による DC＋1 kHz AC 自動インピーダンス計測、Class-H 自動ゲイン（1 Vrms LV / Adaptive HV / 2 Vrms HV）、聴覚保護の上限・帯域別音量記憶＆自動 EQ 切替、プラグ抜去時の即時 24 ms 自動一時停止、左右・位相テストトーン、固定 2 Vrms ライン出力。',
     },
   },
   {
     feature: 'Keyboard customization',
     stock: 'Fixed matrix; remapping requires an Android Accessibility workaround.',
-    kumi: '4 layers, Tap/Hold keys, sticky modifiers, Caps Word, 8 key combos (chords), HID mouse keys, 8 × 16-step macros, hardware HID Consumer double-tap media gestures (works screen-off & on PC) and 9 case hotkeys inside the case.',
+    kumi: '4 layers, Tap/Hold keys, sticky modifiers, Caps Word, 8 key combos, HID mouse keys, 8 × 16-step macros, hardware HOLD / Pocket Lock (LAlt + Enter without waking screen), hardware volume & double-tap media gestures (works screen-off & on PC), and opt-in automatic switch to 20-language Kumi Strip IME on case attach/detach.',
     ja: {
       feature: 'キーボードのカスタマイズ',
       stock: '固定配列。変更には Android のユーザー補助機能が必要です。',
-      kumi: '4 レイヤー、タップ／長押し、ワンショット修飾、Caps Word、8 コンボ、HID マウスキー、8 マクロ、画面オフや PC でも効くハードウェア 2 回押しメディア操作、9 ケースホットキーをケース内で処理。',
+      kumi: '4 レイヤー、タップ／長押し、ワンショット修飾、Caps Word、8 コンボ、HID マウスキー、8 マクロ、画面を起こさない物理 HOLD ポケットロック（LAlt + Enter）、ハードウェア音量＆2 回押しメディア操作（画面オフ・PC 対応）、ケース着脱に連動する 20 言語 Kumi Strip IME 自動切替（オプトイン）。',
     },
   },
   {
@@ -163,11 +163,11 @@ export const comparison = [
   {
     feature: 'Updates & safety',
     stock: 'Windows vendor tool; single image.',
-    kumi: 'Ed25519-signed A/B updates with monotonic anti-rollback and FLAG_LAB separation, release-locked dev endpoints, hardware Shift + Backspace BootROM guard, emergency keymap passthrough, hardware watchdog and full return to stock.',
+    kumi: 'Ed25519-signed A/B updates with monotonic anti-rollback, OPSP-1 Ed25519 host pairing (up to 4 hosts), trial rollback settings preservation, release-locked dev endpoints, hardware Shift + Backspace BootROM guard, emergency keymap passthrough, cross-platform CLI archives (Linux/macOS/Windows) and full return to stock.',
     ja: {
       feature: '更新と安全性',
       stock: 'Windows 専用ツール、単一イメージ。',
-      kumi: 'アンチロールバック＆FLAG_LAB 分離付き Ed25519 署名 A/B 更新、常用スロットでの dev 機能遮断、Shift + Backspace 長押し BootROM 保護、緊急パススルー、ウォッチドッグ、純正復元。',
+      kumi: 'アンチロールバック付き Ed25519 署名 A/B 更新、OPSP-1 ホストペアリング（最大 4 台）、ロールバック時の設定保護、常用スロットでの dev 機能遮断、Shift + Backspace 長押し BootROM 保護、緊急パススルー、Linux/macOS/Windows 向け CLI、純正復元。',
     },
   },
 ] as const;
@@ -278,11 +278,11 @@ export const sdkCrates = [
   {
     name: 'kumi-icd',
     scale: 'no_std · postcard-rpc schema',
-    body: 'Single source of truth for all 55 RPC endpoints (+ ping), 4 event topics, data structures, validation limits, and packet framing shared across firmware, host tools and web clients.',
+    body: 'Single source of truth for all 74 RPC endpoints (+ ping and bidirectional v2 compatibility paths), 4 event topics, data structures, validation limits, and packet framing shared across firmware, host tools and web clients.',
     ja: {
       name: 'kumi-icd',
       scale: 'no_std · postcard-rpc スキーマ',
-      body: '55 個の RPC エンドポイント（＋ping）、4 種のイベントトピック、型定義、バリデーション境界を一つに集約した共通プロトコルクレート。',
+      body: '74 個の RPC エンドポイント（＋ping と双方向 v2 互換パス）、4 種のイベントトピック、型定義、バリデーション境界を一つに集約した共通プロトコルクレート。',
     },
   },
   {

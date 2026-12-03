@@ -419,13 +419,13 @@ export const kumiCaseProject: CvProject = {
   repoHref: 'https://github.com/iasnezhkov/kumi',
   reposLabel: 'github.com/iasnezhkov/kumi',
   summary:
-    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard-and-DAC phone case with source-available no_std Rust firmware and an Ed25519-verified A/B bootloader with anti-rollback, release-locked diagnostics and hardware-chord BootROM gating: async UAC2 up to 384 kHz / DSD256, two-layer EQ, live 24-band RTA & LUFS auto-leveling, ~99% WFI idle DVFS, in-case QMK layers & media gestures, WebUSB configurator and a no-root Android app with a 20-language offline keyboard.',
+    'Replaced the closed firmware of a RISC-V (SPV5048) keyboard-and-DAC phone case with source-available no_std Rust firmware and an Ed25519-verified A/B bootloader with anti-rollback, OPSP-1 host pairing and hardware-chord BootROM gating: async UAC2 up to 384 kHz / DSD256, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), two-layer EQ, live 24-band RTA & LUFS auto-leveling, ~99.5% WFI idle DVFS, in-case QMK layers, hardware HOLD lock, cross-platform CLI, WebUSB configurator and a no-root Android app with a 20-language offline keyboard.',
   tech: ['Rust (no_std)', 'RISC-V', 'Embassy USB', 'UAC2 / DSP', 'Kotlin', 'Jetpack Compose', 'WebUSB'],
   ja: {
     name: 'Kumi — iKKO Snap ケース向けカスタム Rust ファームウェアと Android アプリ',
     href: '/ja/mindone/case',
     summary:
-      'RISC-V（SPV5048）搭載のキーボード＆ DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと、アンチロールバック・常用スロット保護・物理キー保護 BootROM を備えた Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、2 層 EQ・24 バンド RTA・LUFS 自動レベル調整、約 99% を WFI 待機で過ごす DVFS、ケース内 QMK レイヤー＆メディア操作、WebUSB 設定ツール、20 言語オフライン予測変換キーボードを備えた root 不要の Android アプリ。',
+      'RISC-V（SPV5048）搭載のキーボード＆ DAC ケースの非公開ファームウェアを、ソース公開の no_std Rust ファームウェアと、アンチロールバック・OPSP-1 ホストペアリング・物理キー保護 BootROM を備えた Ed25519 署名 A/B ブートローダで置き換えました。最大 384 kHz / DSD256 の非同期 UAC2、120 段階 CS43198 音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、2 層 EQ・24 バンド RTA・LUFS 自動レベル調整、約 99.5% を WFI 待機で過ごす DVFS、ケース内 QMK レイヤー＆物理 HOLD ロック、クロスプラットフォーム CLI、WebUSB 設定ツール、20 言語オフラインキーボードを備えた root 不要の Android アプリ。',
   },
 };
 
@@ -448,13 +448,13 @@ export const research = {
   href: '/mindone',
   reposLabel: 'github.com/iasnezhkov — kernel · device tree',
   summary:
-    'Moved a retail MediaTek Helio G99 phone from Linux 5.10 and its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s prebuilt android17-6.18 GKI core with ~210 board drivers ported as Kleaf vendor modules (including hardware camera OIS on i2c-4@0x69 and DW9800W autofocus), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera, fingerprint and video, a zero-backend WebUSB browser installer, and 25+ fixes sent upstream to Linux, ACK and LineageOS. Runs LineageOS 24 with everything working except the built-in virtual SIM.',
+    'Moved a retail MediaTek Helio G99 phone from Linux 5.10 and its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s prebuilt android17-6.18 GKI core with ~210 board drivers ported as Kleaf vendor modules (including hardware camera OIS on i2c-4@0x69 and DW9800W autofocus), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera, fingerprint and video, a zero-backend WebUSB browser installer, and 35+ fixes sent upstream to Linux, ACK and LineageOS (five applied or merged). Runs LineageOS 24 with everything working except the built-in virtual SIM.',
   tech: ['Linux 6.18', 'Android GKI', 'C', 'C++', 'Rust', 'AIDL', 'Device Tree', 'Kleaf', 'AOSP', 'LineageOS'],
   ja: {
     name: 'MindOne — ソース非公開の端末に Android 17 を',
     href: '/ja/mindone',
     summary:
-      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Linux 5.10・Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google のプレビルド android17-6.18 GKI コアに約 210 個の基板ドライバ（i2c-4@0x69 の光学手ぶれ補正 OIS と DW9800W オートフォーカスを含む）を Kleaf モジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・指紋・動画は自作の AIDL サービス、さらにブラウザ WebUSB インストーラも構築。25 件以上の修正を Linux・ACK・LineageOS 本流へ還元しています。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作します。',
+      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Linux 5.10・Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google のプレビルド android17-6.18 GKI コアに約 210 個の基板ドライバ（i2c-4@0x69 の光学手ぶれ補正 OIS と DW9800W オートフォーカスを含む）を Kleaf モジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・指紋・動画は自作の AIDL サービス、さらにブラウザ WebUSB インストーラも構築。35 件以上の修正を Linux・ACK・LineageOS 本流へ還元しています（5 件マージ・採用済み）。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作します。',
   },
 } as const;
 

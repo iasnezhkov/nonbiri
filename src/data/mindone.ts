@@ -80,8 +80,8 @@ export const built = [
   {
     name: 'Open replacements for closed parts',
     scale: '64-bit AIDL HALs, Rust modem helpers & upstream patches',
-    body: 'Audio (earpiece, speakerphone, USB-C DAC and Bluetooth HFP/A2DP), sensors, GNSS, camera provider, side power-button fingerprint, AW862xx haptics, LiveDisplay, charging bypass and V4L2 Codec2 video all run through open 64-bit AIDL services with SELinux enforcing. More than 25 fixes discovered during bring-up have been sent upstream to Linux, Android Common Kernel and LineageOS, with kernel patches already accepted into mainline trees.',
-    ja: { name: '閉じた部品をオープンな 64 ビット実装に', scale: '自作 AIDL HAL・Rust モデム補助・本流パッチ還元', body: '音声（受話・スピーカー・USB-C DAC・Bluetooth 通話）、センサー、GNSS、カメラ、側面電源ボタン指紋、AW862xx 振動、LiveDisplay、バイパス充電、V4L2 Codec2 動画をすべて SELinux enforcing の完全 64 ビット AIDL サービスとして実装しました。開発中に見つけた 25 件以上の修正を Linux・ACK・LineageOS 本流へ送り、すでに複数のカーネルパッチがマージされています。' },
+    body: 'Audio (earpiece, speakerphone, USB-C DAC and Bluetooth HFP/A2DP), sensors, GNSS, camera provider, side power-button fingerprint, AW862xx haptics, LiveDisplay, charging bypass and V4L2 Codec2 video all run through open 64-bit AIDL services with SELinux enforcing. More than 35 fixes discovered during bring-up have been sent upstream to Linux, Android Common Kernel and LineageOS, with five already applied or merged.',
+    ja: { name: '閉じた部品をオープンな 64 ビット実装に', scale: '自作 AIDL HAL・Rust モデム補助・本流パッチ還元', body: '音声（受話・スピーカー・USB-C DAC・Bluetooth 通話）、センサー、GNSS、カメラ、側面電源ボタン指紋、AW862xx 振動、LiveDisplay、バイパス充電、V4L2 Codec2 動画をすべて SELinux enforcing の完全 64 ビット AIDL サービスとして実装しました。開発中に見つけた 35 件以上の修正を Linux・ACK・LineageOS 本流へ送り、すでに 5 件がマージまたは採用されています。' },
   },
   {
     name: 'Newer parts from sister phones',
@@ -121,8 +121,8 @@ export const development = [
   },
   {
     name: 'Software for the Snap case',
-    body: 'Kumi 1.2.0 is published on GitHub: custom Rust firmware, signed A/B updates with anti-rollback, OPSP-1 host pairing and physical-chord security, live 24-band RTA and LUFS auto-leveling, two-layer EQ, in-case key layers, 20-language Strip IME and a no-root Android app.',
-    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、アンチロールバック付き署名 A/B 更新、OPSP-1 ホストペアリング＆物理キーコード認証、24 バンド RTA・LUFS 自動レベル調整、2 層 EQ、ケース内キーレイヤー、20 言語対応 Strip IME、root 不要 Android アプリを備えた Kumi 1.2.0 を GitHub で公開しています。' },
+    body: 'Kumi 1.3.0 is published on GitHub: custom Rust firmware, signed A/B updates with anti-rollback, OPSP-1 host pairing, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), hardware HOLD lock, live 24-band RTA and LUFS auto-leveling, monochrome AMOLED Android app with 20-language Strip IME, and cross-platform CLI.',
+    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、アンチロールバック付き署名 A/B 更新、OPSP-1 ホストペアリング、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、物理 HOLD ロック、24 バンド RTA・LUFS 自動レベル調整、20 言語 Strip IME 付きモノクロ AMOLED Android アプリ、クロスプラットフォーム CLI を備えた Kumi 1.3.0 を GitHub で公開しています。' },
   },
   {
     name: 'Staying current',
@@ -147,8 +147,8 @@ export const repos = [
   {
     name: 'Snap Case · Kumi',
     href: 'https://github.com/iasnezhkov/kumi',
-    body: 'Custom no_std Rust firmware, verified A/B bootloader with anti-rollback and hardware-chord presence gating, studio DSP (24-band RTA, LUFS, two-layer EQ), open postcard-rpc SDK, desktop CLI and no-root Android app + 20-language Strip IME.',
-    ja: { body: 'iKKO Snap キーボード＆CS43198 DAC ケース向けのカスタム no_std Rust ファームウェア、アンチロールバック＆物理キー認証付き署名 A/B ブートローダ、24 バンド RTA・LUFS・2 層 EQ 対応 DSP、postcard-rpc SDK、CLI、root 不要 Android アプリ＆20 言語 Strip IME。' },
+    body: 'Custom no_std Rust firmware, verified A/B bootloader with anti-rollback and OPSP-1 pairing, 120-step HW volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS, 24-band RTA, LUFS, two-layer EQ), hardware HOLD lock, open postcard-rpc SDK, cross-platform CLI and no-root Android app + 20-language Strip IME.',
+    ja: { body: 'iKKO Snap キーボード＆CS43198 DAC ケース向けのカスタム no_std Rust ファームウェア、アンチロールバック＆OPSP-1 ペアリング付き署名 A/B ブートローダ、120 段階音量・HPLOAD 自動ゲイン・Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS・RTA・LUFS・2 層 EQ）、物理 HOLD ロック、postcard-rpc SDK、クロスプラットフォーム CLI、root 不要 Android アプリ＆20 言語 Strip IME。' },
   },
 ] as const;
 

@@ -112,8 +112,8 @@ developer and from the outside: Google's prebuilt android17-6.18 GKI kernel core
 on i2c-4@0x69 fw 0x5A30, and DW9800W autofocus), a device tree rebuilt from the stock
 binary, pure 64-bit userspace with SELinux enforcing, and open AIDL replacements for the
 closed audio, sensor, location, camera, side fingerprint, vibrator and V4L2 Codec2 video
-services, with 25+ fixes contributed upstream to Linux, Android Common Kernel and
-LineageOS. It runs LineageOS 24, and everything the phone can do works except the
+services, with 35+ fixes contributed upstream to Linux, Android Common Kernel and
+LineageOS (5 applied or merged). It runs LineageOS 24, and everything the phone can do works except the
 built-in virtual SIM.
 
 It is the developer's own phone. A zero-backend WebUSB browser installer (supporting ADB
@@ -125,17 +125,22 @@ unofficial, with no connection to iKKO, MediaTek or the LineageOS project.
 
 ## Kumi (Snap Case) — /mindone/case
 
-Source-available no_std Rust firmware (Kumi 1.2.0), verified Ed25519 A/B bootloader with
-anti-rollback and FLAG_LAB separation, release-locked dev endpoints, hardware
-Shift + Backspace BootROM guard, open postcard-rpc protocol (55 endpoints), desktop CLI,
-browser WebUSB configurator, and no-root Android companion app (13 UI languages,
-20-language offline physical-keyboard autocomplete Strip IME, instant Home search) for
-the iKKO MindOne Snap keyboard & CS43198 DAC case. Supports asynchronous UAC2 audio up
-to 384 kHz and DSD256, two-layer RV32F EQ (AutoEQ + 10-band PEQ with 16 presets +
-5-band Tone), live 24-band post-DSP RTA spectrum, EBU R128 LUFS / 4x True-Peak &
-Auto-Level, ISO 226 dynamic loudness, Subsonic HPF, LR2 Mono-Bass, crossfeed, DC/AC
-impedance check, 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK key layers &
-hardware HID Consumer media gestures, and bit-for-bit return to stock. Published at
+Source-available no_std Rust firmware (Kumi 1.3.0), verified Ed25519 A/B bootloader with
+anti-rollback and FLAG_LAB separation, OPSP-1 host pairing (up to 4 hosts), release-locked
+dev endpoints, hardware Shift + Backspace BootROM guard, open postcard-rpc protocol (74
+endpoints + ping and bidirectional v2 compatibility paths), cross-platform desktop CLI
+(Linux/macOS/Windows), browser WebUSB configurator, and monochrome AMOLED no-root Android
+companion app (13 UI languages, 20-language offline physical-keyboard autocomplete Strip IME
+with opt-in attach/detach auto-switch, instant Home search) for the iKKO MindOne Snap
+keyboard & CS43198 DAC case. Supports asynchronous UAC2 audio up to 384 kHz and DSD256,
+120-step CS43198 hardware volume (-60..0 dB, 0.5 dB steps), HPLOAD DC/AC auto-impedance with
+Class-H auto-gain & auto-EQ, Sound Engine DSP (DC Phase Linearizer, Vinyl Processor, Classic
+DSEE, 2x/4x PCM NOS oversampling), two-layer RV32F EQ (AutoEQ + 10-band PEQ with 16 presets +
+5-band Tone), sound mode presets (Direct, Hi-Fi NOS, Walkman, Commute + 3 snapshots), live
+24-band post-DSP RTA spectrum, EBU R128 LUFS / 4x True-Peak & Auto-Level, ISO 226 dynamic
+loudness, Subsonic HPF, LR2 Mono-Bass, crossfeed, instant 24 ms unplug auto-pause, hardware
+HOLD pocket lock (LAlt + Enter), 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK key
+layers & hardware HID Consumer media gestures, and bit-for-bit return to stock. Published at
 https://github.com/iasnezhkov/kumi under PolyForm-Noncommercial-1.0.0.
 
 ## Ilia Snezhkov — /about, /cv

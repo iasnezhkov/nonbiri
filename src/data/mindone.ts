@@ -59,8 +59,8 @@ export const overview = [
   },
   {
     title: 'Public release & OTA live',
-    note: 'Signed lineage-24.0-20261203 release with browser WebUSB unlock/flash and streaming A/B OTA updates via Cloudflare R2.',
-    ja: { title: '公開リリース＆OTA 稼働中', note: '署名済み lineage-24.0-20261203 を公開中。Chrome の WebUSB 解除・導入と Cloudflare R2 経由のストリーミング A/B OTA に対応。' },
+    note: 'Signed lineage-24.0-20261203 release with browser WebUSB unlock/flash and streaming A/B OTA updates.',
+    ja: { title: '公開リリース＆OTA 稼働中', note: '署名済み lineage-24.0-20261203 を公開中。Chrome の WebUSB 解除・導入とストリーミング A/B OTA 更新に対応。' },
   },
 ] as const;
 
@@ -111,8 +111,8 @@ export const features = [
 export const development = [
   {
     name: 'Signed community releases & streaming A/B OTA',
-    body: 'Published on GitHub Releases (starting with lineage-24.0-20261203, vanilla LineageOS 24 with optional MindTheGapps 17) with SLSA build provenance attestations. Install straight from Chrome via the WebUSB installer (including one-click bootloader unlock confirmed with Volume Up), and receive subsequent streaming A/B updates through the phone’s Updater app over Cloudflare R2.',
-    ja: { name: '署名済み公開リリースとストリーミング A/B OTA', body: 'GitHub Releases（初回 lineage-24.0-20261203・Vanilla LineageOS 24／任意で MindTheGapps 17）と SLSA ビルド来歴証明つきで公開しています。Chrome の WebUSB インストーラ（音量上キー確認によるブートローダ解除にも対応）から導入でき、以降は端末のアップデーターから Cloudflare R2 経由のストリーミング A/B 更新が届きます。' },
+    body: 'Published on GitHub Releases (starting with lineage-24.0-20261203, vanilla LineageOS 24 with optional MindTheGapps 17) with SLSA build provenance attestations. Install straight from Chrome via the WebUSB installer (including one-click bootloader unlock confirmed with Volume Up), and receive subsequent streaming A/B updates through the phone’s Updater app.',
+    ja: { name: '署名済み公開リリースとストリーミング A/B OTA', body: 'GitHub Releases（初回 lineage-24.0-20261203・Vanilla LineageOS 24／任意で MindTheGapps 17）と SLSA ビルド来歴証明つきで公開しています。Chrome の WebUSB インストーラ（音量上キー確認によるブートローダ解除にも対応）から導入でき、以降は端末のアップデーターからストリーミング A/B 更新が届きます。' },
   },
   {
     name: 'Everyday polish',

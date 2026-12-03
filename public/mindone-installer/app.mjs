@@ -414,9 +414,9 @@ function updateR2ButtonLabel() {
   const isJa = document.documentElement.lang === 'ja';
   const tag = state.r2Release.tag;
   if (state.r2Cached) {
-    btn.textContent = isJa ? `キャッシュ済み ${tag} を検証（R2）` : `Verify cached ${tag} (R2)`;
+    btn.textContent = isJa ? `キャッシュ済み ${tag} を検証` : `Verify cached ${tag}`;
   } else {
-    btn.textContent = isJa ? `公式リリースを取得（${tag} · R2）` : `Download official release (${tag} · R2)`;
+    btn.textContent = isJa ? `公式リリースを取得（${tag}）` : `Download official release (${tag})`;
   }
 }
 
@@ -434,13 +434,13 @@ async function discoverR2Release() {
     const first = Array.isArray(feed) ? feed[0] : null;
     const rom = first && Array.isArray(first.files) ? first.files[0] : null;
     if (!rom || typeof rom.url !== 'string' || !rom.url.startsWith(ALLOWED_R2_PREFIX)) {
-      throw new Error('No R2 release URL in updater feed');
+      throw new Error('No official release URL in updater feed');
     }
     const slash = rom.url.lastIndexOf('/');
     const baseUrl = rom.url.slice(0, slash);
     const tag = baseUrl.slice(ALLOWED_R2_PREFIX.length);
     if (!/^[A-Za-z0-9._-]+$/.test(tag) || !/^lineage-[A-Za-z0-9._-]+\.zip$/i.test(String(rom.filename || ''))) {
-      throw new Error('Unexpected R2 release tag or filename');
+      throw new Error('Unexpected release tag or filename');
     }
     state.r2Release = {
       tag,
@@ -451,11 +451,11 @@ async function discoverR2Release() {
     };
     state.r2Cached = await hasOpfsCachedRelease(tag, rom.filename, state.r2Release.romSize);
     updateR2ButtonLabel();
-    appendLog(`Official R2 release available: ${tag} (${baseUrl})`);
+    appendLog(`Official release available: ${tag} (${baseUrl})`);
   } catch (err) {
     state.r2Release = null;
     btn.classList.add('hidden');
-    appendLog(`R2 release auto-discovery skipped (${err.message}); local folder selection remains available.`);
+    appendLog(`Direct release download unavailable (${err.message}); local folder selection remains available.`);
   } finally {
     refreshControls();
   }
@@ -468,7 +468,7 @@ async function fetchToOpfsFile(dir, url, filename, expectedSize, onChunk) {
       const existingFile = await existingHandle.getFile();
       if (existingFile.size === expectedSize) {
         onChunk(expectedSize);
-        appendLog(`Reusing cached OPFS artifact: ${filename} (${formatBytes(expectedSize)})`);
+        appendLog(`Reusing cached artifact: ${filename} (${formatBytes(expectedSize)})`);
         return existingFile;
       }
     } catch {
@@ -476,7 +476,7 @@ async function fetchToOpfsFile(dir, url, filename, expectedSize, onChunk) {
   }
   const resp = await fetch(url, { mode: 'cors', cache: 'no-cache' });
   if (!resp.ok || !resp.body) {
-    throw new Error(`Failed to fetch ${filename} from R2 (HTTP ${resp.status})`);
+    throw new Error(`Failed to fetch ${filename} (HTTP ${resp.status})`);
   }
   const fileHandle = await dir.getFileHandle(filename, { create: true });
   const writable = await fileHandle.createWritable();
@@ -510,8 +510,8 @@ async function loadReleaseFromR2() {
   state.bundle = null;
   el('file-table').classList.add('hidden');
   el('manifest-meta').classList.add('hidden');
-  setStatus('bundle-status', `Fetching ${tag} metadata from Cloudflare R2…`);
-  setProgress('hash', 0, `Connecting to dl.nonbiri.dev (${tag})…`);
+  setStatus('bundle-status', `Fetching ${tag} metadata…`);
+  setProgress('hash', 0, `Fetching ${tag} metadata…`);
   refreshControls();
   try {
     const [sumsResp, manifestResp] = await Promise.all([
@@ -549,13 +549,13 @@ async function loadReleaseFromR2() {
     fileMap.set('release-manifest.json', new File([manifestText], 'release-manifest.json', { type: 'application/json' }));
 
     let downloadedBytes = 0;
-    appendLog(`Loading ${artifactNames.length} artifacts for ${tag} from Cloudflare R2…`);
+    appendLog(`Downloading ${artifactNames.length} artifacts for ${tag}…`);
     for (const name of artifactNames) {
       const expectedSize = expectedSizes.get(name) || 0;
       const fileObj = await fetchToOpfsFile(dir, `${baseUrl}/${name}`, name, expectedSize, (delta) => {
         downloadedBytes += delta;
         const pct = totalExpected > 0 ? Math.min(100, (downloadedBytes * 100) / totalExpected) : 0;
-        setProgress('hash', pct, `R2 download: ${name} (${formatBytes(downloadedBytes)} / ${formatBytes(totalExpected)})`);
+        setProgress('hash', pct, `Downloading: ${name} (${formatBytes(downloadedBytes)} / ${formatBytes(totalExpected)})`);
       });
       fileMap.set(name, fileObj);
     }
@@ -584,7 +584,7 @@ async function loadReleaseFromR2() {
     state.bundle = bundle;
     state.r2Cached = true;
     updateR2ButtonLabel();
-    setProgress('hash', 100, 'All 8 release artifacts verified (R2)');
+    setProgress('hash', 100, 'All 8 release artifacts verified');
     renderBundleTable(bundle);
     const certSuffix =
       bundle.otaCertStatus === 'community'
@@ -594,17 +594,17 @@ async function loadReleaseFromR2() {
           : '';
     setStatus(
       'bundle-status',
-      `Verified from R2: 6 images, ${bundle.copyZip.filename}, and ${bundle.romZip.filename}.${certSuffix}`,
+      `Verified: 6 images, ${bundle.copyZip.filename}, and ${bundle.romZip.filename}.${certSuffix}`,
       bundle.otaCertStatus === 'custom' ? 'err' : 'ok',
     );
     appendLog(
-      `R2 release bundle verified OK: ${bundle.romZip.filename} (otaCert=${bundle.otaCertStatus}${
+      `Release bundle downloaded and verified OK: ${bundle.romZip.filename} (otaCert=${bundle.otaCertStatus}${
         bundle.manifest?.ota_cert_sha256 ? ` ${bundle.manifest.ota_cert_sha256}` : ''
       })`,
     );
   } catch (err) {
-    setStatus('bundle-status', `R2 load failed: ${err.message}`, 'err');
-    appendLog(`ERROR [r2]: ${err.message}`);
+    setStatus('bundle-status', `Download failed: ${err.message}`, 'err');
+    appendLog(`ERROR [download]: ${err.message}`);
   } finally {
     state.busy = false;
     state.busyStep = null;
@@ -622,7 +622,7 @@ async function clearR2Cache() {
     }
     state.r2Cached = false;
     updateR2ButtonLabel();
-    appendLog('Cleared cached R2 release files from browser storage.');
+    appendLog('Cleared cached release files from browser storage.');
   } finally {
     state.busy = false;
     refreshControls();

@@ -124,8 +124,8 @@ It is the developer's own phone. The first signed public community release
 (lineage-24.0-20261203) is published on GitHub Releases with SLSA build provenance
 attestations, a zero-backend WebUSB browser installer (supporting ADB autopilot,
 bootloader unlock via Volume Up, 6-image Fastboot allowlist, and Recovery sideload with a
-live MindOne preview) at /mindone/install, and streaming A/B OTA updates served over
-Cloudflare R2 from https://mindone.nonbiri.dev/updater/lineageos.json. The source code is
+live MindOne preview) at /mindone/install, and streaming A/B OTA updates served from
+https://mindone.nonbiri.dev/updater/lineageos.json. The source code is on GitHub as two
 on GitHub as two repositories, the device tree and the kernel. Independent and unofficial,
 with no connection to iKKO, MediaTek or the LineageOS project.
 

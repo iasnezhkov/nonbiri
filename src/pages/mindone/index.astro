@@ -49,12 +49,7 @@ const schema = {
         <h1 class="mag-1 mt-md">MindOne</h1>
         <p class="mag-3 mt-lg">{device.tagline}</p>
         <p class="read mt-xl">{device.summary}</p>
-        <div class="inst__actions mt-xl">
-          <a class="inst__btn inst__btn--primary" href="/mindone/install">Install from browser (WebUSB) →</a>
-          <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">GitHub Release</a>
-          <a class="link" href="/mindone/case">Snap Case &amp; Kumi →</a>
-        </div>
-        <p class="micro mt-lg">
+        <p class="micro mt-xl">
           <span>Released · <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203</a> · updated </span>
           <time datetime={updated.toISOString()}>{updatedOn}</time>
         </p>
@@ -62,6 +57,11 @@ const schema = {
 
       <div class="opener__art opener__art--sketch">
         <MindOneSketch lang="en" />
+        <div class="inst__actions mt-lg">
+          <a class="inst__btn inst__btn--primary" href="/mindone/install">Install from browser (WebUSB) →</a>
+          <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">GitHub Release</a>
+          <a class="link" href="/mindone/case">Snap Case &amp; Kumi →</a>
+        </div>
       </div>
 
       <div class="opener__strip">

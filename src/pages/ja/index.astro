@@ -101,7 +101,9 @@ const schema = {
                     ? 'plate--phone'
                     : entry.hero.device === 'mac'
                       ? 'plate--mac'
-                      : 'plate--pad',
+                      : entry.hero.device === 'ipad-landscape'
+                        ? 'plate--pad-landscape'
+                        : 'plate--pad',
                   entry.hero.framed ? 'plate--framed' : 'plate--bare',
                 ]}
               >

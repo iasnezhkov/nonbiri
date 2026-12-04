@@ -32,11 +32,30 @@ const groups = d.facts.reduce<{ name: string; items: typeof d.facts }[]>((out, f
   return out;
 }, []);
 
-const isPhone = d.shots[0]?.device === 'iphone';
-const isMac = d.shots[0]?.device === 'mac';
-const plateKind = isPhone ? 'plate--phone' : isMac ? 'plate--mac' : 'plate--pad';
-const LEAD_W = isPhone ? 520 : 1100;
-const REST_W = isPhone ? 280 : 620;
+const plateKindFor = (device: string) =>
+  device === 'iphone'
+    ? 'plate--phone'
+    : device === 'mac'
+      ? 'plate--mac'
+      : device === 'ipad-landscape'
+        ? 'plate--pad-landscape'
+        : 'plate--pad';
+const shotDevices = new Set(d.shots.map((s) => s.device));
+const hasPad = shotDevices.has('ipad') || shotDevices.has('ipad-landscape');
+const hasPhone = shotDevices.has('iphone');
+const hasMac = shotDevices.has('mac');
+const isPhoneOnly = hasPhone && !hasPad && !hasMac;
+const isMacOnly = hasMac && !hasPad && !hasPhone;
+const isPadLandscapeOnly = shotDevices.size === 1 && shotDevices.has('ipad-landscape');
+const leadWidthFor = (device: string) => (device === 'iphone' ? 520 : 1100);
+const restWidthFor = (device: string) => (device === 'iphone' ? 280 : 620);
+const platesHeading = hasPad && hasPhone
+  ? 'iPad と iPhone で'
+  : isPhoneOnly
+    ? 'iPhone で'
+    : isMacOnly
+      ? 'Mac で'
+      : 'iPad で';
 const lead = d.shots[d.hero] ?? d.shots[0];
 const store = d.links.appStoreJa ?? d.links.appStore;
 
@@ -104,13 +123,13 @@ const schema = softwareApplicationSchema(d, {
           class:list={[
             'opener__art',
             'plate',
-            plateKind,
+            plateKindFor(lead.device),
             lead.framed ? 'plate--framed' : 'plate--bare',
           ]}
         >
           <input class="plate__toggle" type="checkbox" id="shot-lead" />
           <label class="plate__open" for="shot-lead">
-            <Shot src={lead.src} srcDark={lead.srcDark} alt={lead.alt} width={LEAD_W} eager />
+            <Shot src={lead.src} srcDark={lead.srcDark} alt={lead.alt} width={leadWidthFor(lead.device)} eager />
           </label>
           <label class="plate__zoom" for="shot-lead" aria-label="閉じる">
             <Shot src={lead.src} srcDark={lead.srcDark} alt={lead.alt} width={lead.src.width} decorative />
@@ -147,14 +166,14 @@ const schema = softwareApplicationSchema(d, {
   {d.shots.length > 0 && (
     <div class="page">
       <section class="spread">
-        <p class="micro">{isPhone ? 'iPhone で' : isMac ? 'Mac で' : 'iPad で'}</p>
-        <div class:list={['plates', 'mt-2xl', !isPhone && 'plates--pad', isMac && 'plates--mac']}>
+        <p class="micro">{platesHeading}</p>
+        <div class:list={['plates', 'mt-2xl', isPadLandscapeOnly && 'plates--pad', isMacOnly && 'plates--mac']}>
           {d.shots.map((shot, index) => (
             <figure
               class:list={[
                 'plate',
                 index === 0 ? 'plate--lead' : 'plate--rest',
-                plateKind,
+                plateKindFor(shot.device),
                 shot.framed ? 'plate--framed' : 'plate--bare',
               ]}
             >
@@ -164,7 +183,7 @@ const schema = softwareApplicationSchema(d, {
                   src={shot.src}
                   srcDark={shot.srcDark}
                   alt={shot.alt}
-                  width={index === 0 ? LEAD_W : REST_W}
+                  width={index === 0 ? leadWidthFor(shot.device) : restWidthFor(shot.device)}
                 />
               </label>
               <label class="plate__zoom" for={`shot-${index + 1}`} aria-label="閉じる">

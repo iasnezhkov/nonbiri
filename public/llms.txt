@@ -19,10 +19,12 @@ interface sits on the same data: class register with at-risk grouping, homework 
 and marking queue, RFC 5545 lesson scheduling, chat, and an authorable library.
 
 Bundled, not fetched: 13,108 kanji (6,703 with stroke-order animation), 31,151
-dictionary entries, 684 grammar patterns, 613,270 proper-name readings. Handwriting is
+dictionary entries, 668 grammar patterns, 613,270 proper-name readings, and
+712 bespoke illustrated concept cards for JLPT N5 and N4. Handwriting is
 scored against KanjiVG with dynamic time warping, reading Apple Pencil pressure, tilt
 and azimuth on a Metal canvas. Repetition is FSRS-5. Exam practice covers JLPT,
-NAT-TEST, J.TEST and JFT-Basic with per-section scoring. Built in Swift 6 under strict
+NAT-TEST, J.TEST and JFT-Basic with per-section scoring, an N5 bank of 2,158 items
+across fourteen mondai, and illustrated JLPT listening scenes. Built in Swift 6 under strict
 concurrency across roughly forty modules; local SQLite reconciles to Supabase through
 an outbox queue. Not available for Android.
 

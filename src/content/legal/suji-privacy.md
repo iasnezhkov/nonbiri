@@ -13,7 +13,7 @@ What follows is what it does store, and why.
 ## What stays on your device
 
 The reference content ships inside the app: 13,108 kanji, 31,151 dictionary
-entries, 684 grammar patterns and 613,270 proper-name readings. None of it is
+entries, 668 grammar patterns and 613,270 proper-name readings. None of it is
 fetched, and looking anything up requires no network at all.
 
 Your work lives in a local database first — review history, handwriting attempts,

@@ -427,6 +427,7 @@ h3 {
 
 /* A window is wide: it takes the columns up to the vertical name, which keeps the last. */
 .opener__art.plate--mac,
+.opener__art.plate--pad-landscape,
 .opener__art--pair {
   grid-column: 7 / span 5;
   justify-self: start;
@@ -504,6 +505,7 @@ h3 {
   .opener__type,
   .opener__art,
   .opener__art.plate--mac,
+  .opener__art.plate--pad-landscape,
   .opener__art--pair,
   .opener__art--sketch,
   .opener__aside {
@@ -670,7 +672,32 @@ h3 {
 }
 
 .plate--pad img {
-  --plate-h: clamp(180px, 22vw, 300px);
+  --plate-h: clamp(280px, 34vw, 460px);
+}
+
+.plate--pad-landscape img {
+  --plate-h: clamp(220px, 28vw, 390px);
+}
+
+.plates .plate--pad img,
+.plates:has(.plate--pad) .plate--phone img {
+  --plate-h: clamp(220px, 28vw, 340px);
+}
+
+.plates .plate--lead.plate--pad img {
+  --plate-h: clamp(260px, 36vw, 440px);
+}
+
+.plates .plate--pad-landscape img {
+  --plate-h: clamp(190px, 24vw, 310px);
+}
+
+.plates:has(.plate--pad-landscape) .plate--phone img {
+  --plate-h: clamp(220px, 28vw, 340px);
+}
+
+.plates .plate--lead.plate--pad-landscape img {
+  --plate-h: clamp(240px, 34vw, 440px);
 }
 
 .plate--mac img {
@@ -756,7 +783,9 @@ h3 {
   .plates--pad .plate--lead img,
   .plates--pad .plate--rest img,
   .plates--mac .plate--lead img,
-  .plates--mac .plate--rest img {
+  .plates--mac .plate--rest img,
+  .plate--pad-landscape img,
+  .plates .plate--lead.plate--pad-landscape img {
     --plate-h: 300px;
   }
 

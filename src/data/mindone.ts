@@ -50,7 +50,7 @@ export const overview = [
   {
     title: 'Android 17 · Linux 6.18 GKI',
     note: 'LineageOS 24 (64-bit, SELinux enforcing) on Google’s prebuilt Linux 6.18 GKI core + 24 GKI system_dlkm modules.',
-    ja: { title: 'Android 17 · Linux 6.18 GKI', note: 'Google のプレビルド 6.18.32 GKI コアと 24 個の GKI system_dlkm モジュール上で動く完全 64 ビット・SELinux enforcing の LineageOS 24。' },
+    ja: { title: 'Android 17 · Linux 6.18 GKI', note: 'Google のプレビルド Linux 6.18 GKI コアと 24 個の GKI system_dlkm モジュール上で動く完全 64 ビット・SELinux enforcing の LineageOS 24。' },
   },
   {
     title: 'Everything works',

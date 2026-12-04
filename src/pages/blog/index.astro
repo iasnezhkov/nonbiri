@@ -1,0 +1,112 @@
+---
+import Fresh from '../../layouts/Fresh.astro';
+import { blogPosts, MINDONE_OG_ALT, MINDONE_OG_IMAGE } from '../../data/blog.ts';
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${iso}T00:00:00Z`));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Nonbiri Engineering Blog',
+  description:
+    'Field notes on Linux kernel bring-up, Android platform engineering, embedded Rust firmware, and hardware teardown by Ilia Snezhkov.',
+  url: new URL('/blog', Astro.site).href,
+  inLanguage: 'en',
+  author: {
+    '@type': 'Person',
+    name: 'Ilia Snezhkov',
+    url: 'https://nonbiri.dev/about',
+  },
+  blogPost: blogPosts.map((post) => ({
+    '@type': 'TechArticle',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.published,
+    url: new URL(post.href, Astro.site).href,
+    image: new URL(post.ogImage, Astro.site).href,
+  })),
+};
+---
+
+<Fresh
+  title="Blog — Engineering Notes & Releases"
+  description="Field notes on Linux kernel bring-up, Android platform engineering, embedded Rust firmware, and hardware reverse engineering by Ilia Snezhkov."
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt={MINDONE_OG_ALT}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <div class="page">
+    <section class="opener opener--compact">
+      <div class="opener__field"></div>
+
+      <div class="opener__type">
+        <p class="micro micro--accent">Engineering notes · Releases</p>
+        <h1 class="mag-1 mt-md">Blog</h1>
+        <p class="mag-3 mt-lg">Linux kernel bring-up, Android platform work, and embedded Rust on real hardware.</p>
+        <p class="read mt-xl">
+          Release announcements and technical postmortems from bringing the iKKO MindOne to Linux 6.18 GKI and LineageOS 24, and building Kumi firmware for the Snap-In Case.
+        </p>
+      </div>
+    </section>
+
+    <section class="spread--tight">
+      <div class="blog-list">
+        {blogPosts.map((post) => (
+          <article class="blog-item">
+            <div class="blog-item__meta">
+              <time datetime={post.published}>{formatDate(post.published)}</time>
+              <span class="micro--accent">{post.category}</span>
+              <span>{post.readingTime}</span>
+            </div>
+
+            <div class="blog-item__body">
+              <h2 class="blog-item__title">
+                <a href={post.href}>{post.title}</a>
+              </h2>
+              <p class="blog-item__excerpt">{post.excerpt}</p>
+              <ul class="blog-item__tags">
+                {post.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              <p class="micro">
+                <a class="link" href={post.href}>Read article →</a>
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="spread grid">
+      <div class="col-c">
+        <p class="micro">Related project pages</p>
+        <p class="read mt-lg">
+          Installers, live hardware configurators, and full specifications live on the MindOne pages.
+        </p>
+      </div>
+      <div class="col-d">
+        <ul class="ship mt-lg">
+          <li>
+            <p class="ship__name"><a class="link" href="/mindone">iKKO MindOne · LineageOS 24</a></p>
+            <p class="note mt-sm">Full hardware status, 64-bit AIDL architecture, and signed community builds.</p>
+          </li>
+          <li>
+            <p class="ship__name"><a class="link" href="/mindone/install">Browser WebUSB Installer</a></p>
+            <p class="note mt-sm">Zero-backend Chrome installer with local SHA-256 verification and streaming OTA.</p>
+          </li>
+          <li>
+            <p class="ship__name"><a class="link" href="/mindone/case">Snap-In Case &amp; Kumi 1.3.1</a></p>
+            <p class="note mt-sm">Rust firmware for SPV5048 + CS43198, live WebUSB configurator, and hardware SDK.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</Fresh>

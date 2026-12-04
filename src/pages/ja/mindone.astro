@@ -2,6 +2,7 @@
 import Fresh from '../../layouts/Fresh.astro';
 import Liability from '../../components/Liability.astro';
 import MindOneSketch from '../../components/MindOneSketch.astro';
+import { MINDONE_OG_IMAGE } from '../../data/blog.ts';
 import {
   built,
   copy,
@@ -37,7 +38,14 @@ const schema = {
 };
 ---
 
-<Fresh title="MindOne — カードサイズの端末に Android 17 を" description={device.ja.blurb} lang="ja" alternate="/mindone">
+<Fresh
+  title="MindOne — カードサイズの端末に Android 17 を"
+  description={device.ja.blurb}
+  lang="ja"
+  alternate="/mindone"
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt="LineageOS 24（Android 17・Linux 6.18 GKI）と Kumi 1.3.1 が動作する iKKO MindOne と Snap ケース"
+>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
   <div class="page">
@@ -61,6 +69,7 @@ const schema = {
           <a class="inst__btn inst__btn--primary" href="/ja/mindone/install">ブラウザから導入（WebUSB）→</a>
           <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">GitHub リリース</a>
           <a class="link" href="/ja/mindone/case">Snap ケース＆Kumi →</a>
+          <a class="link" href="/blog/mindone-lineageos-24-kumi-release">公開記事・技術メモ（英語）→</a>
         </div>
       </div>
 
@@ -86,6 +95,77 @@ const schema = {
   </section>
 
   <div class="page">
+    <section class="spread--tight">
+      <p class="micro">実機での動作</p>
+      <div class="hw-grid hw-grid--3 mt-xl">
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="ja-mo-hw-lock" />
+            <label class="plate__open" for="ja-mo-hw-lock">
+              <img
+                class="hw-card__img"
+                src="/images/mindone/10-mindone-lockscreen-dac.jpg"
+                alt="黄色の Snap キーボードケースに装着し、有線ヘッドホンを繋いで LineageOS 24 で稼働中の iKKO MindOne"
+                width="1400"
+                height="1866"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="ja-mo-hw-lock" aria-label="閉じる">
+              <img src="/images/mindone/10-mindone-lockscreen-dac.jpg" alt="" width="1400" height="1866" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>LineageOS 24 で毎日稼働中</strong> — モバイル回線、Snap キーボードケース、CS43198 有線ヘッドホン出力。
+          </figcaption>
+        </figure>
+
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="ja-mo-hw-back" />
+            <label class="plate__open" for="ja-mo-hw-back">
+              <img
+                class="hw-card__img"
+                src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                alt="5000 万画素 Sony IMX766 回転カメラと Snap ケースの 3.5 mm ジャックに接続した有線ヘッドホン"
+                width="1400"
+                height="1704"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="ja-mo-hw-back" aria-label="閉じる">
+              <img src="/images/mindone/03-mindone-back-camera-dac.jpg" alt="" width="1400" height="1704" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>5000 万画素 Sony IMX766 回転カメラ＆3.5 mm DAC</strong> — 電動 180° 単眼センサー、光学 OIS（<code>i2c-4@0x69</code>）、DW9800W AF。
+          </figcaption>
+        </figure>
+
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="ja-mo-hw-kernel" />
+            <label class="plate__open" for="ja-mo-hw-kernel">
+              <img
+                class="hw-card__img hw-card__img--contain"
+                src="/images/mindone/06-los24-kernel-6.18.png"
+                alt="MindOne の設定画面に表示された Google 無改変 Linux 6.18.32-android17-5 GKI カーネル"
+                width="1080"
+                height="1240"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="ja-mo-hw-kernel" aria-label="閉じる">
+              <img src="/images/mindone/06-los24-kernel-6.18.png" alt="" width="1080" height="1240" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>Google 無改変 Linux 6.18.32 GKI r15</strong> — 署名済み <code>lineage-24.0-20261203</code>・Android 17 の端末情報。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="spread">
       <p class="micro">このプロジェクトでしていること</p>
       <div class="entries mt-2xl">
@@ -134,7 +214,7 @@ const schema = {
         <p class="micro micro--accent">専用アクセサリ · Kumi ファームウェア</p>
         <h2 class="mag-2 mt-md">Snap キーボード＆DAC ケース</h2>
         <p class="read mt-lg">
-          Snap ケース向けのソース公開 Rust ファームウェア（Kumi 1.3.0）：384 kHz / DSD256、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、24 バンド RTA・LUFS 自動レベル調整・2 層 EQ、物理 HOLD ロック、ケース内キーレイヤー、20 言語 Strip IME、OPSP-1 ホストペアリング付き署名 A/B 更新、ハードウェア SDK。いつでも純正へ戻せます。
+          Snap ケース向けのソース公開 Rust ファームウェア（Kumi 1.3.1）：384 kHz / DSD256、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、24 バンド RTA・LUFS 自動レベル調整・2 層 EQ、物理 HOLD ロック、ケース内キーレイヤー、20 言語 Strip IME、OPSP-1 ホストペアリング付き署名 A/B 更新、ハードウェア SDK。いつでも純正へ戻せます。
         </p>
         <p class="mt-xl">
           <a class="link" href="/ja/mindone/case">Snap ケース・WebUSB ツール・SDK を見る →</a>
@@ -175,6 +255,12 @@ const schema = {
         </p>
         <p class="mt-md">
           <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 リリースをダウンロード →</a>
+        </p>
+        <p class="mt-md">
+          <a class="link" href="/blog/mindone-lineageos-24-kumi-release">公開アナウンスを読む（英語）→</a>
+        </p>
+        <p class="mt-md">
+          <a class="link" href="/blog/one-bit-per-reboot-linux-618-no-uart">技術記事：UART なしで 5.10 から 6.18 へ（英語）→</a>
         </p>
       </div>
       <div class="col-d">

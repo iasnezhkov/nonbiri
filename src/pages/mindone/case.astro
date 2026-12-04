@@ -2,6 +2,7 @@
 import Fresh from '../../layouts/Fresh.astro';
 import Liability from '../../components/Liability.astro';
 import SnapCaseSketch from '../../components/SnapCaseSketch.astro';
+import { MINDONE_OG_ALT, MINDONE_OG_IMAGE } from '../../data/blog.ts';
 import {
   browserMatrix,
   caseInfo,
@@ -39,6 +40,8 @@ const schema = {
   title="Snap Case & Kumi — Custom firmware and WebUSB configurator"
   description={caseInfo.blurb}
   alternate="/ja/mindone/case"
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt={MINDONE_OG_ALT}
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   <script src="/kumi-web.js" defer></script>
@@ -55,8 +58,10 @@ const schema = {
         <p class="mag-3 mt-lg">{caseInfo.tagline}</p>
         <p class="read mt-xl">{caseInfo.summary}</p>
         <ul class="tags mt-xl">
-          <li><a class="link" href={caseLinks.latestRelease}>Download Kumi 1.3.0 (APK, firmware &amp; CLI)</a></li>
+          <li><a class="link" href={caseLinks.latestRelease}>Download Kumi 1.3.1 (APK, firmware &amp; CLI)</a></li>
           <li><a class="link" href={caseLinks.repo}>GitHub repository</a></li>
+          <li><a class="link" href="/blog/mindone-lineageos-24-kumi-release">Release announcement</a></li>
+          <li><a class="link" href="/blog">Engineering blog</a></li>
         </ul>
         <p class="micro mt-xl">
           <span>Released · updated </span>
@@ -90,6 +95,77 @@ const schema = {
   </section>
 
   <div class="page">
+    <section class="spread--tight">
+      <p class="micro">On real hardware</p>
+      <div class="hw-grid hw-grid--3 mt-xl">
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="case-hw-hero" />
+            <label class="plate__open" for="case-hw-hero">
+              <img
+                class="hw-card__img"
+                src="/images/mindone/01-kumi-case-hero.jpg"
+                alt="iKKO MindOne in the yellow Snap-In QWERTY keyboard case running Kumi at 192 kHz 32-bit PCM"
+                width="1400"
+                height="1744"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="case-hw-hero" aria-label="Close">
+              <img src="/images/mindone/01-kumi-case-hero.jpg" alt="" width="1400" height="1744" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>Kumi on the Snap-In Case</strong> — 192 kHz 32-bit PCM, live EQ curve, and hardware QWERTY keyboard.
+          </figcaption>
+        </figure>
+
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="case-hw-app" />
+            <label class="plate__open" for="case-hw-app">
+              <img
+                class="hw-card__img hw-card__img--contain"
+                src="/images/mindone/05-kumi-1.3.0-home.png"
+                alt="Kumi Android companion app home screen with live 24-band RTA, LUFS and True-Peak meters, and single-key shortcuts"
+                width="1080"
+                height="1240"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="case-hw-app" aria-label="Close">
+              <img src="/images/mindone/05-kumi-1.3.0-home.png" alt="" width="1080" height="1240" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>Monochrome AMOLED companion app</strong> — live 24-band RTA, EBU R128 LUFS / True-Peak meters, and single-key shortcuts.
+          </figcaption>
+        </figure>
+
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="case-hw-dac" />
+            <label class="plate__open" for="case-hw-dac">
+              <img
+                class="hw-card__img"
+                src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                alt="Wired Sony 3.5 mm headphones plugged into the Cirrus Logic CS43198 DAC output at the bottom of the yellow Snap-In Case"
+                width="1400"
+                height="1704"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="case-hw-dac" aria-label="Close">
+              <img src="/images/mindone/03-mindone-back-camera-dac.jpg" alt="" width="1400" height="1704" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>CS43198 3.5 mm headphone stage</strong> — HPLOAD auto-impedance, Class-H auto-gain, and fixed 2 Vrms Line-Out.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="spread grid">
       <div class="col-c">
         <p class="micro">Hardware layout &amp; ports</p>

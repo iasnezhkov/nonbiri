@@ -1,4 +1,4 @@
-export const updated = new Date('2026-12-03');
+export const updated = new Date('2026-12-04');
 
 export const keywords = [
   'iKKO MindOne',
@@ -16,9 +16,9 @@ export const device = {
     'Android 17 for the iKKO MindOne. The phone’s whole software stack, brought from Linux 5.10 and the Android 12 vendor layer up to Linux 6.18 GKI and LineageOS 24 without the manufacturer’s source code.',
   tagline: 'Android 17 for a card-sized phone, built without the manufacturer’s source code.',
   summary:
-    'The iKKO MindOne shipped with Android 15 over an Android 12-generation vendor layer and Linux 5.10 LTS (which reaches end of life in December 2026), with no published source code. I rebuilt the software stack from the hardware up: Google’s prebuilt Linux 6.18.32 GKI r15 kernel, 24 GKI system modules, ~210 loadable vendor modules, open 64-bit AIDL services, and LineageOS 24 (Android 17). Everything on the phone works except the built-in virtual SIM. It is the phone I use every day, and the first signed public release (lineage-24.0-20261203) is live with a browser WebUSB installer and streaming A/B OTA updates.',
+    'The iKKO MindOne shipped with Android 15 over an Android 12-generation vendor layer and a closed vendor Linux 5.10 kernel (upstream 5.10 LTS reached end of life on December 1, 2026 with 5.10.276), with no published vendor kernel source despite promises to release it. I rebuilt the software stack from the hardware up: Google’s unmodified Linux 6.18.32 GKI r15 kernel, 24 GKI system modules, ~210 loadable Kleaf vendor modules, open 64-bit AIDL services, and LineageOS 24 (Android 17). Everything on the phone works except the built-in virtual SIM. It is the phone I use every day, and the first signed public release (lineage-24.0-20261203) is live with a browser WebUSB installer and streaming A/B OTA updates.',
   about:
-    'The MindOne is about the size of a credit card: a 4.02-inch square AMOLED screen under sapphire glass, a side power-button fingerprint reader, and a single 50 MP Sony IMX766 camera on a 180-degree hinge that flips round for selfies. Phones this small are rare, and that is the reason to keep this one current.',
+    'The MindOne is about the size of a credit card: a 4.02-inch square AMOLED screen under sapphire glass, a side power-button fingerprint reader, and a single motorized 50 MP Sony IMX766 camera on a 180-degree hinge that flips round for selfies. Phones this small are rare, and moving one off an EOL 5.10 kernel extends its usable security life by years.',
   statementTitle:
     'Not new paint over old parts: every layer, from the hardware up, brought to today’s Android.',
   statement:
@@ -29,7 +29,7 @@ export const device = {
     { label: 'Screen', value: '4.02" 96 Hz square AMOLED (1080 × 1240) under sapphire glass', ja: { label: '画面', value: '4.02 型 96 Hz 正方形 AMOLED（1080 × 1240・サファイアガラス）' } },
     { label: 'Camera', value: '50 MP Sony IMX766 with hardware OIS (i2c-4@0x69) & DW9800W AF, 180° flip', ja: { label: 'カメラ', value: '5000 万画素 Sony IMX766（OIS 光学手ぶれ補正 i2c-4@0x69・DW9800W AF）、180° 回転式' } },
     { label: 'Size', value: '86 × 72 × 8.9 mm, about a credit card', ja: { label: 'サイズ', value: '86 × 72 × 8.9 mm、クレジットカードほど' } },
-    { label: 'Shipped with', value: 'Android 15 on Linux 5.10 LTS (EOL Dec 2026)', ja: { label: '出荷時', value: 'Android 15（Linux 5.10 LTS・2026 年 12 月 EOL）' } },
+    { label: 'Shipped with', value: 'Android 15 on Linux 5.10 LTS (upstream EOL 1 Dec 2026, 5.10.276)', ja: { label: '出荷時', value: 'Android 15（Linux 5.10 LTS・2026 年 12 月 1 日 5.10.276 で EOL）' } },
     { label: 'Runs now', value: 'Android 17 · LineageOS 24 (20261203) · Linux 6.18.32 GKI r15 (64-bit only)', ja: { label: '現在', value: 'Android 17 · LineageOS 24（20261203）· Linux 6.18.32 GKI r15（完全 64 ビット）' } },
   ],
   ja: {
@@ -37,9 +37,9 @@ export const device = {
       'iKKO MindOne で Android 17 を。Linux 5.10 と Android 12 世代のベンダー層だった端末のソフトウェア一式を、メーカーのソースコードなしで Linux 6.18 GKI と LineageOS 24 へ引き上げました。',
     tagline: 'カードサイズの端末に Android 17 を。メーカーのソースコードなしで。',
     summary:
-      'iKKO MindOne は Android 15 で発売されましたが、その下は Android 12 世代のベンダー層と 2026 年 12 月で保守終了となる Linux 5.10 LTS のままで、ソースコードも公開されていません。Google のプレビルド Linux 6.18.32 GKI r15 カーネル、24 個の GKI システムモジュール、約 210 個のベンダーモジュール、完全 64 ビットの自作 AIDL サービスまで下から作り直し、いまは LineageOS 24（Android 17）が動いています。内蔵の仮想 SIM を除き、端末の機能はすべて使えます。毎日使っている自分の端末で、署名済みの初回公開リリース（lineage-24.0-20261203）とブラウザ WebUSB インストーラ、ストリーミング A/B OTA 更新を公開しています。',
+      'iKKO MindOne は Android 15 で発売されましたが、その下は Android 12 世代のベンダー層と Linux 5.10 カーネル（本流 5.10 LTS は 2026 年 12 月 1 日の 5.10.276 で保守終了）のままで、約束されたベンダーカーネルのソースコードも公開されていません。Google 配布そのままの Linux 6.18.32 GKI r15 カーネル、24 個の GKI システムモジュール、約 210 個の Kleaf ベンダーモジュール、完全 64 ビットの自作 AIDL サービスまで下から組み直し、いまは LineageOS 24（Android 17）が動いています。内蔵の仮想 SIM を除き、端末の機能はすべて使えます。毎日使っている自分の端末で、署名済みの初回公開リリース（lineage-24.0-20261203）とブラウザ WebUSB インストーラ、ストリーミング A/B OTA 更新を公開しています。',
     about:
-      'MindOne はクレジットカードほどの大きさのスマートフォンです。サファイアガラスの下に 4.02 型正方形 AMOLED、側面の電源ボタン指紋センサー、180° 回転して背面と自撮りを兼ねる 5000 万画素 Sony IMX766 カメラを備えています。ここまで小さな端末はめったにありません。新しいソフトウェアで使い続ける理由はそこにあります。',
+      'MindOne はクレジットカードほどの大きさのスマートフォンです。サファイアガラスの下に 4.02 型正方形 AMOLED、側面の電源ボタン指紋センサー、180° 回転して背面と自撮りを兼ねる電動 5000 万画素 Sony IMX766 カメラを備えています。ここまで小さな端末はめったにありません。保守終了した 5.10 カーネルから引き上げることで、安心して長く使い続けられます。',
     statementTitle: '古い部品に新しい塗装をしたのではなく、ハードウェアに近い層から順に、すべてを現在の Android へ。',
     statement:
       'Android の下には、画面、カメラ、音声、モバイル通信を動かすソフトウェアの層があります。非公式の Android の多くはこの元の層をそのまま残し、上だけを入れ替えます。それは古い部品が新しいシステムに合わなくなるまでの話です。メーカーは、チップを新しい Android に載せるとき、自社のソースコードとチームでこの層を作り直します。ここではそれを外側から一人で行いました。Google のプレビルド GKI カーネルと MediaTek がこのチップ向けに公開しているドライバから始め、残りは実機を調べて埋めています。',
@@ -68,8 +68,8 @@ export const built = [
   {
     name: 'A current kernel',
     scale: 'Linux 6.18.32 · Google android17-6.18 GKI r15',
-    body: 'The kernel talks directly to the hardware. Stock shipped Linux 5.10 LTS (EOL December 2026); MindOne now boots Google’s unmodified prebuilt android17-6.18 GKI r15 image with 24 GKI system_dlkm modules so security updates apply directly, while ~210 MindOne drivers load cleanly as Kleaf vendor and ramdisk modules.',
-    ja: { name: '新しいカーネル', scale: 'Linux 6.18.32 · Google android17-6.18 GKI r15', body: '出荷時は 2026 年 12 月で保守終了となる Linux 5.10 LTS でした。現在は Google 配布そのままの android17-6.18 GKI r15 イメージと 24 個の GKI system_dlkm モジュールで起動し、MindOne 固有のドライバ約 210 個を Kleaf のベンダー／ramdisk モジュールとして読み込んでいます。' },
+    body: 'The kernel talks directly to the hardware. Upstream Linux 5.10 LTS hit end of life on December 1, 2026 (5.10.276), leaving phones on closed vendor 5.10 kernels without vendor updates. MindOne now boots Google’s unmodified prebuilt android17-6.18 GKI r15 image with 24 GKI system_dlkm modules so security updates apply directly, while ~210 MindOne drivers load cleanly as Kleaf vendor and ramdisk modules.',
+    ja: { name: '新しいカーネル', scale: 'Linux 6.18.32 · Google android17-6.18 GKI r15', body: '本流 Linux 5.10 LTS は 2026 年 12 月 1 日（5.10.276）で保守終了となり、メーカー更新のない 5.10 端末は取り残されます。MindOne は現在、Google 配布そのままの android17-6.18 GKI r15 イメージと 24 個の GKI system_dlkm モジュールで起動し、MindOne 固有のドライバ約 210 個を Kleaf のベンダー／ramdisk モジュールとして読み込んでいます。' },
   },
   {
     name: 'The hardware, described again',
@@ -80,8 +80,8 @@ export const built = [
   {
     name: 'Open replacements for closed parts',
     scale: '64-bit AIDL HALs, Rust modem helpers & upstream patches',
-    body: 'Audio (dual-speaker stereo, earpiece, bit-perfect USB-C DAC with Snap-In Case docked OTG support, and Bluetooth HFP/A2DP), sensors, GNSS, camera provider, side power-button fingerprint, AW862xx haptics, LiveDisplay, charging bypass and V4L2 Codec2 video all run through open 64-bit AIDL services with SELinux enforcing. More than 35 fixes discovered during bring-up have been sent upstream to Linux, Android Common Kernel and LineageOS, with five already applied or merged.',
-    ja: { name: '閉じた部品をオープンな 64 ビット実装に', scale: '自作 AIDL HAL・Rust モデム補助・本流パッチ還元', body: '音声（デュアルスピーカーのステレオ再生、受話、Snap ケース装着 OTG 対応のビットパーフェクト USB-C DAC、Bluetooth 通話）、センサー、GNSS、カメラ、側面電源ボタン指紋、AW862xx 振動、LiveDisplay、バイパス充電、V4L2 Codec2 動画をすべて SELinux enforcing の完全 64 ビット AIDL サービスとして実装しました。開発中に見つけた 35 件以上の修正を Linux・ACK・LineageOS 本流へ送り、すでに 5 件がマージまたは採用されています。' },
+    body: 'Audio (true dual-speaker stereo unlocked by routing both the bottom aw87339 speaker and the physically wired top earpiece DACL / RCV Mux path, bit-perfect USB-C DAC with Snap-In Case docked OTG support, and Bluetooth HFP/A2DP), sensors, GNSS, camera provider, side power-button fingerprint, AW862xx haptics, LiveDisplay, charging bypass and V4L2 Codec2 video all run through open 64-bit AIDL services with SELinux enforcing. More than 35 fixes discovered during bring-up have been sent upstream to Linux, Android Common Kernel and LineageOS, with five already applied or merged.',
+    ja: { name: '閉じた部品をオープンな 64 ビット実装に', scale: '自作 AIDL HAL・Rust モデム補助・本流パッチ還元', body: '音声（純正では底面 aw87339 のみ鳴っていた経路に加え、物理配線されている上部受話スピーカーの DACL / RCV Mux を活かしたステレオ再生、Snap ケース装着 OTG 対応のビットパーフェクト USB-C DAC、Bluetooth 通話）、センサー、GNSS、カメラ、側面電源ボタン指紋、AW862xx 振動、LiveDisplay、バイパス充電、V4L2 Codec2 動画をすべて SELinux enforcing の完全 64 ビット AIDL サービスとして実装しました。開発中に見つけた 35 件以上の修正を Linux・ACK・LineageOS 本流へ送り、すでに 5 件がマージまたは採用されています。' },
   },
   {
     name: 'Newer parts from sister phones',
@@ -121,8 +121,8 @@ export const development = [
   },
   {
     name: 'Software for the Snap case',
-    body: 'Kumi 1.3.0 is published on GitHub: custom Rust firmware, signed A/B updates with anti-rollback, OPSP-1 host pairing, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), hardware HOLD lock, live 24-band RTA and LUFS auto-leveling, monochrome AMOLED Android app with 20-language Strip IME, and cross-platform CLI.',
-    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、アンチロールバック付き署名 A/B 更新、OPSP-1 ホストペアリング、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、物理 HOLD ロック、24 バンド RTA・LUFS 自動レベル調整、20 言語 Strip IME 付きモノクロ AMOLED Android アプリ、クロスプラットフォーム CLI を備えた Kumi 1.3.0 を GitHub で公開しています。' },
+    body: 'Kumi 1.3.1 is published on GitHub: custom Rust firmware, signed A/B updates with anti-rollback, OPSP-1 host pairing, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), hardware HOLD lock, live 24-band RTA and LUFS auto-leveling, monochrome AMOLED Android app with 20-language Strip IME, and cross-platform CLI.',
+    ja: { name: 'Snap ケースのソフトウェア', body: 'カスタム Rust ファームウェア、アンチロールバック付き署名 A/B 更新、OPSP-1 ホストペアリング、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、物理 HOLD ロック、24 バンド RTA・LUFS 自動レベル調整、20 言語 Strip IME 付きモノクロ AMOLED Android アプリ、クロスプラットフォーム CLI を備えた Kumi 1.3.1 を GitHub で公開しています。' },
   },
   {
     name: 'Staying current',
@@ -158,13 +158,13 @@ export const copy = {
   install:
     'The first public release (lineage-24.0-20261203) and the zero-backend WebUSB browser installer are live below (verified end-to-end from Stock Android 15 to LineageOS 24 + MindTheGapps 17 on Chrome, including bootloader unlock). Subsequent updates stream over Wi-Fi from mindone.nonbiri.dev/updater/lineageos.json.',
   source:
-    'Everything is on GitHub under open licences. Proprietary vendor blobs are never stored in Git; the build extracts them locally with SHA-256 verification.',
+    'The LineageOS 24 device tree, Kumi firmware & app, and published MindOne kernel snapshots are on GitHub under open licences. Proprietary vendor blobs are never stored in Git; the build extracts them locally with SHA-256 verification.',
   ja: {
     works:
       '内蔵の仮想 SIM を除き、端末の機能はすべて使えます。なお NFC ハードウェア自体は動作しますが、ブートローダ解除状態では Google ウォレットのタッチ決済や厳格な Play Integrity（DEVICE／STRONG）を要求するアプリは利用できません（公式 LineageOS と同様で、偽装パッチは同梱していません）。',
     install:
       '初回の公開リリース（lineage-24.0-20261203）とブラウザ完結の WebUSB インストーラを下のページで公開しています（Chrome でブートローダ解除から純正 Android 15 → LineageOS 24＋MindTheGapps 17 まで全手順を実機検証済み）。以降の更新は mindone.nonbiri.dev/updater/lineageos.json から Wi-Fi 経由でストリーミング配信されます。',
     source:
-      'すべて GitHub でオープンなライセンスのもとに公開しています。プロプライエタリなベンダーファイルはリポジトリに含めず、ビルド時に SHA-256 検証付きでローカル抽出します。',
+      'LineageOS 24 デバイスツリー、Kumi ファームウェア＆アプリ、公開済みの MindOne カーネルスナップショットを GitHub で公開しています。プロプライエタリなベンダーファイルはリポジトリに含めず、ビルド時に SHA-256 検証付きでローカル抽出します。',
   },
 } as const;

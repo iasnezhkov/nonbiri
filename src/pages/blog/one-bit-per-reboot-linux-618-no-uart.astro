@@ -1,0 +1,486 @@
+---
+import Fresh from '../../layouts/Fresh.astro';
+import { blogPosts, MINDONE_OG_ALT, MINDONE_OG_IMAGE } from '../../data/blog.ts';
+
+const releasePost = blogPosts[0]!;
+const post = blogPosts[1]!;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.published,
+  dateModified: post.published,
+  inLanguage: 'en',
+  url: new URL(post.href, Astro.site).href,
+  image: new URL(post.ogImage, Astro.site).href,
+  keywords: post.tags.join(', '),
+  author: {
+    '@type': 'Person',
+    name: 'Ilia Snezhkov',
+    url: 'https://nonbiri.dev/about',
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Ilia Snezhkov',
+    url: 'https://nonbiri.dev',
+  },
+};
+---
+
+<Fresh
+  title={post.title}
+  description={post.description}
+  ogType="article"
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt={MINDONE_OG_ALT}
+  publishedTime={post.published}
+  modifiedTime={post.published}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <div class="page">
+    <article class="blog-article">
+      <header class="blog-head">
+        <p class="micro micro--accent">
+          <a class="link" href="/blog">Blog</a> · {post.category} · Part 1
+        </p>
+        <h1 class="blog-head__title mt-md">{post.title}</h1>
+        <p class="blog-head__lead mt-lg">
+          A four-rung climb across Linux 5.10, 6.1, 6.12, and Google’s unmodified Linux 6.18.32 GKI kernel on a retail MediaTek MT6789 phone with no vendor kernel source, no UART header, and no working pstore.
+        </p>
+        <div class="blog-meta mt-lg">
+          <time datetime={post.published}>4 December 2026</time>
+          <span>·</span>
+          <span>{post.readingTime}</span>
+          <span>·</span>
+          <span>Ilia Snezhkov</span>
+        </div>
+        <ul class="blog-item__tags mt-md">
+          {post.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      </header>
+
+      <div class="blog-prose mt-2xl">
+        <p>
+          When you port a newer Linux kernel to a retail Android phone with no published vendor source, the worst failure mode is not a kernel panic. A panic leaves a trace. The worst failure mode is a black screen for twenty seconds, followed by a silent reboot back to the bootloader.
+        </p>
+
+        <p>
+          Moving my iKKO MindOne (MediaTek MT6789 / Helio G99, 8 GB RAM, 256 GB UFS) off its stock <code>android12-5.10</code> vendor kernel onto Google’s unmodified Linux <code>6.18.32</code> GKI was not a single leap. It was a four-rung climb across four kernel generations: <code>5.10.260</code> &rarr; <code>6.1.175</code> &rarr; <code>6.12.92</code> &rarr; <code>6.18.32 GKI</code>.
+        </p>
+
+        <p>
+          Each rung failed for completely different reasons. The hardest part was not 6.18. The hardest part was breaking through total radio silence on 6.1 with no UART, no working <code>pstore</code>, and no hardware debugger.
+        </p>
+
+        <h2>Rung 1: The easy warm-up (5.10.233 &rarr; 5.10.260)</h2>
+
+        <p>
+          The phone shipped with Android 15 userspace running on a 2021 <code>android12-5.10</code> kernel (<code>5.10.233-android12-9</code>) and roughly 350 vendor <code>.ko</code> modules, with zero published kernel source from the manufacturer (upstream Linux 5.10 LTS itself reached end of life on December 1, 2026 with <code>5.10.276</code>).
+        </p>
+
+        <p>
+          Before touching a newer kernel branch, I built a safety net on <code>5.10</code> itself. Because stock already followed Android GKI 2.0, compiling Google’s ACK <code>android12-5.10.260</code> (+27 LTS and security releases over stock) preserved the kernel module interface (KMI) symbol CRCs. Every factory <code>.ko</code> driver loaded against our freshly built kernel unchanged.
+        </p>
+
+        <p>
+          Within a day (August 19, 2026), that gave me “Kernel 0”: a known-good, rooted daily fallback sitting safely on slot <code>_b</code> while I experimented on slot <code>_a</code>. Over the next two days I brought 318 of 319 vendor modules up from source on <code>5.10</code> (including reverse-engineering the 85-function <code>eta6965</code> charger driver and porting <code>pn553</code> NFC).
+        </p>
+
+        <p>Even this easy rung surfaced two traps that later mattered on 6.x:</p>
+
+        <ol>
+          <li>
+            <strong>The <code>modules.dep</code> trap:</strong> removing a colliding module (<code>pinctrl-mtk-v2.ko</code>) from <code>modules.load</code> did nothing, because <code>libmodprobe</code> still pulled it in transitively through <code>modules.dep</code>.
+          </li>
+          <li>
+            <strong>One missing symbol kills the whole list:</strong> once we dropped <code>pinctrl-mtk-common-v2_debug.ko</code>, <code>mtk-mmc-dbg.ko</code> (a dependency of <code>mtk-mmc.ko</code>) failed to resolve a single symbol, <code>gpio_dump_regs_range</code> (CRC <code>0x5d37f189</code>). First-stage init runs <code>libmodprobe</code> in strict mode, so one unresolved debug symbol aborted storage bring-up entirely. Adding a two-line stub matching CRC <code>0x5d37f189</code> in <code>pinctrl-mtk-common-v2.c</code> booted the system cleanly (107 services, 0 failed).
+          </li>
+        </ol>
+
+        <p>That was the easy part. Then I tried to leave Linux 5.10 behind.</p>
+
+        <h2>Rung 2: The blind-boot wall on Linux 6.1.175</h2>
+
+        <p>
+          Compiling ACK <code>android14-6.1</code> (<code>6.1.175</code>) went fast enough. The freshly linked 29.7 MB <code>Image</code> and <code>mt6789.dtb</code> booted cleanly under <code>qemu-system-aarch64 -M virt</code>, reaching the expected rootfs mount panic with <code>Not tainted</code>.
+        </p>
+
+        <p>
+          On the real phone, 17 consecutive flashes produced complete silence: twenty seconds of black screen, then a silent reboot back to slot <code>_b</code>.
+        </p>
+
+        <p>
+          There was no exposed UART header on the board, and MediaTek’s Little Kernel (LK) rejected RAM-booting outright (<code>fastboot boot</code> answered <code>remote: unknown command</code>). Before assuming the vendor bootloader blocked newer kernels, I disassembled the 6 MiB <code>tee</code> binary and traced <code>MTK_SIP_KERNEL_BOOT</code> (SMC SIP <code>0x115</code>). It ran exactly one check on the kernel entry point:
+        </p>
+
+        <pre><code>cmp x8, #0</code></pre>
+
+        <p>
+          No DRAM range check, no magic header check, no FDT check. BL31 was handing control straight to Linux 6.1, and our kernel was dying silently inside.
+        </p>
+
+        <p>Next, all five standard postmortem channels failed in a row:</p>
+
+        <ol>
+          <li>
+            <strong><code>/sys/fs/pstore/console-ramoops-0</code> was frozen in time.</strong> Every boot returned the exact same stock shutdown log (timestamp <code>733.860 s</code>). Controlled panics wrote zero bytes to it.
+          </li>
+          <li>
+            <strong><code>expdb</code> (the 128 MiB crash partition) never updated.</strong> Byte-for-byte identical across controlled crashes. LK logs later explained why: <code>kedump: skip due to expdb has data</code>, because userspace AEE never cleared the single crash slot.
+          </li>
+          <li>
+            <strong>Three DRAM carve-outs (<code>0x50700000</code>, <code>0x50C00000</code>, <code>0x48160000</code>) lied by omission.</strong> A magic marker survived an orderly reboot, then got wiped cleanly to <code>0xFF</code> on every panic or watchdog reset. Worse, LK loaded its 740 KiB AEE image directly over <code>0x50700000</code>, erasing anything we parked there.
+          </li>
+          <li>
+            <strong>Pre-MMU memory reads killed boot silently.</strong> A 12-instruction assembly breadcrumb in <code>head.S</code> before the MMU turned on proved that a posted <code>str</code> (write) booted cleanly, while adding a single <code>ldr</code> (read) from a Device-nGnRnE carve-out froze the CPU on a synchronous external abort.
+          </li>
+          <li>
+            <strong>My first in-RAM ring log faulted on the first string.</strong> Mapping the ring buffer with <code>pgprot_noncached</code> gave it <code>MT_DEVICE_nGnRnE</code> attributes, so the very first unaligned <code>printk</code> access threw an Alignment Fault (reproduced in <code>qemu-system-aarch64</code> and fixed with <code>pgprot_writecombine</code>).
+          </li>
+        </ol>
+
+        <p>
+          With zero bytes of console output coming back from a failed 6.1 boot, I needed a channel that could survive any crash or hang and carry at least one bit of information.
+        </p>
+
+        <h2>Turning /proc/pl_lk into a 1-bit binary oracle (~65 seconds per bit)</h2>
+
+        <p>
+          MediaTek’s Preloader and LK already record why the previous boot ended and pass that text log up to Linux in <code>/proc/pl_lk</code>. Across five controlled tests on our working <code>5.10</code> slot, two <code>wdt_status</code> values never overlapped:
+        </p>
+
+        <div class="blog-table-wrap">
+          <table class="blog-table">
+            <thead>
+              <tr>
+                <th>Previous boot outcome</th>
+                <th><code>wdt_status</code> in <code>/proc/pl_lk</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clean software restart (PSCI <code>machine_restart(NULL)</code>)</td>
+                <td><code>0x2</code></td>
+              </tr>
+              <tr>
+                <td>Hardware watchdog reset (hang or silent lockup)</td>
+                <td><code>0x800</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          That single bit was enough to binary-search the entire 6.1 kernel boot without recompiling the kernel between probes.
+        </p>
+
+        <p>
+          I added four boot-command-line checkpoints to <code>init/main.c</code>, <code>kernel/module/main.c</code>, and <code>fs/exec.c</code>:
+        </p>
+
+        <ul>
+          <li><code>mindone_rst_level=N</code> (<code>-2</code> before any initcall, <code>0..7</code> for <code>pure</code> through <code>late</code>)</li>
+          <li><code>mindone_rst_index=K</code> (the K-th initcall inside a level)</li>
+          <li><code>mindone_rst_module=N</code> (inside <code>do_init_module()</code>)</li>
+          <li><code>mindone_rst_execn=N</code> (inside <code>fs/exec.c</code> after switching to userspace)</li>
+        </ul>
+
+        <p>
+          When execution reached the chosen checkpoint, the kernel called <code>machine_restart(NULL)</code> immediately. Because the checkpoint lived in <code>vendor_boot</code>’s <code>chosen/bootargs</code>, moving the probe point took three seconds to repack <code>vendor_boot</code>.
+        </p>
+
+        <p>
+          A host script automated the whole loop: flash the inactive <code>_a</code> slot, write a single-try <code>oneshot</code> entry into <code>misc</code> (recomputing the <code>BCAB</code> CRC32 at offset <code>0x81c</code>), reboot, wait for A/B rollback to our working <code>5.10</code> slot on <code>_b</code>, and parse <code>/proc/pl_lk</code>. One bit of truth every ~65 seconds, hands-free, with zero cable replugs and zero risk to the working slot.
+        </p>
+
+        <p>
+          When a crash itself started returning <code>0x2</code>, I flipped the polarity (<code>mindone_hang_level=N</code> running <code>local_irq_disable(); for (;;) cpu_relax();</code>) so <code>0x800</code> meant “reached the checkpoint” and <code>0x2</code> meant “crashed earlier.”
+        </p>
+
+        <p>Two real pitfalls burned an afternoon before the oracle became trustworthy:</p>
+
+        <ul>
+          <li>
+            <strong>Silent unknown bootargs:</strong> the kernel quietly ignores misspelled command-line parameters. A typo looks identical to “never reached the checkpoint.” The fix was mandatory <code>System.map</code> symbol verification plus a known-pass control probe before every bisect.
+          </li>
+          <li>
+            <strong><code>__initdata</code> on the module counter:</strong> marking the counter <code>__initdata</code> looked clean until <code>free_initmem()</code> reclaimed the page right before userspace started loading <code>.ko</code> modules.
+          </li>
+        </ul>
+
+        <p>On August 21, two probes shattered the two-day wall:</p>
+
+        <ol>
+          <li><code>mindone_rst_level=-2</code> returned <code>0x2</code>: Linux <code>6.1.175</code> finished <code>start_kernel()</code> and entered <code>do_initcalls()</code>.</li>
+          <li><code>mindone_rst_level=7</code> also returned <code>0x2</code>: all eight built-in initcall levels passed.</li>
+        </ol>
+
+        <p>
+          The core 6.1 kernel was healthy. The silent deaths were inside vendor modules. Binary-searching modules in ~8 reboots pinpointed exact hangs at module #11 (<code>mtk_wdt.ko</code>) and module #14 (<code>pinctrl-mt6789.ko</code>, colliding with built-in pinctrl). Once those were cleared, <code>mindone_rst_execn=6</code> returned <code>0x2</code> twice while <code>mindone_rst_execn=7</code> returned <code>0x800</code> twice.
+        </p>
+
+        <p>
+          Think about what that meant: Linux 6.1 had finished first-stage init, brought up UFS storage, mounted <code>super</code>, loaded SELinux policy, and executed six userspace binaries before freezing on the seventh.
+        </p>
+
+        <p>If UFS storage was already alive, we did not need to live in a 1-bit world anymore.</p>
+
+        <h2>Writing dmesg straight over the boot logo (and moving it to /otp)</h2>
+
+        <p>
+          Trying to open a log file with <code>filp_open("/dev/block/...", ...)</code> in early userspace failed on every path. So I bypassed the VFS path namespace completely and wrote straight through the block layer by device number:
+        </p>
+
+        <pre><code>bdev = blkdev_get_by_dev(MKDEV(259, 24), FMODE_WRITE, NULL);</code></pre>
+
+        <p>
+          Major <code>259</code>, minor <code>24</code> was the 26 MiB <code>/logo</code> partition (the boot splash image). A tiny in-kernel dumper (<code>mindone_logdump.c</code>) carved it into <strong>6 slots of 4 MiB each (<code>0x400000</code>)</strong>, prefixed every snapshot with a 512-byte <code>"MNDLOG02"</code> header (slot index, payload length, trigger source, <code>exec</code> count, and a unique <code>mindone_run=&lt;HHMMSS&gt;</code> tag from bootargs so a failed boot could never be confused with a stale slot from the previous run), and flushed the kernel log buffer using batched multi-page <code>bio</code> requests via <code>vmalloc_to_page()</code>.
+        </p>
+
+        <p>
+          To guarantee the blind phone returned to our working slot automatically, a companion kthread waited for a configurable timeout and fired <code>emergency_restart()</code> after dumping.
+        </p>
+
+        <p>
+          It worked on the very first try (August 22): <strong>1,749 lines (152,331 bytes) across 6/6 snapshots</strong>. The moment I verified the dump, I moved the target minor to <code>259:1</code> (the empty 50.3 MiB <code>/otp</code> partition, verified 100% zeroed) and restored the original boot splash logo.
+        </p>
+
+        <p>That single first dump paid off tenfold immediately:</p>
+
+        <ol>
+          <li>
+            <strong>First 6.1 Android boot:</strong> right before the freeze at <code>1.22-1.40 s</code> sat <code>cpu (efault): EM: non-increasing freq: 0</code>. Removing <code>mediatek-cpufreq-hw.ko</code> jumped kernel lifetime by 50x, booting Android all the way to <code>Zygote:Preload End</code> in <code>73.25 s</code> with 39 services running.
+          </li>
+          <li>
+            <strong>Why USB adb was silent:</strong> 128 lines of <code>UDC core: g1: couldn't find an available UDC or it's busy</code> showed <code>musb_hdrc.ko</code> was simply missing from <code>modules.load</code>.
+          </li>
+          <li>
+            <strong>Log storm caught immediately:</strong> 126 kernel <code>WARN</code> stack traces from <code>mtk_charger</code> re-registering the same notifier every ten seconds.
+          </li>
+        </ol>
+
+        <p>
+          From there, 6.1 subsystems fell one by one: Wi-Fi came up on August 24 (<code>wmt_chrdev_wifi</code> in 185 ms plus a NULL country-code fix), first lit-screen PIN login on August 28 (after fixing an <code>fhctl</code> NULL dereference in <code>gpufreq</code> and an IOMMU DMA cookie double-registration), and the cellular modem on August 30 after cracking two bugs disguised by a three-day numeric coincidence (<code>0x40000044</code> vs <code>0x40000000</code>):
+        </p>
+
+        <ul>
+          <li>A missing build flag left <code>INFRACFG_AO+0x39C</code>’s CONNSYS memory window at its reset default, triggering modem exception <code>0x305</code>.</li>
+          <li><code>wmt_drv</code>’s <code>n_mtkstp</code> TTY line discipline omitted <code>.num</code> in its descriptor struct, silently overwriting <code>N_TTY</code> (index <code>0</code>) and crashing <code>gsm0710muxd</code> every 11.5 seconds.</li>
+        </ul>
+
+        <p>
+          On September 6, <strong>native LineageOS 23.2 (Android 16)</strong> booted to the home screen on Linux <code>6.1.175</code> (after fixing gzip-only LK kernel loading, TrustKernel fingerprint TA packaging, <code>hwservicemanager</code> under <code>SHIPPING_API_LEVEL 35</code>, <code>ro.hardware=mt8781</code> vs <code>mt6789</code> init rc mismatches, an <code>ISoundTriggerHw</code> watchdog hang, and resending backlight state after <code>display_on</code>).
+        </p>
+
+        <h2>Rung 3: Linux 6.12.92, swapped kCFI hooks, Kleaf, and prebuilt GKI</h2>
+
+        <p>
+          With 6.1 running daily, I started porting the out-of-tree modules to ACK <code>android16-6.12</code> (<code>6.12.92</code>). Out of 338 modules, 164 compiled on the first pass; four mechanical kernel API adjustments (<code>class_create</code> 6.4, <code>platform_driver.remove</code> returning <code>void</code> in 6.11, <code>i2c_driver.probe</code> 6.3, and transitive headers) lifted that to 243, then 261/275 in a unified module tree.
+        </p>
+
+        <p>Then 6.12 delivered four classic upgrade killers that had nothing to do with compilation:</p>
+
+        <ol>
+          <li>
+            <strong>Missing <code>clk_ignore_unused</code> (silent bus abort at 5 seconds):</strong> bisection traced a silent watchdog wipe at 5.0-5.5 s to <code>scp.ko</code> calling <code>turn_onoff_ulposc2(OFF)</code>. The culprit was my own candidate image builder, which zeroed <code>boot.img</code>’s header cmdline and dropped <code>clk_ignore_unused</code>. The Common Clock Framework shut off SCP’s bus clock before <code>scp.ko</code> loaded, causing an instant bus abort. Restoring <code>clk_ignore_unused</code> let all 278 stage-1 modules boot cleanly.
+          </li>
+          <li>
+            <strong>Missing <code>mmap_read_lock</code> under 6.12 maple tree:</strong> TrustKernel’s <code>tkcore</code> called <code>find_vma()</code> inside <code>tee_supp_write()</code> without holding <code>mmap_read_lock</code>. Linux 6.1 tolerated it; Linux 6.12’s per-VMA locks panicked immediately.
+          </li>
+          <li>
+            <strong>Swapped Android vendor hook signatures (<code>Oops - CFI</code>):</strong> this one looked like a random TEE/SMC deadlock for a full day (<code>SMP: failed to stop secondary CPUs</code>). The actual cause was <code>task_turbo.ko</code> registering Android vendor hooks whose signatures swapped between 6.1 and 6.12 (<code>android_rvh_set_user_nice</code> vs <code>android_rvh_set_user_nice_locked</code>, plus two extra arguments on <code>android_vh_cgroup_set_task</code>). Macro-based registration hid the type mismatch at compile time, and kCFI tripped at runtime on whichever CPU hit the hook first.
+          </li>
+          <li>
+            <strong>Silent <code>NULL</code> PHY and UBSAN strict flex-arrays:</strong> <code>CONFIG_NOP_USB_XCEIV</code> was unset, so <code>usb_phy_generic_register()</code> compiled to <code>return NULL</code>, while <code>musb_probe()</code> only checked <code>IS_ERR()</code>, parking USB adb in <code>-EPROBE_DEFER</code> forever. At the same time, 6.12’s <code>UBSAN_BOUNDS</code> + <code>UBSAN_TRAP</code> + <code>-fstrict-flex-arrays=3</code> trapped on legacy <code>[0]</code> and <code>[1]</code> trailing arrays in <code>ccci_ringbuf.c</code> and <code>nic_cmd_event.c</code> (fixed by converting them to C99 <code>[]</code>), and 6.7+’s <code>get_file_rcu</code> change created an infinite loop under <code>dmabuf_list_mutex</code> that hung <code>dumpsys meminfo</code>.
+          </li>
+        </ol>
+
+        <p>
+          On September 7, <code>6.12.92</code> booted to USB adb in 36 seconds with 280/280 modules loaded. On September 9, native LineageOS 23.2 on 6.12 became my daily driver. Four days later, an Android 17 AOSP GSI booted via DSU on the same kernel at 96 fps.
+        </p>
+
+        <p>
+          The second half of Rung 3 was architectural: dropping hand-rolled <code>make</code> builds in favor of <strong>Kleaf DDK</strong>, splitting modules Pixel-style into <code>vendor_boot</code> and <code>vendor_dlkm</code>, and switching from a custom-compiled kernel binary to <strong>Google’s unmodified prebuilt GKI</strong> (<code>android16-6.12-2026-09_r7</code>, then <code>r10</code>, with Google-signed <code>system_dlkm</code>).
+        </p>
+
+        <p>
+          Moving to Kleaf and unmodified GKI caught one particularly nasty toolchain bug: <code>leds_mtk_disp.ko</code> passed every <code>modcheck</code>, <code>vermagic</code>, and CRC check, yet failed first-stage init with <code>Exec format error</code> (<code>unsupported RELA relocation: 312</code>). A single <code>if (!weak_func)</code> null check caused clang arm64 to emit <code>R_AARCH64_ADR_GOT_PAGE</code>, which Android’s kernel module loader rejects. That single failure became a permanent static gate (<code>reloc-check.sh</code>).
+        </p>
+
+        <p>
+          On November 2, the first native <strong>LineageOS 24 (Android 17)</strong> build ran on Google’s prebuilt 6.12 GKI.
+        </p>
+
+        <h2>Rung 4: Unmodified Linux 6.18.32 GKI and silent struct-copy drift</h2>
+
+        <p>
+          On November 2, I imported the module set onto Google’s prebuilt <code>android17-6.18</code> GKI (<code>6.18.32</code>).
+        </p>
+
+        <p>
+          Before a single module compiled on my Mac host (running x86_64 Kleaf via Rosetta inside a Linux VM), <code>android17-6.18</code> broke every host tool in the tree: Google dropped glibc host binaries in favor of musl <code>relinterp</code> PIE executables that omit <code>PT_INTERP</code> and read <code>AT_BASE</code> from the auxiliary vector, which Rosetta does not populate. Every tool aborted with <code>AT_BASE not found in aux vector</code>. Patching <code>Scrt1.o</code> and <code>--dyld-prefix</code> to emit a real <code>PT_INTERP</code> plus <code>libc_musl.so</code> wrappers got Kleaf building natively again, alongside Bazel 8 rule updates and 6.18’s bare <code>transitional</code> Kconfig attribute (<code>CFI_CLANG</code> &rarr; <code>CONFIG_CFI</code>).
+        </p>
+
+        <p>
+          Porting across 6.12 &rarr; 6.18 API churn (<code>MODULE_IMPORT_NS</code> strings, <code>hrtimer_setup()</code>, <code>iommu</code> <code>domain_alloc_paging</code>, <code>drm_panel</code>/<code>fb_create</code> changes, <code>fbdev</code> blank notifier removal, <code>mali_kbase</code> page migration removal) got a full candidate image built in three days.
+        </p>
+
+        <p>
+          The first 6.18 test boot on November 5 panicked at <strong>27.2 seconds</strong> and auto-rolled back to 6.12, handing us four textbook 6.18 regressions in one clean crash log:
+        </p>
+
+        <ol>
+          <li>
+            <strong>V4L2 ioctl <code>priv == NULL</code> Oops:</strong> Linux 6.18 passes <code>NULL</code> as the second (<code>priv</code>) argument to V4L2 ioctl handlers. The moment <code>mediacodec</code> issued <code>VIDIOC_ENUM_FMT</code>, <code>mtk_jpeg_enum_fmt_vid_out</code> ran <code>container_of(NULL)</code> and panicked the system at 27.2 s. Fixing all 36 handlers across <code>mtk_jpeg</code>, <code>mtk_vcodec_dec_v2</code>, and <code>mtk_vcodec_enc_v2</code> to pull context from <code>file-&gt;private_data</code> cleared it permanently.
+          </li>
+          <li>
+            <strong>Silent header-copy struct drift (two drivers at once):</strong> out-of-tree vendor modules love carrying private copies of internal kernel headers instead of including the kernel’s own headers. In Linux 6.18:
+            <ul>
+              <li>
+                <code>struct rpmsg_endpoint_ops</code> dropped <code>send_offchannel</code> and <code>trysend_offchannel</code>, shifting <code>.trysend</code> in <code>mtk_rpmsg_mbox</code>’s stale copy of <code>rpmsg_internal.h</code> straight onto <code>NULL</code>. Every <code>rpmsg_trysend()</code> returned <code>-ENXIO (-6)</code>, triggering 26 SCP ULPOSC calibration warnings.
+              </li>
+              <li>
+                <code>struct mt6397_chip</code> grew five <code>u16[2]</code> arrays to <code>u16[3]</code>, shifting <code>chip_id</code> from byte offset 116 to 126. <code>pmic_lbat_service</code> read garbage and misidentified the MT6366 PMIC as an MT6359P.
+              </li>
+              <li>
+                Neither bug triggers a compiler warning or a KMI CRC mismatch because the struct is not part of the exported symbol signature. That immediately turned into an automated <code>header-copy-drift</code> static gate comparing every private header copy against the exact ACK 6.18 source tree.
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong><code>of_find_device_by_node(NULL)</code> strictness:</strong> Linux 6.18 stopped matching <code>NULL</code> nodes in <code>drivers/base/core.c</code>, breaking <code>camera_dip_isp6s</code> (missing <code>larb11</code>) and <code>camera_fdvt_isp51</code> (helper node without a larb).
+          </li>
+          <li>
+            <strong>ASoC DPCM backend validation moved from <code>prepare</code> to <code>startup</code>:</strong> Linux 6.18’s <code>soc-pcm.c</code> started rejecting <code>pcm_open</code> with <code>EINVAL</code> (<code>ASoC: no backend DAIs enabled</code>) on speaker and wired audio because our HAL configured the AFE crossbar after opening the PCM stream. Reordering crossbar setup before <code>pcm_open</code> restored audio immediately.
+          </li>
+        </ol>
+
+        <p>
+          On November 6, <strong>Linux <code>6.18.32</code> GKI booted LineageOS 24 cleanly to <code>boot_completed</code> in 34.8 seconds</strong>.
+        </p>
+
+        <p>
+          Over the next three weeks, I advanced prebuilt GKI from <code>r12</code> through <code>r13</code> to <strong><code>android17-6.18-2026-09_r15</code></strong> (<code>6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k</code>), replaced legacy vendor BSP forks with upstream ACK 6.18 drivers (clocks, pinctrl, pwrap, pm-domains, mainline <code>tcpm</code> + <code>tcpci_rt1711h</code> replacing ~29,000 lines of Richtek PD code, IRQ-driven LVTS thermal, <code>pmic_keys</code>, <code>btcvsd</code>, <code>mmc</code>, <code>wdt</code>, <code>cpufreq-hw</code>, and <code>clk_sync_state</code> replacing <code>clk_disable_unused</code>), and pruned 47+ dead modules down to <strong>210 source-built Kleaf device modules + 24 Google-signed <code>system_dlkm</code> modules</strong>.
+        </p>
+
+        <figure class="blog-figure blog-figure--narrow">
+          <div class="blog-figure__media">
+            <input class="plate__toggle" type="checkbox" id="art-kernel-shot" />
+            <label class="plate__open" for="art-kernel-shot">
+              <img
+                src="/images/mindone/06-los24-kernel-6.18.png"
+                alt="MindOne Settings About Phone screenshot confirming unmodified Google Linux 6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k GKI kernel"
+                width="1080"
+                height="1240"
+              />
+            </label>
+            <label class="plate__zoom" for="art-kernel-shot" aria-label="Close">
+              <img
+                src="/images/mindone/06-los24-kernel-6.18.png"
+                alt=""
+                width="1080"
+                height="1240"
+              />
+            </label>
+          </div>
+          <figcaption class="blog-figure__cap">
+            Signed LineageOS 24 release build running Google’s unmodified Linux 6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k GKI kernel on MindOne hardware. Click to enlarge.
+          </figcaption>
+        </figure>
+
+        <div class="blog-callout">
+          <p>
+            <em>Side bonus:</em> the exact same binary-search harness pattern later solved a blind BootROM hang on the RISC-V <code>SPV5048</code> Snap-In Case in ten minutes, proving that reading the <code>0x48000000</code> XIP flash window while in BootROM service mode locks up the SoC.
+          </p>
+        </div>
+
+        <h2>What stayed in the permanent toolchain</h2>
+
+        <p>
+          Every debugging war story above turned into an automated pre-flash gate so the same class of failure can never brick a slot twice:
+        </p>
+
+        <div class="blog-table-wrap">
+          <table class="blog-table">
+            <thead>
+              <tr>
+                <th>Failure class caught during bring-up</th>
+                <th>Permanent automated gate before flashing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Missing symbol / <code>modules.dep</code> strict-loader abort / KMI mismatch</td>
+                <td>Static <code>modcheck</code> gate against exact Kleaf <code>Module.symvers</code> + two-stage (<code>vendor_boot</code> / <code>vendor_dlkm</code>) dependency closure</td>
+              </tr>
+              <tr>
+                <td>Clang arm64 <code>R_AARCH64_ADR_GOT_PAGE</code> (reloc 312) from weak symbols</td>
+                <td>Automated ELF RELA relocation scan across all 210 <code>.ko</code> binaries (<code>reloc-check.sh</code>)</td>
+              </tr>
+              <tr>
+                <td>Silent <code>rpmsg</code> / <code>mt6397</code> private header-copy struct drift</td>
+                <td>Automated <code>header-copy-drift</code> checker diffing every local header copy against the pinned ACK 6.18 tree</td>
+              </tr>
+              <tr>
+                <td>Regressions in charger, MUSB host suspend, TCPM, GPU cooling, GNSS, audio</td>
+                <td>Host unit + mutation tests under Clang ASan/UBSan + lock-rank checking on every CI run</td>
+              </tr>
+              <tr>
+                <td><code>misc</code> CRC32 corruption or broken A/B rollback</td>
+                <td><code>misc-edit.py</code> with mandatory CRC32 calculation + full SHA-256 readback verification before reboot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The LineageOS 24 device tree (<code>Apache-2.0</code>), zero-backend Chrome WebUSB installer, SLSA-attested community builds, published kernel snapshots, and Kumi Snap-In Case stack are available here:
+        </p>
+
+        <ul>
+          <li>
+            Overview &amp; WebUSB installer: <a href="/mindone">nonbiri.dev/mindone</a> | <a href="/mindone/install">nonbiri.dev/mindone/install</a>
+          </li>
+          <li>
+            LineageOS 24 device tree &amp; signed releases: <a href="https://github.com/iasnezhkov/android_device_ikko_mindone">github.com/iasnezhkov/android_device_ikko_mindone</a>
+          </li>
+          <li>
+            Published kernel tree &amp; Kleaf snapshots: <a href="https://github.com/iasnezhkov/android_kernel_ikko_mindone">github.com/iasnezhkov/android_kernel_ikko_mindone</a>
+          </li>
+          <li>
+            Snap-In Case Rust firmware &amp; app (Kumi): <a href="https://github.com/iasnezhkov/kumi">github.com/iasnezhkov/kumi</a>
+          </li>
+        </ul>
+      </div>
+
+      <aside class="blog-series">
+        <p class="micro micro--accent">MindOne &amp; Kumi Series</p>
+        <ul class="blog-series__list">
+          <li>
+            <strong>Launch announcement:</strong>
+            <a class="link" href={releasePost.href}>{releasePost.title}</a>
+          </li>
+          <li>
+            <strong>Current (Part 1):</strong>
+            <span>{post.title}</span>
+          </li>
+          <li>
+            <strong>All posts:</strong>
+            <a class="link" href="/blog">Back to blog index →</a>
+          </li>
+        </ul>
+      </aside>
+
+      <footer class="blog-author">
+        <p>
+          If your team works on Linux kernel bring-up, Android platform engineering, or embedded systems in Japan or Taiwan and wants to talk shop (or is hiring), my background and contact details are at <a class="link" href="/about">nonbiri.dev/about</a>.
+        </p>
+      </footer>
+    </article>
+  </div>
+</Fresh>

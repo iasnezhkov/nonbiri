@@ -1,4 +1,4 @@
-export const updated = new Date('2026-12-03');
+export const updated = new Date('2026-12-04');
 
 export const caseLinks = {
   repo: 'https://github.com/iasnezhkov/kumi',
@@ -12,7 +12,7 @@ export const caseInfo = {
     'Source-available Rust firmware, Android companion app, browser WebUSB configurator and hardware SDK for the iKKO MindOne Snap keyboard and CS43198 DAC case.',
   tagline: 'Custom Rust firmware, studio DSP and hardware SDK for the iKKO Snap keyboard & DAC case.',
   summary:
-    'The iKKO Snap Case adds a physical QWERTY keyboard and a Cirrus Logic CS43198 Hi-Fi DAC to the MindOne, powered by a SpaceTouch SPV5048 RISC-V chip. Its factory firmware resets sound settings on sleep and locks out custom key layers. Kumi 1.3.0 replaces it with source-available Rust firmware, signed A/B slots with anti-rollback, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP, two-layer parametric EQ, hardware HOLD lock, OPSP-1 host pairing, and a documented control protocol — with a full backup so you can return to stock at any time.',
+    'The iKKO Snap Case adds a physical QWERTY keyboard and a Cirrus Logic CS43198 Hi-Fi DAC to the MindOne, powered by a SpaceTouch SPV5048 RISC-V chip. Stock V0.1 firmware shipped with no companion app or user-facing configuration (reverse-engineering the image also revealed its RAM-only DAC settings reset after 3 minutes of sleep). Kumi 1.3.1 replaces it with source-available Rust firmware, signed A/B slots with anti-rollback, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP, two-layer parametric EQ, hardware HOLD lock, OPSP-1 host pairing, and a documented control protocol, with a full backup so you can return to stock at any time.',
   statementTitle:
     'One documented protocol from the silicon up: Android app, desktop CLI, browser WebUSB and a reusable Rust SDK.',
   statement:
@@ -22,7 +22,7 @@ export const caseInfo = {
       'iKKO MindOne Snap キーボード・CS43198 DAC ケース向けのソース公開 Rust ファームウェア「Kumi」、Android アプリ、WebUSB 設定ツール、ハードウェア SDK。',
     tagline: 'iKKO Snap キーボード＆DAC ケースのためのカスタム Rust ファームウェアと SDK。',
     summary:
-      'iKKO Snap ケースは MindOne に物理 QWERTY キーボードと Cirrus Logic CS43198 Hi-Fi DAC を追加する拡張ケースです。出荷時ファームウェアはスリープのたびに音設定が消え、キーのカスタマイズも制限されています。Kumi 1.3.0 はこれをソース公開の Rust ファームウェアに置き換え、アンチロールバック付き署名 A/B スロット、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP、2 層 EQ、物理 HOLD ロック、OPSP-1 ホストペアリング、そしていつでも純正へ戻せる完全バックアップを提供します。',
+      'iKKO Snap ケースは MindOne に物理 QWERTY キーボードと Cirrus Logic CS43198 Hi-Fi DAC を追加する拡張ケースです（制御 MCU は SpaceTouch SPV5048 RISC-V）。純正 V0.1 ファームウェアには専用アプリやユーザー向け設定手段がなく、ファームウェア解析でも RAM 上の DAC 設定が 3 分のスリープで初期化されることが確認されました。Kumi 1.3.1 はこれをソース公開の Rust ファームウェアに置き換え、アンチロールバック付き署名 A/B スロット、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP、2 層 EQ、物理 HOLD ロック、OPSP-1 ホストペアリング、そしていつでも純正へ戻せる完全バックアップを提供します。',
     statementTitle:
       'チップの層から一つのプロトコルで：Android アプリ、CLI、ブラウザ WebUSB、再利用できる Rust SDK。',
     statement:
@@ -50,9 +50,9 @@ export const caseLicense = {
 
 export const caseOverview = [
   {
-    title: 'Kumi 1.3.0',
+    title: 'Kumi 1.3.1',
     note: 'Signed A/B firmware with anti-rollback, OPSP-1 host pairing & hardware HOLD lock, monochrome AMOLED Android app (13 UI / 20 Strip IME languages), and cross-platform CLI.',
-    ja: { title: 'Kumi 1.3.0', note: 'アンチロールバック付き署名 A/B ファームウェア、OPSP-1 ペアリング＆物理 HOLD ロック、モノクロ AMOLED Android アプリ（13 言語 UI・20 言語 Strip IME）、クロスプラットフォーム CLI。' },
+    ja: { title: 'Kumi 1.3.1', note: 'アンチロールバック付き署名 A/B ファームウェア、OPSP-1 ペアリング＆物理 HOLD ロック、モノクロ AMOLED Android アプリ（13 言語 UI・20 言語 Strip IME）、クロスプラットフォーム CLI。' },
   },
   {
     title: '384 kHz · DSD256 · Sound Engine & RTA',
@@ -112,11 +112,11 @@ export const powerOptimizations = [
 export const comparison = [
   {
     feature: 'Settings after sleep',
-    stock: 'Lost every time the case sleeps after 3 minutes.',
+    stock: 'No companion app or user config out of the box; firmware teardown shows RAM-only DAC settings reset after 3 minutes of sleep.',
     kumi: 'Saved in a power-fail-safe flash journal and restored automatically on wake.',
     ja: {
       feature: 'スリープ後の設定保持',
-      stock: '3 分間の無操作スリープで音声設定がリセットされます。',
+      stock: '専用アプリやユーザー向け設定手段なし（解析では RAM 上の DAC 設定が 3 分の無操作スリープで初期化）。',
       kumi: '停電耐性のあるフラッシュジャーナルに保存され、復帰時に自動適用されます。',
     },
   },

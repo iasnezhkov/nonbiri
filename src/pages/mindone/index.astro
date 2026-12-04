@@ -2,6 +2,7 @@
 import Fresh from '../../layouts/Fresh.astro';
 import Liability from '../../components/Liability.astro';
 import MindOneSketch from '../../components/MindOneSketch.astro';
+import { MINDONE_OG_ALT, MINDONE_OG_IMAGE } from '../../data/blog.ts';
 import {
   built,
   copy,
@@ -37,7 +38,13 @@ const schema = {
 };
 ---
 
-<Fresh title="MindOne — Android 17 for a card-sized phone" description={device.blurb} alternate="/ja/mindone">
+<Fresh
+  title="MindOne — Android 17 for a card-sized phone"
+  description={device.blurb}
+  alternate="/ja/mindone"
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt={MINDONE_OG_ALT}
+>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
   <div class="page">
@@ -61,6 +68,7 @@ const schema = {
           <a class="inst__btn inst__btn--primary" href="/mindone/install">Install from browser (WebUSB) →</a>
           <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">GitHub Release</a>
           <a class="link" href="/mindone/case">Snap Case &amp; Kumi →</a>
+          <a class="link" href="/blog/mindone-lineageos-24-kumi-release">Release notes &amp; blog →</a>
         </div>
       </div>
 
@@ -86,6 +94,77 @@ const schema = {
   </section>
 
   <div class="page">
+    <section class="spread--tight">
+      <p class="micro">On real hardware</p>
+      <div class="hw-grid hw-grid--3 mt-xl">
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="mo-hw-lock" />
+            <label class="plate__open" for="mo-hw-lock">
+              <img
+                class="hw-card__img"
+                src="/images/mindone/10-mindone-lockscreen-dac.jpg"
+                alt="iKKO MindOne running LineageOS 24 on live cellular inside the yellow Snap-In QWERTY keyboard case with wired 3.5 mm headphones connected"
+                width="1400"
+                height="1866"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="mo-hw-lock" aria-label="Close">
+              <img src="/images/mindone/10-mindone-lockscreen-dac.jpg" alt="" width="1400" height="1866" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>Daily driver on LineageOS 24</strong> — live cellular, Snap-In QWERTY case, and CS43198 wired headphone audio.
+          </figcaption>
+        </figure>
+
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="mo-hw-back" />
+            <label class="plate__open" for="mo-hw-back">
+              <img
+                class="hw-card__img"
+                src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                alt="Back of the iKKO MindOne showing the single motorized 50 MP Sony IMX766 flip camera and wired headphones plugged into the Snap-In Case DAC"
+                width="1400"
+                height="1704"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="mo-hw-back" aria-label="Close">
+              <img src="/images/mindone/03-mindone-back-camera-dac.jpg" alt="" width="1400" height="1704" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>50 MP Sony IMX766 flip camera &amp; 3.5 mm DAC</strong> — single motorized sensor with hardware OIS (<code>i2c-4@0x69</code>) and DW9800W AF.
+          </figcaption>
+        </figure>
+
+        <figure class="hw-card">
+          <div class="hw-card__frame">
+            <input class="plate__toggle" type="checkbox" id="mo-hw-kernel" />
+            <label class="plate__open" for="mo-hw-kernel">
+              <img
+                class="hw-card__img hw-card__img--contain"
+                src="/images/mindone/06-los24-kernel-6.18.png"
+                alt="MindOne Settings screenshot showing Google unmodified Linux 6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k GKI kernel"
+                width="1080"
+                height="1240"
+                loading="lazy"
+              />
+            </label>
+            <label class="plate__zoom" for="mo-hw-kernel" aria-label="Close">
+              <img src="/images/mindone/06-los24-kernel-6.18.png" alt="" width="1080" height="1240" />
+            </label>
+          </div>
+          <figcaption class="hw-card__cap">
+            <strong>Unmodified Linux 6.18.32 GKI r15</strong> — verified signed <code>lineage-24.0-20261203</code> build running on Android 17.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="spread">
       <p class="micro">What the project does</p>
       <div class="entries mt-2xl">
@@ -134,7 +213,7 @@ const schema = {
         <p class="micro micro--accent">Companion accessory · Kumi firmware</p>
         <h2 class="mag-2 mt-md">Snap Keyboard &amp; DAC Case</h2>
         <p class="read mt-lg">
-          Source-available Rust firmware (Kumi 1.3.0) for the Snap Case: 384 kHz / DSD256 audio, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), two-layer studio EQ with live 24-band RTA &amp; LUFS auto-leveling, hardware HOLD lock, in-case key layers, 20-language Strip IME, signed A/B anti-rollback with OPSP-1 host pairing, and hardware SDK — 100% reversible to stock.
+          Source-available Rust firmware (Kumi 1.3.1) for the Snap Case: 384 kHz / DSD256 audio, 120-step CS43198 hardware volume, HPLOAD auto-gain, Sound Engine DSP (DC Phase, Vinyl, DSEE, 2×/4× NOS), two-layer studio EQ with live 24-band RTA &amp; LUFS auto-leveling, hardware HOLD lock, in-case key layers, 20-language Strip IME, signed A/B anti-rollback with OPSP-1 host pairing, and hardware SDK — 100% reversible to stock.
         </p>
         <p class="mt-xl">
           <a class="link" href="/mindone/case">Explore the Snap Case, WebUSB tool &amp; SDK →</a>
@@ -175,6 +254,12 @@ const schema = {
         </p>
         <p class="mt-md">
           <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">Download lineage-24.0-20261203 release →</a>
+        </p>
+        <p class="mt-md">
+          <a class="link" href="/blog/mindone-lineageos-24-kumi-release">Read the launch announcement →</a>
+        </p>
+        <p class="mt-md">
+          <a class="link" href="/blog/one-bit-per-reboot-linux-618-no-uart">Engineering write-up: One Bit Per Reboot (Linux 5.10 to 6.18) →</a>
         </p>
       </div>
       <div class="col-d">

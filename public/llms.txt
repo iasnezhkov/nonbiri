@@ -106,50 +106,64 @@ macOS only.
 ## MindOne — /mindone
 
 Unofficial Android 17 for the iKKO MindOne, a card-sized phone on a MediaTek Helio G99
-that shipped with Android 15 on Linux 5.10 LTS (EOL December 2026) and an Android
-12-generation vendor platform, with no published source for its kernel, device tree or
-hardware layers. The whole stack was brought up to date from the hardware up, by one
-developer and from the outside: Google's prebuilt android17-6.18 GKI r15 kernel core
-(Linux 6.18.32) with 24 GKI system_dlkm modules and ~210 board drivers ported as Kleaf
-modules (including 50 MP IMX766 capture, hardware OIS on i2c-4@0x69 fw 0x5A30, and
-DW9800W autofocus), a device tree rebuilt from the stock binary, pure 64-bit userspace
-with SELinux enforcing, and open AIDL replacements for the closed audio (dual-speaker
-stereo and bit-perfect USB-C audio with Snap-In Case docked OTG support), sensor,
-location, camera, side fingerprint, vibrator and V4L2 Codec2 video services, with 35+
-fixes contributed upstream to Linux, Android Common Kernel and LineageOS (5 applied or
-merged). It runs LineageOS 24, with live 4G VoLTE/Wi-Fi Calling, and everything the phone
-can do works except the built-in virtual SIM (note: NFC hardware works, but Google Wallet
-tap-to-pay and strict Play Integrity DEVICE/STRONG apps do not pass on an unlocked
-bootloader, consistent with LineageOS policy).
+that shipped with Android 15 on a closed vendor Linux 5.10 kernel (upstream 5.10 LTS
+reached end of life on December 1, 2026 with 5.10.276) and an Android 12-generation
+vendor platform, with no published vendor kernel source despite promises to release it.
+The whole stack was brought up to date from the hardware up, by one developer and from
+the outside: Google's unmodified android17-6.18 GKI r15 kernel core (Linux 6.18.32) with
+24 GKI system_dlkm modules and ~210 board drivers ported as Kleaf modules (including full
+50 MP capture on the single motorized Sony IMX766 flip camera, hardware OIS on
+i2c-4@0x69 fw 0x5A30, and DW9800W autofocus), a device tree rebuilt from the stock
+binary, pure 64-bit userspace with SELinux enforcing, and open AIDL replacements for the
+closed audio (true dual-speaker stereo unlocked by routing both the bottom aw87339
+speaker and the physically wired top earpiece DACL / RCV Mux path, plus bit-perfect
+USB-C audio with Snap-In Case docked OTG support), sensor, location, camera, side
+fingerprint, vibrator and V4L2 Codec2 video services, with 35+ fixes contributed upstream
+to Linux, Android Common Kernel and LineageOS (5 applied or merged). It runs LineageOS
+24, with live 4G VoLTE/Wi-Fi Calling, and everything the phone can do works except the
+built-in virtual SIM (note: NFC hardware works, but Google Wallet tap-to-pay and strict
+Play Integrity DEVICE/STRONG apps do not pass on an unlocked bootloader, consistent with
+LineageOS policy).
 
 It is the developer's own phone. The first signed public community release
 (lineage-24.0-20261203) is published on GitHub Releases with SLSA build provenance
 attestations, a zero-backend WebUSB browser installer (supporting ADB autopilot,
 bootloader unlock via Volume Up, 6-image Fastboot allowlist, and Recovery sideload with a
 live MindOne preview) at /mindone/install, and streaming A/B OTA updates served from
-https://mindone.nonbiri.dev/updater/lineageos.json. The source code is on GitHub as two
-on GitHub as two repositories, the device tree and the kernel. Independent and unofficial,
-with no connection to iKKO, MediaTek or the LineageOS project.
+https://mindone.nonbiri.dev/updater/lineageos.json. The LineageOS 24 device tree
+(github.com/iasnezhkov/android_device_ikko_mindone), published kernel snapshots
+(github.com/iasnezhkov/android_kernel_ikko_mindone), and Kumi case stack are on GitHub.
+Independent and unofficial, with no connection to iKKO, MediaTek or the LineageOS project.
 
 ## Kumi (Snap Case) — /mindone/case
 
-Source-available no_std Rust firmware (Kumi 1.3.0), verified Ed25519 A/B bootloader with
+Source-available no_std Rust firmware (Kumi 1.3.1), verified Ed25519 A/B bootloader with
 anti-rollback and FLAG_LAB separation, OPSP-1 host pairing (up to 4 hosts), release-locked
 dev endpoints, hardware Shift + Backspace BootROM guard, open postcard-rpc protocol (74
 endpoints + ping and bidirectional v2 compatibility paths), cross-platform desktop CLI
 (Linux/macOS/Windows), browser WebUSB configurator, and monochrome AMOLED no-root Android
 companion app (13 UI languages, 20-language offline physical-keyboard autocomplete Strip IME
 with opt-in attach/detach auto-switch, instant Home search) for the iKKO MindOne Snap
-keyboard & CS43198 DAC case. Supports asynchronous UAC2 audio up to 384 kHz and DSD256,
-120-step CS43198 hardware volume (-60..0 dB, 0.5 dB steps), HPLOAD DC/AC auto-impedance with
-Class-H auto-gain & auto-EQ, Sound Engine DSP (DC Phase Linearizer, Vinyl Processor, Classic
-DSEE, 2x/4x PCM NOS oversampling), two-layer RV32F EQ (AutoEQ + 10-band PEQ with 16 presets +
-5-band Tone), sound mode presets (Direct, Hi-Fi NOS, Walkman, Commute + 3 snapshots), live
-24-band post-DSP RTA spectrum, EBU R128 LUFS / 4x True-Peak & Auto-Level, ISO 226 dynamic
-loudness, Subsonic HPF, LR2 Mono-Bass, crossfeed, instant 24 ms unplug auto-pause, hardware
-HOLD pocket lock (LAlt + Enter), 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK key
-layers & hardware HID Consumer media gestures, and bit-for-bit return to stock. Published at
+keyboard & CS43198 DAC case (SpaceTouch SPV5048 RISC-V controller). Stock V0.1 firmware
+shipped with no companion app or user-facing config (reverse-engineering also showed its
+RAM-only DAC settings reset after 3 minutes of sleep). Kumi supports asynchronous UAC2
+audio up to 384 kHz and DSD256, 120-step CS43198 hardware volume (-60..0 dB, 0.5 dB
+steps), HPLOAD DC/AC auto-impedance with Class-H auto-gain & auto-EQ, Sound Engine DSP
+(DC Phase Linearizer, Vinyl Processor, Classic DSEE, 2x/4x PCM NOS oversampling),
+two-layer RV32F EQ (AutoEQ + 10-band PEQ with 16 presets + 5-band Tone), sound mode
+presets (Direct, Hi-Fi NOS, Walkman, Commute + 3 snapshots), live 24-band post-DSP RTA
+spectrum, EBU R128 LUFS / 4x True-Peak & Auto-Level, ISO 226 dynamic loudness, Subsonic
+HPF, LR2 Mono-Bass, crossfeed, instant 24 ms unplug auto-pause, hardware HOLD pocket lock
+(LAlt + Enter), 4-tier DVFS with ~99.5% WFI idle sleep, in-case QMK key layers & hardware
+HID Consumer media gestures, and bit-for-bit return to stock. Published at
 https://github.com/iasnezhkov/kumi under PolyForm-Noncommercial-1.0.0.
+
+## Blog — /blog
+
+Engineering notes and release announcements in English:
+
+- [A second life for a second device: LineageOS 24 (Android 17 / Linux 6.18) and Kumi for iKKO MindOne](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): public launch announcement (2026-12-04), three days after upstream Linux 5.10 LTS reached EOL (5.10.276), covering LineageOS 24 on Linux 6.18.32 GKI, Kumi 1.3.1 Rust firmware for the Snap-In Case, installation steps, and known limitations.
+- [One Bit Per Reboot: Climbing Linux 5.10 to 6.18 on a Phone With No UART](https://nonbiri.dev/blog/one-bit-per-reboot-linux-618-no-uart): technical bring-up write-up (2026-12-04) covering the four-rung climb (5.10.260 -> 6.1.175 -> 6.12.92 -> 6.18.32 GKI), the 1-bit /proc/pl_lk watchdog oracle, raw block-layer dmesg snapshots over /logo and /otp, swapped kCFI vendor hooks, silent header-copy struct drift, and permanent pre-flash static gates.
 
 ## Ilia Snezhkov — /about, /cv
 
@@ -172,7 +186,10 @@ driven by exploitation signals, and automated remediation. Contact: iasnezhkov@n
 - [MindOne](https://nonbiri.dev/mindone): the kernel and device tree, what runs on them and what does not
 - [MindOne WebUSB Installer](https://nonbiri.dev/mindone/install): zero-backend browser installer for LineageOS 24 over WebUSB
 - [Snap Case & Kumi](https://nonbiri.dev/mindone/case): custom Rust firmware, Android app, WebUSB configurator and SDK
-- [Japanese edition](https://nonbiri.dev/ja): every page above, translated
+- [Blog](https://nonbiri.dev/blog): engineering notes and release announcements
+- [A second life for a second device](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): launch announcement for MindOne LineageOS 24 (Android 17 / Linux 6.18) and Kumi 1.3.1
+- [One Bit Per Reboot](https://nonbiri.dev/blog/one-bit-per-reboot-linux-618-no-uart): climbing Linux 5.10 to 6.18 GKI on a retail phone with no UART
+- [Japanese edition](https://nonbiri.dev/ja): every app and MindOne page above, translated
 
 ## Optional
 

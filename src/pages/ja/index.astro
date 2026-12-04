@@ -187,6 +187,46 @@ const schema = {
     </div>
   ))}
 
+  <div class="page">
+    <section class="spread grid">
+      <div class={showcases.length % 2 === 0 ? 'col-c' : 'col-d'}>
+        <p class="micro micro--accent">
+          {String(showcases.length + 1).padStart(2, '0')} — 公開中
+        </p>
+        <a href="/ja/mindone">
+          <h2 class="mag-2 mt-md">MindOne &amp; Kumi</h2>
+        </a>
+        <p class="mag-3 mt-lg">カードサイズの端末に Linux 6.18 GKI の Android 17 と、専用ケースの Rust ファームウェアを。</p>
+        <p class="note mt-xl">
+          2026 年 12 月 1 日に本流 EOL を迎えた Linux 5.10 端末を、Google 無改変 Linux 6.18.32 GKI と署名済み LineageOS 24（Android 17）へ引き上げました。ブラウザ WebUSB インストーラ、ストリーミング A/B OTA、物理 QWERTY＆CS43198 DAC ケース向け Kumi 1.3.1 を公開しています。
+        </p>
+        <p class="micro mt-lg">Android 17 · Linux 6.18 GKI · Rust · WebUSB</p>
+        <ul class="tags mt-lg">
+          <li><a class="link" href="/ja/mindone">MindOne の概要</a></li>
+          <li><a class="link" href="/ja/mindone/install">WebUSB 導入ツール</a></li>
+          <li><a class="link" href="/ja/mindone/case">Snap ケース＆Kumi</a></li>
+          <li><a class="link" href="/blog/mindone-lineageos-24-kumi-release">公開記事・ブログ（英語）</a></li>
+        </ul>
+      </div>
+
+      <figure class:list={[showcases.length % 2 === 0 ? 'col-d' : 'col-c', 'plate', 'plate--phone', 'plate--bare']}>
+        <input class="plate__toggle" type="checkbox" id="shot-mindone-ja" />
+        <label class="plate__open" for="shot-mindone-ja">
+          <img
+            src="/images/mindone/10-mindone-lockscreen-dac.jpg"
+            alt="黄色の Snap キーボードケースに装着し、有線ヘッドホンを繋いで LineageOS 24 で稼働中の iKKO MindOne"
+            width="1400"
+            height="1866"
+            loading="lazy"
+          />
+        </label>
+        <label class="plate__zoom" for="shot-mindone-ja" aria-label="閉じる">
+          <img src="/images/mindone/10-mindone-lockscreen-dac.jpg" alt="" width="1400" height="1866" />
+        </label>
+      </figure>
+    </section>
+  </div>
+
   <section class="statement">
     <div class="page">
       <p class="micro">つくっている人</p>

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { exit } from 'node:process';
 
 const CYRILLIC = /[\u0400-\u052F]/;
-const BINARY = /\.(png|jpe?g|webp|gif|ico|pdf|zip|woff2?|ttf|otf)$/i;
+const BINARY = /\.(png|jpe?g|webp|gif|mp4|webm|ico|pdf|zip|woff2?|ttf|otf)$/i;
 
 let files: string[];
 try {

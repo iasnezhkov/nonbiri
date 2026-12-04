@@ -2,6 +2,7 @@
 import Fresh from '../../../layouts/Fresh.astro';
 import Liability from '../../../components/Liability.astro';
 import MindOneSketch from '../../../components/MindOneSketch.astro';
+import { MINDONE_OG_IMAGE } from '../../../data/blog.ts';
 import { updated } from '../../../data/mindone.ts';
 
 const updatedOn = new Intl.DateTimeFormat('ja-JP', {
@@ -30,6 +31,8 @@ const schema = {
   description="iKKO MindOne 向け LineageOS 24（Android 17・Linux 6.18 GKI）の WebUSB インストーラ。すべての SHA-256 をブラウザ内で検証してから書き込みます。"
   lang="ja"
   alternate="/mindone/install"
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt="iKKO MindOne 向け LineageOS 24 WebUSB インストーラ"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   <script type="module" src="/mindone-installer/app.mjs"></script>

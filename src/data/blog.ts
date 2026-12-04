@@ -24,7 +24,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: 'A second life for a second device: LineageOS 24 (Android 17 / Linux 6.18) and Kumi for iKKO MindOne',
     shortTitle: 'A second life for a second device',
     description:
-      'Public release of LineageOS 24 on Google’s unmodified Linux 6.18.32 GKI kernel and Kumi 1.3.1 Rust firmware for the iKKO MindOne and Snap-In Case, three days after upstream Linux 5.10 LTS reached end of life.',
+      'Public release of LineageOS 24 on Google’s unmodified Linux 6.18.32 GKI kernel and Kumi 1.3.1 Rust firmware for the iKKO MindOne and Snap-In Case, following the December 2026 end of life of upstream Linux 5.10 LTS.',
     excerpt:
       'Upstream Linux 5.10 LTS hit end of life on December 1, 2026 with 5.10.276. Today the first signed LineageOS 24 release (Android 17, Linux 6.18.32 GKI r15) and Kumi 1.3.1 Rust firmware for the Snap-In keyboard and CS43198 DAC case are live, with a browser WebUSB installer and streaming A/B OTA updates.',
     published: '2026-12-04',

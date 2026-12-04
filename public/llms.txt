@@ -162,7 +162,7 @@ https://github.com/iasnezhkov/kumi under PolyForm-Noncommercial-1.0.0.
 
 Engineering notes and release announcements in English:
 
-- [A second life for a second device: LineageOS 24 (Android 17 / Linux 6.18) and Kumi for iKKO MindOne](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): public launch announcement (2026-12-04), three days after upstream Linux 5.10 LTS reached EOL (5.10.276), covering LineageOS 24 on Linux 6.18.32 GKI, Kumi 1.3.1 Rust firmware for the Snap-In Case, installation steps, and known limitations.
+- [A second life for a second device: LineageOS 24 (Android 17 / Linux 6.18) and Kumi for iKKO MindOne](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): public launch announcement (2026-12-04) following the December 2026 EOL of upstream Linux 5.10 LTS (5.10.276), covering LineageOS 24 on Linux 6.18.32 GKI, Kumi 1.3.1 Rust firmware for the Snap-In Case, installation steps, and known limitations.
 - [One Bit Per Reboot: Climbing Linux 5.10 to 6.18 on a Phone With No UART](https://nonbiri.dev/blog/one-bit-per-reboot-linux-618-no-uart): technical bring-up write-up (2026-12-04) covering the four-rung climb (5.10.260 -> 6.1.175 -> 6.12.92 -> 6.18.32 GKI), the 1-bit /proc/pl_lk watchdog oracle, raw block-layer dmesg snapshots over /logo and /otp, swapped kCFI vendor hooks, silent header-copy struct drift, and permanent pre-flash static gates.
 
 ## Ilia Snezhkov — /about, /cv

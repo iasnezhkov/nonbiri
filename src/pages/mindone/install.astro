@@ -147,8 +147,9 @@ const schema = {
           </div>
 
           <details class="inst__details">
-            <summary>Optional: MindTheGapps 17 (Android 17 arm64) — select now to install before first boot</summary>
+            <summary>Optional: MindTheGapps 17 (or Vanilla + microG)</summary>
             <p class="note">Download from <a class="link" href="https://github.com/MindTheGapps/17.0.0-arm64/releases">MindTheGapps 17.0.0 arm64 releases</a>, then select <code>MindTheGapps-17.0.0-arm64-*.zip</code> and optionally its <code>.sha256sum</code> file. Leave empty for a vanilla install. Note: NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (<code>DEVICE</code>/<code>STRONG</code>) do not pass on an unlocked bootloader.</p>
+            <p class="note">Prefer <a class="link" href="https://microg.org/">microG</a> instead? Leave GApps unselected for a vanilla install and install the official microG APKs after first boot — <code>userdebug</code> LineageOS 24 builds include upstream’s restricted signature spoofing for official microG keys (not tested end-to-end on MindOne yet; do not mix with MindTheGapps).</p>
             <div class="inst__actions">
               <label class="inst__btn" for="input-gapps">Choose GApps zip (+ optional .sha256sum)</label>
               <input id="input-gapps" type="file" multiple hidden />

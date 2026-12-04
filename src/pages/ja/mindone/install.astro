@@ -148,8 +148,9 @@ const schema = {
           </div>
 
           <details class="inst__details">
-            <summary>任意：MindTheGapps 17（Android 17 arm64）を初回起動前に入れる</summary>
+            <summary>任意：MindTheGapps 17（または Vanilla＋microG）</summary>
             <p class="note"><a class="link" href="https://github.com/MindTheGapps/17.0.0-arm64/releases">MindTheGapps 17.0.0 arm64 リリース</a>から入手した <code>MindTheGapps-17.0.0-arm64-*.zip</code> と、あれば <code>.sha256sum</code> を選択します。Google アプリなし（Vanilla）で使う場合は未選択のままにします。なお、NFC 自体は動作しますが、ブートローダ解除状態では Google ウォレットのタッチ決済など厳格な Play Integrity（<code>DEVICE</code>／<code>STRONG</code>）を要求するアプリは利用できません。</p>
+            <p class="note"><a class="link" href="https://microg.org/">microG</a> を使いたい場合は、ここでは未選択（Vanilla）のまま導入し、初回起動後に公式 microG APK をインストールしてください。<code>userdebug</code> の LineageOS 24 ビルドには公式 microG 鍵向けの制限付き署名偽装（restricted signature spoofing）が含まれています（MindOne 実機での通し検証は未実施。MindTheGapps との併用不可）。</p>
             <div class="inst__actions">
               <label class="inst__btn" for="input-gapps">GApps zip を選択（+.sha256sum 可）</label>
               <input id="input-gapps" type="file" multiple hidden />

@@ -42,48 +42,36 @@ const schema = {
 
   <div class="page">
     <article class="blog-article">
-      <header class="blog-head">
-        <p class="micro micro--accent">
-          <a class="link" href="/blog">Blog</a> · {post.category}
-        </p>
-        <h1 class="blog-head__title mt-md">{post.title}</h1>
-        <p class="blog-head__lead mt-lg">
-          With upstream Linux 5.10 LTS reaching end of life in December 2026, the first signed LineageOS 24 build on Linux 6.18.32 GKI and Kumi 1.3.1 firmware for the Snap-In Case are ready to install.
-        </p>
-        <div class="blog-meta mt-lg">
-          <time datetime={post.published}>4 December 2026</time>
-          <span>·</span>
-          <span>{post.readingTime}</span>
-          <span>·</span>
-          <span>Ilia Snezhkov</span>
-        </div>
-        <ul class="blog-item__tags mt-md">
-          {post.tags.map((tag) => (
-            <li>{tag}</li>
-          ))}
-        </ul>
-      </header>
+      <div class="blog-hero-grid">
+        <header class="blog-head">
+          <p class="micro micro--accent">
+            <a class="link" href="/blog">Blog</a> · {post.category}
+          </p>
+          <h1 class="blog-head__title mt-md">{post.title}</h1>
+          <p class="blog-head__lead mt-lg">
+            With upstream Linux 5.10 LTS reaching end of life in December 2026, the first signed LineageOS 24 build on Linux 6.18.32 GKI and Kumi 1.3.1 firmware for the Snap-In Case are ready to install.
+          </p>
+          <div class="blog-meta mt-lg">
+            <time datetime={post.published}>4 December 2026</time>
+            <span>·</span>
+            <span>{post.readingTime}</span>
+            <span>·</span>
+            <span>Ilia Snezhkov</span>
+          </div>
+          <ul class="blog-item__tags mt-md">
+            {post.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        </header>
 
-      <div class="blog-prose mt-2xl">
-        <p>
-          On December 1, 2026, Greg Kroah-Hartman published Linux <code>5.10.276</code> and marked upstream Linux 5.10 LTS end of life (alongside 5.15 LTS). Google keeps narrow extended fixes on the <code>android12-5.10</code> Android Common Kernel branch, but on retail phones whose manufacturers stop shipping kernel updates, hardware stays stuck on an EOL kernel for good.
-        </p>
-
-        <p>
-          The iKKO MindOne (MediaTek MT6789 / Helio G99, 8 GB RAM, 256 GB UFS, 4.02-inch 96 Hz square AMOLED, single motorized 50 MP flip camera) shipped with Android 15 over an Android 12 vendor layer and a closed vendor Linux 5.10 kernel. I asked iKKO to publish the kernel source as they had promised, but no release came.
-        </p>
-
-        <p>
-          Today I am publishing two signed releases built from the outside on real hardware: <strong>LineageOS 24 (Android 17)</strong> on <strong>Linux 6.18.32 GKI</strong>, and <strong>Kumi 1.3.1</strong>, custom Rust firmware, Android companion app, browser WebUSB configurator, and desktop CLI for the Snap-In keyboard and CS43198 DAC case. Moving a retail phone straight from a closed 5.10 tree to Linux 6.18 without vendor kernel source shows that niche hardware does not have to become e-waste when its factory kernel ages out.
-        </p>
-
-        <figure class="blog-figure blog-figure--wide">
-          <div class="blog-media-pair">
-            <div class="hw-card__frame">
+        <div class="blog-hero-aside">
+          <figure class="blog-hero-card">
+            <div class="blog-hero-card__media">
               <input class="plate__toggle" type="checkbox" id="rel-photo-lock" />
               <label class="plate__open" for="rel-photo-lock">
                 <img
-                  class="hw-card__img"
+                  class="blog-hero-card__img"
                   src="/images/mindone/10-mindone-lockscreen-dac.jpg"
                   alt="iKKO MindOne running LineageOS 24 on a wooden desk inside the yellow Snap-In Case with 3.5 mm headphones plugged into the CS43198 DAC"
                   width="1400"
@@ -99,256 +87,399 @@ const schema = {
                 />
               </label>
             </div>
-            <div class="hw-card__frame">
-              <input class="plate__toggle" type="checkbox" id="rel-photo-about" />
-              <label class="plate__open" for="rel-photo-about">
-                <img
-                  class="hw-card__img"
-                  src="/images/mindone/02-mindone-los24-about.jpg"
-                  alt="Android version screen on iKKO MindOne showing Android 17 and LineageOS 24.0-20261203-UNOFFICIAL-mindone"
-                  width="1400"
-                  height="1778"
-                />
-              </label>
-              <label class="plate__zoom" for="rel-photo-about" aria-label="Close">
-                <img
-                  src="/images/mindone/02-mindone-los24-about.jpg"
-                  alt=""
-                  width="1400"
-                  height="1778"
-                />
-              </label>
+            <div class="blog-hero-card__body">
+              <div>
+                <p class="micro micro--accent">Daily driver hardware</p>
+                <figcaption class="blog-hero-card__cap mt-sm">
+                  MindOne in the Snap-In keyboard and CS43198 DAC case on live cellular with wired headphones connected. Click photo to enlarge.
+                </figcaption>
+              </div>
+              <dl class="blog-hero-specs">
+                <div class="blog-hero-specs__row">
+                  <dt>Build</dt>
+                  <dd>lineage-24.0-20261203</dd>
+                </div>
+                <div class="blog-hero-specs__row">
+                  <dt>Kernel</dt>
+                  <dd>android17-6.18.32 GKI r15</dd>
+                </div>
+                <div class="blog-hero-specs__row">
+                  <dt>Case FW</dt>
+                  <dd>Kumi 1.3.1 · SPV5048 Rust</dd>
+                </div>
+              </dl>
             </div>
-          </div>
-          <figcaption class="blog-figure__cap">
-            Daily driver hardware: MindOne in the Snap-In keyboard and CS43198 DAC case on live cellular with wired headphones connected (left), running signed LineageOS 24.0-20261203 on Android 17 (right). Click any photo to enlarge.
-          </figcaption>
-        </figure>
-
-        <h2>LineageOS 24 (Android 17) and Linux 6.18 GKI</h2>
-
-        <p>
-          Most custom ROM ports leave the factory kernel and old vendor layer untouched and swap only the system partition. Here the entire stack moved forward: the phone boots Google’s standard prebuilt <code>android17-6.18</code> GKI kernel binary with zero core-kernel patches, while roughly 210 board drivers load cleanly as out-of-tree Kleaf modules over the KMI ABI. Because the core kernel stays stock GKI, future Google security kernel updates drop in without rebasing device hacks.
-        </p>
-
-        <p>
-          Rebuilding the vendor layer from scratch also unlocked hardware that stock firmware left disabled or broken:
-        </p>
-
-        <ul>
-          <li>
-            <strong>50 MP flip camera with working OIS:</strong> MindOne uses a single 50 MP Sony IMX766 sensor on a 180-degree motorized hinge for both rear shots and selfies. Stock capped Camera2 at 12.5 MP and left the hardware OIS chip uninitialized; LineageOS 24 enables full 50 MP capture, hardware OIS (<code>i2c-4@0x69</code>), and smooth <code>DW9800W</code> autofocus.
-          </li>
-          <li>
-            <strong>Display, audio, and charging:</strong> Removed stock’s fake 100 px software notch over a flat AMOLED, wired native 96 Hz / 60 Hz idle refresh with hardware vsync, fixed USB-PD negotiation and thermal charging limits, and enabled dual-speaker stereo (initial stock <code>speaker_output</code> drove only the bottom <code>aw87339</code> speaker even though <code>DACL</code> was already wired to the top earpiece).
-          </li>
-          <li>
-            <strong>Daily-driver platform on open 64-bit AIDL HALs:</strong> Pure 64-bit userspace with SELinux enforcing, live-verified 4G VoLTE, Wi-Fi Calling, mobile data, hotspot, GNSS, side power-button fingerprint, haptics, and hardware V4L2 Codec2 video decode/encode.
-          </li>
-          <li>
-            <strong>Upstream fixes:</strong> Bringing up MT6789 on Linux 6.18 surfaced general bugs across mainline Linux, Android Common Kernel, and LineageOS: more than 35 fixes have been submitted upstream, with five already merged or applied.
-          </li>
-        </ul>
-
-        <figure class="blog-figure blog-figure--wide">
-          <div class="blog-media-pair">
-            <div class="hw-card__frame">
-              <input class="plate__toggle" type="checkbox" id="rel-photo-back" />
-              <label class="plate__open" for="rel-photo-back">
-                <img
-                  class="hw-card__img"
-                  src="/images/mindone/03-mindone-back-camera-dac.jpg"
-                  alt="Back of the iKKO MindOne showing the single 50 MP Sony IMX766 flip camera module and wired headphones plugged into the Snap-In Case 3.5 mm jack"
-                  width="1400"
-                  height="1704"
-                />
-              </label>
-              <label class="plate__zoom" for="rel-photo-back" aria-label="Close">
-                <img
-                  src="/images/mindone/03-mindone-back-camera-dac.jpg"
-                  alt=""
-                  width="1400"
-                  height="1704"
-                />
-              </label>
-            </div>
-            <div class="hw-card__frame">
-              <input class="plate__toggle" type="checkbox" id="rel-photo-kernel" />
-              <label class="plate__open" for="rel-photo-kernel">
-                <img
-                  class="hw-card__img hw-card__img--contain"
-                  src="/images/mindone/06-los24-kernel-6.18.png"
-                  alt="About phone screenshot showing Kernel version 6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k and build date Dec 3 2026"
-                  width="1080"
-                  height="1240"
-                />
-              </label>
-              <label class="plate__zoom" for="rel-photo-kernel" aria-label="Close">
-                <img
-                  src="/images/mindone/06-los24-kernel-6.18.png"
-                  alt=""
-                  width="1080"
-                  height="1240"
-                />
-              </label>
-            </div>
-          </div>
-          <figcaption class="blog-figure__cap">
-            Single 50 MP Sony IMX766 flip camera and 3.5 mm CS43198 output (left); Linux 6.18.32 GKI kernel info in Android 17 Settings (right).
-          </figcaption>
-        </figure>
-
-        <h2>Kumi 1.3.1: Rust firmware and DSP for the Snap-In Case</h2>
-
-        <p>
-          The MindOne Snap-In Case pairs a physical QWERTY keyboard with a Cirrus Logic <code>CS43198</code> Hi-Fi DAC driven by a SpaceTouch <code>SPV5048</code> RISC-V controller (Andes D25F RV32IMCF at up to 360 MHz, 4 MiB NOR flash) and a separate keyboard matrix MCU over UART.
-        </p>
-
-        <p>
-          Out of the box, stock <code>V0.1</code> firmware shipped with no companion app and no user-facing configuration at all. Reverse-engineering the factory image also revealed that its DAC settings lived in RAM only and reset every time the case went to sleep after three minutes of idle time.
-        </p>
-
-        <p>
-          <strong>Kumi 1.3.1</strong> replaces the firmware from the ground up in <code>no_std</code> Rust, backed by a double-verified 4 MiB factory flash dump so you can revert to stock bit-for-bit at any time:
-        </p>
-
-        <ul>
-          <li>
-            <strong>Signed A/B slots and safety:</strong> Ed25519-signed A/B updates with monotonic anti-rollback, OPSP-1 host pairing (up to four paired hosts), power-fail-safe settings journal in flash, and hardware <code>Shift + Backspace</code> BootROM protection.
-          </li>
-          <li>
-            <strong>Audio and DSP on the SPV5048:</strong> Asynchronous UAC2 up to 384 kHz PCM and DSD256, 120-step <code>CS43198</code> hardware volume (-60 to 0 dB in 0.5 dB steps), HPLOAD DC + 1 kHz AC headphone impedance measurement with automatic Class-H gain, Sound Engine DSP (DC Phase Linearizer, Vinyl Processor, Classic DSEE, 2x/4x PCM NOS oversampling), two-layer RV32F parametric EQ (AutoEQ base, 10-band PEQ, 5-band Tone), live 24-band post-DSP RTA, EBU R128 LUFS Auto-Level, ISO 226 dynamic loudness, and instant 24 ms unplug auto-pause.
-          </li>
-          <li>
-            <strong>Keyboard, power, and tooling:</strong> Four key layers, tap/hold keys, combos, macros, hardware HOLD pocket lock (<code>LAlt + Enter</code> without waking the screen), 4-tier DVFS (30/90/180/360 MHz) with ~99.5% hardware WFI idle sleep, a monochrome AMOLED no-root Android companion app with a 20-language offline Strip IME (including Japanese Mozc), a cross-platform <code>kumi</code> CLI, and a live browser WebUSB configurator at <a href="/mindone/case">/mindone/case</a> speaking a single shared <code>postcard-rpc</code> schema (<code>kumi-icd</code>).
-          </li>
-        </ul>
-
-        <figure class="blog-figure blog-figure--wide">
-          <div class="blog-media-pair">
-            <div class="hw-card__frame">
-              <input class="plate__toggle" type="checkbox" id="rel-photo-kumi" />
-              <label class="plate__open" for="rel-photo-kumi">
-                <img
-                  class="hw-card__img"
-                  src="/images/mindone/01-kumi-case-hero.jpg"
-                  alt="Kumi Android companion app running at 192 kHz 32-bit PCM on the iKKO MindOne in the Snap-In QWERTY keyboard case"
-                  width="1400"
-                  height="1744"
-                />
-              </label>
-              <label class="plate__zoom" for="rel-photo-kumi" aria-label="Close">
-                <img
-                  src="/images/mindone/01-kumi-case-hero.jpg"
-                  alt=""
-                  width="1400"
-                  height="1744"
-                />
-              </label>
-            </div>
-            <div class="hw-card__frame">
-              <video
-                class="hw-card__video"
-                src="/images/mindone/07-kumi-rta-demo.mp4"
-                poster="/images/mindone/05-kumi-1.3.0-home.png"
-                autoplay
-                muted
-                loop
-                playsinline
-                controls
-                preload="metadata"
-              ></video>
-            </div>
-          </div>
-          <figcaption class="blog-figure__cap">
-            Kumi driving the CS43198 at 192 kHz 32-bit PCM on hardware (left) and live 24-band post-DSP RTA with LUFS/True-Peak metering in the AMOLED companion app (right).
-          </figcaption>
-        </figure>
-
-        <h2>How to install</h2>
-
-        <p>
-          <strong>LineageOS 24 (Android 17):</strong> Open the zero-backend <a href="/mindone/install">WebUSB browser installer</a> in desktop Chrome, Edge, or Brave. It downloads the latest signed release (with SLSA build provenance attestations) directly in the browser, verifies every SHA-256 locally before writing a single byte, guides bootloader unlock (confirmed with Volume Up), enforces a strict six-partition Fastboot allowlist, and installs LineageOS 24 with optional MindTheGapps 17. Once installed, future updates arrive over Wi-Fi through the built-in Updater app as streaming A/B OTAs.
-        </p>
-
-        <p>
-          <strong>Kumi 1.3.1 (Snap-In Case):</strong> Download the signed APK, firmware bundle, or desktop CLI from <a href="https://github.com/iasnezhkov/kumi/releases/latest">github.com/iasnezhkov/kumi/releases</a>. For the first flash over stock <code>V0.1</code>, install the no-root Kumi Android app on your phone (it reads and double-checks a full 4 MiB backup of factory flash before installing Kumi in about three minutes) or use <code>kumi --usb brom backup</code> / <code>install</code> on a computer connected to the case’s phone-facing USB-C plug. Once Kumi is running, you can configure sound, EQ, impedance, and keymaps from the Android app, CLI, or Chrome WebUSB on <a href="/mindone/case">/mindone/case</a>.
-        </p>
-
-        <h2>What still isn’t perfect</h2>
-
-        <ul>
-          <li>
-            <strong>Built-in virtual SIM (vSIM):</strong> A clean-room 64-bit, provider-neutral <code>vsim-adaptor</code> host and RIL bridge are already built into the device tree, but the manufacturer’s proprietary vSIM client app and cloud subscription service cannot be redistributed in an independent ROM. Regular physical SIM cards, 4G VoLTE, Wi-Fi Calling, mobile data, and hotspot work normally.
-          </li>
-          <li>
-            <strong>Play Integrity and Google Wallet:</strong> NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (<code>DEVICE</code> or <code>STRONG</code>) do not pass on an unlocked bootloader. This matches standard LineageOS policy; no Play Integrity spoofing is shipped.
-          </li>
-          <li>
-            <strong>Proprietary vendor blobs:</strong> Closed components such as Mali GPU userspace and media firmware are never stored in Git. Local builds extract them from sister MediaTek Helio G99 devices with SHA-256 verification.
-          </li>
-          <li>
-            <strong>Snap-In Case unknown peripherals:</strong> The separate keyboard matrix MCU’s internal firmware and the 500 mAh battery charger’s I2C/fuel-gauge bus have not been identified yet, so Kumi reports case battery percentage as unavailable rather than guessing.
-          </li>
-          <li>
-            <strong>Licensing:</strong> The LineageOS 24 device tree is <code>Apache-2.0</code>; Kumi firmware, companion app, CLI, and SDK are source-available under <code>PolyForm-Noncommercial-1.0.0</code> (free for personal, educational, and non-commercial research use).
-          </li>
-        </ul>
-
-        <h2>Engineering write-ups and repositories</h2>
-
-        <p>
-          I am documenting the bring-up work in a technical series here on Nonbiri. The first article walks through the four-rung climb from Linux 5.10 to 6.18 without vendor source, UART, or working <code>pstore</code>:
-        </p>
-
-        <div class="blog-callout">
-          <p>
-            <strong>Read Part 1:</strong>{' '}
-            <a href={companion.href}>{companion.title}</a>
-          </p>
-          <p>
-            How a 1-bit watchdog oracle in <code>/proc/pl_lk</code> and raw block-layer <code>dmesg</code> snapshots over <code>/logo</code> cracked seventeen silent reboots on Linux 6.1, followed by kCFI hook swaps on 6.12 and silent struct-copy drift on 6.18.
-          </p>
+            <p class="blog-hero-strip">Android 17 · Linux 6.18.32 GKI · Kumi 1.3.1</p>
+          </figure>
         </div>
-
-        <ul>
-          <li>
-            MindOne overview &amp; hardware specs: <a href="/mindone">nonbiri.dev/mindone</a>
-          </li>
-          <li>
-            Zero-backend WebUSB ROM installer: <a href="/mindone/install">nonbiri.dev/mindone/install</a>
-          </li>
-          <li>
-            Snap-In Case &amp; live WebUSB configurator: <a href="/mindone/case">nonbiri.dev/mindone/case</a>
-          </li>
-          <li>
-            LineageOS 24 device tree &amp; signed releases: <a href="https://github.com/iasnezhkov/android_device_ikko_mindone">github.com/iasnezhkov/android_device_ikko_mindone</a>
-          </li>
-          <li>
-            Kumi firmware, Android app, CLI &amp; SDK: <a href="https://github.com/iasnezhkov/kumi">github.com/iasnezhkov/kumi</a>
-          </li>
-        </ul>
       </div>
 
-      <aside class="blog-series">
-        <p class="micro micro--accent">MindOne &amp; Kumi Series</p>
-        <ul class="blog-series__list">
-          <li>
-            <strong>Current:</strong>
-            <span>{post.title}</span>
-          </li>
-          <li>
-            <strong>Part 1:</strong>
-            <a class="link" href={companion.href}>{companion.title}</a>
-          </li>
-          <li>
-            <strong>All posts:</strong>
-            <a class="link" href="/blog">Back to blog index →</a>
-          </li>
-        </ul>
-      </aside>
+      <div class="blog-body-grid">
+        <div class="blog-main">
+          <div class="blog-prose">
+            <p>
+              On December 1, 2026, Greg Kroah-Hartman published Linux <code>5.10.276</code> and marked upstream Linux 5.10 LTS end of life (alongside 5.15 LTS). Google keeps narrow extended fixes on the <code>android12-5.10</code> Android Common Kernel branch, but on retail phones whose manufacturers stop shipping kernel updates, hardware stays stuck on an EOL kernel for good.
+            </p>
+
+            <p>
+              The iKKO MindOne (MediaTek MT6789 / Helio G99, 8 GB RAM, 256 GB UFS, 4.02-inch 96 Hz square AMOLED, single motorized 50 MP flip camera) shipped with Android 15 over an Android 12 vendor layer and a closed vendor Linux 5.10 kernel. I asked iKKO to publish the kernel source as they had promised, but no release came.
+            </p>
+
+            <p>
+              Today I am publishing two signed releases built from the outside on real hardware: <strong>LineageOS 24 (Android 17)</strong> on <strong>Linux 6.18.32 GKI</strong>, and <strong>Kumi 1.3.1</strong>, custom Rust firmware, Android companion app, browser WebUSB configurator, and desktop CLI for the Snap-In keyboard and CS43198 DAC case. Moving a retail phone straight from a closed 5.10 tree to Linux 6.18 without vendor kernel source shows that niche hardware does not have to become e-waste when its factory kernel ages out.
+            </p>
+
+            <h2 id="lineageos-24">LineageOS 24 (Android 17) and Linux 6.18 GKI</h2>
+
+            <div class="blog-split blog-split--compact">
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="blog-figure__media">
+                    <input class="plate__toggle" type="checkbox" id="rel-photo-kernel" />
+                    <label class="plate__open" for="rel-photo-kernel">
+                      <img
+                        src="/images/mindone/06-los24-kernel-6.18.png"
+                        alt="About phone screenshot showing Kernel version 6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k and build date Dec 3 2026"
+                        width="1080"
+                        height="1240"
+                      />
+                    </label>
+                    <label class="plate__zoom" for="rel-photo-kernel" aria-label="Close">
+                      <img
+                        src="/images/mindone/06-los24-kernel-6.18.png"
+                        alt=""
+                        width="1080"
+                        height="1240"
+                      />
+                    </label>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Linux 6.18.32 GKI kernel info in Android 17 Settings. Click to enlarge.
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="blog-split__text">
+                <p>
+                  Most custom ROM ports leave the factory kernel and old vendor layer untouched and swap only the system partition. Here the entire stack moved forward: the phone boots Google’s standard prebuilt <code>android17-6.18</code> GKI kernel binary with zero core-kernel patches, while roughly 210 board drivers load cleanly as out-of-tree Kleaf modules over the KMI ABI. Because the core kernel stays stock GKI, future Google security kernel updates drop in without rebasing device hacks.
+                </p>
+                <p>
+                  Rebuilding the vendor layer from scratch also unlocked hardware that stock firmware left disabled or broken:
+                </p>
+              </div>
+            </div>
+
+            <ul class="blog-cards-2">
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">01</span>
+                  <span class="blog-card__title">50 MP flip camera with working OIS</span>
+                </div>
+                <p>
+                  MindOne uses a single 50 MP Sony IMX766 sensor on a 180-degree motorized hinge for both rear shots and selfies. Stock capped Camera2 at 12.5 MP and left the hardware OIS chip uninitialized; LineageOS 24 enables full 50 MP capture, hardware OIS (<code>i2c-4@0x69</code>), and smooth <code>DW9800W</code> autofocus.
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">02</span>
+                  <span class="blog-card__title">Display, audio, and charging</span>
+                </div>
+                <p>
+                  Removed stock’s fake 100 px software notch over a flat AMOLED, wired native 96 Hz / 60 Hz idle refresh with hardware vsync, fixed USB-PD negotiation and thermal charging limits, and enabled dual-speaker stereo (initial stock <code>speaker_output</code> drove only the bottom <code>aw87339</code> speaker even though <code>DACL</code> was already wired to the top earpiece).
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">03</span>
+                  <span class="blog-card__title">Daily-driver platform on open 64-bit AIDL HALs</span>
+                </div>
+                <p>
+                  Pure 64-bit userspace with SELinux enforcing, live-verified 4G VoLTE, Wi-Fi Calling, mobile data, hotspot, GNSS, side power-button fingerprint, haptics, and hardware V4L2 Codec2 video decode/encode.
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">04</span>
+                  <span class="blog-card__title">Upstream fixes</span>
+                </div>
+                <p>
+                  Bringing up MT6789 on Linux 6.18 surfaced general bugs across mainline Linux, Android Common Kernel, and LineageOS: more than 35 fixes have been submitted upstream, with five already merged or applied.
+                </p>
+              </li>
+            </ul>
+
+            <figure class="blog-figure blog-figure--wide">
+              <div class="blog-media-pair">
+                <div class="hw-card__frame">
+                  <input class="plate__toggle" type="checkbox" id="rel-photo-about" />
+                  <label class="plate__open" for="rel-photo-about">
+                    <img
+                      class="hw-card__img"
+                      src="/images/mindone/02-mindone-los24-about.jpg"
+                      alt="Android version screen on iKKO MindOne showing Android 17 and LineageOS 24.0-20261203-UNOFFICIAL-mindone"
+                      width="1400"
+                      height="1778"
+                    />
+                  </label>
+                  <label class="plate__zoom" for="rel-photo-about" aria-label="Close">
+                    <img
+                      src="/images/mindone/02-mindone-los24-about.jpg"
+                      alt=""
+                      width="1400"
+                      height="1778"
+                    />
+                  </label>
+                </div>
+                <div class="hw-card__frame">
+                  <input class="plate__toggle" type="checkbox" id="rel-photo-back" />
+                  <label class="plate__open" for="rel-photo-back">
+                    <img
+                      class="hw-card__img"
+                      src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                      alt="Back of the iKKO MindOne showing the single 50 MP Sony IMX766 flip camera module and wired headphones plugged into the Snap-In Case 3.5 mm jack"
+                      width="1400"
+                      height="1704"
+                    />
+                  </label>
+                  <label class="plate__zoom" for="rel-photo-back" aria-label="Close">
+                    <img
+                      src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                      alt=""
+                      width="1400"
+                      height="1704"
+                    />
+                  </label>
+                </div>
+              </div>
+              <figcaption class="blog-figure__cap">
+                Signed LineageOS 24.0-20261203 running on Android 17 (left); single 50 MP Sony IMX766 flip camera and 3.5 mm CS43198 output (right). Click any photo to enlarge.
+              </figcaption>
+            </figure>
+
+            <h2 id="kumi-131">Kumi 1.3.1: Rust firmware and DSP for the Snap-In Case</h2>
+
+            <div class="blog-split">
+              <div class="blog-split__text">
+                <p>
+                  The MindOne Snap-In Case pairs a physical QWERTY keyboard with a Cirrus Logic <code>CS43198</code> Hi-Fi DAC driven by a SpaceTouch <code>SPV5048</code> RISC-V controller (Andes D25F RV32IMCF at up to 360 MHz, 4 MiB NOR flash) and a separate keyboard matrix MCU over UART.
+                </p>
+
+                <p>
+                  Out of the box, stock <code>V0.1</code> firmware shipped with no companion app and no user-facing configuration at all. Reverse-engineering the factory image also revealed that its DAC settings lived in RAM only and reset every time the case went to sleep after three minutes of idle time.
+                </p>
+
+                <p>
+                  <strong>Kumi 1.3.1</strong> replaces the firmware from the ground up in <code>no_std</code> Rust, backed by a double-verified 4 MiB factory flash dump so you can revert to stock bit-for-bit at any time:
+                </p>
+              </div>
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="hw-card__frame">
+                    <video
+                      class="hw-card__video"
+                      src="/images/mindone/07-kumi-rta-demo.mp4"
+                      poster="/images/mindone/05-kumi-1.3.0-home.png"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      preload="metadata"
+                    ></video>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Live 24-band post-DSP RTA with LUFS/True-Peak metering in the AMOLED companion app.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="blog-split blog-split--flip">
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="hw-card__frame">
+                    <input class="plate__toggle" type="checkbox" id="rel-photo-kumi" />
+                    <label class="plate__open" for="rel-photo-kumi">
+                      <img
+                        class="hw-card__img"
+                        src="/images/mindone/01-kumi-case-hero.jpg"
+                        alt="Kumi Android companion app running at 192 kHz 32-bit PCM on the iKKO MindOne in the Snap-In QWERTY keyboard case"
+                        width="1400"
+                        height="1744"
+                      />
+                    </label>
+                    <label class="plate__zoom" for="rel-photo-kumi" aria-label="Close">
+                      <img
+                        src="/images/mindone/01-kumi-case-hero.jpg"
+                        alt=""
+                        width="1400"
+                        height="1744"
+                      />
+                    </label>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Kumi driving the CS43198 at 192 kHz 32-bit PCM on hardware. Click to enlarge.
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="blog-split__text">
+                <ul>
+                  <li>
+                    <strong>Signed A/B slots and safety:</strong> Ed25519-signed A/B updates with monotonic anti-rollback, OPSP-1 host pairing (up to four paired hosts), power-fail-safe settings journal in flash, and hardware <code>Shift + Backspace</code> BootROM protection.
+                  </li>
+                  <li>
+                    <strong>Audio and DSP on the SPV5048:</strong> Asynchronous UAC2 up to 384 kHz PCM and DSD256, 120-step <code>CS43198</code> hardware volume (-60 to 0 dB in 0.5 dB steps), HPLOAD DC + 1 kHz AC headphone impedance measurement with automatic Class-H gain, Sound Engine DSP (DC Phase Linearizer, Vinyl Processor, Classic DSEE, 2x/4x PCM NOS oversampling), two-layer RV32F parametric EQ (AutoEQ base, 10-band PEQ, 5-band Tone), live 24-band post-DSP RTA, EBU R128 LUFS Auto-Level, ISO 226 dynamic loudness, and instant 24 ms unplug auto-pause.
+                  </li>
+                  <li>
+                    <strong>Keyboard, power, and tooling:</strong> Four key layers, tap/hold keys, combos, macros, hardware HOLD pocket lock (<code>LAlt + Enter</code> without waking the screen), 4-tier DVFS (30/90/180/360 MHz) with ~99.5% hardware WFI idle sleep, a monochrome AMOLED no-root Android companion app with a 20-language offline Strip IME (including Japanese Mozc), a cross-platform <code>kumi</code> CLI, and a live browser WebUSB configurator at <a href="/mindone/case">/mindone/case</a> speaking a single shared <code>postcard-rpc</code> schema (<code>kumi-icd</code>).
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 id="how-to-install">How to install</h2>
+
+            <div class="blog-cards-2">
+              <div class="blog-card blog-card--accent">
+                <p class="micro micro--accent">01 · Phone ROM</p>
+                <p>
+                  <strong>LineageOS 24 (Android 17):</strong> Open the zero-backend <a href="/mindone/install">WebUSB browser installer</a> in desktop Chrome, Edge, or Brave. It downloads the latest signed release (with SLSA build provenance attestations) directly in the browser, verifies every SHA-256 locally before writing a single byte, guides bootloader unlock (confirmed with Volume Up), enforces a strict six-partition Fastboot allowlist, and installs LineageOS 24 with optional MindTheGapps 17. Once installed, future updates arrive over Wi-Fi through the built-in Updater app as streaming A/B OTAs.
+                </p>
+              </div>
+              <div class="blog-card blog-card--accent">
+                <p class="micro micro--accent">02 · Snap-In Case</p>
+                <p>
+                  <strong>Kumi 1.3.1 (Snap-In Case):</strong> Download the signed APK, firmware bundle, or desktop CLI from <a href="https://github.com/iasnezhkov/kumi/releases/latest">github.com/iasnezhkov/kumi/releases</a>. For the first flash over stock <code>V0.1</code>, install the no-root Kumi Android app on your phone (it reads and double-checks a full 4 MiB backup of factory flash before installing Kumi in about three minutes) or use <code>kumi --usb brom backup</code> / <code>install</code> on a computer connected to the case’s phone-facing USB-C plug. Once Kumi is running, you can configure sound, EQ, impedance, and keymaps from the Android app, CLI, or Chrome WebUSB on <a href="/mindone/case">/mindone/case</a>.
+                </p>
+              </div>
+            </div>
+
+            <h2 id="not-perfect">What still isn’t perfect</h2>
+
+            <ul class="blog-cards-2">
+              <li class="blog-card">
+                <span class="blog-card__title">Built-in virtual SIM (vSIM)</span>
+                <p>
+                  A clean-room 64-bit, provider-neutral <code>vsim-adaptor</code> host and RIL bridge are already built into the device tree, but the manufacturer’s proprietary vSIM client app and cloud subscription service cannot be redistributed in an independent ROM. Regular physical SIM cards, 4G VoLTE, Wi-Fi Calling, mobile data, and hotspot work normally.
+                </p>
+              </li>
+              <li class="blog-card">
+                <span class="blog-card__title">Play Integrity and Google Wallet</span>
+                <p>
+                  NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (<code>DEVICE</code> or <code>STRONG</code>) do not pass on an unlocked bootloader. This matches standard LineageOS policy; no Play Integrity spoofing is shipped.
+                </p>
+              </li>
+              <li class="blog-card">
+                <span class="blog-card__title">Proprietary vendor blobs</span>
+                <p>
+                  Closed components such as Mali GPU userspace and media firmware are never stored in Git. Local builds extract them from sister MediaTek Helio G99 devices with SHA-256 verification.
+                </p>
+              </li>
+              <li class="blog-card">
+                <span class="blog-card__title">Snap-In Case unknown peripherals</span>
+                <p>
+                  The separate keyboard matrix MCU’s internal firmware and the 500 mAh battery charger’s I2C/fuel-gauge bus have not been identified yet, so Kumi reports case battery percentage as unavailable rather than guessing.
+                </p>
+              </li>
+              <li class="blog-card blog-card--span">
+                <span class="blog-card__title">Licensing</span>
+                <p>
+                  The LineageOS 24 device tree is <code>Apache-2.0</code>; Kumi firmware, companion app, CLI, and SDK are source-available under <code>PolyForm-Noncommercial-1.0.0</code> (free for personal, educational, and non-commercial research use).
+                </p>
+              </li>
+            </ul>
+
+            <h2 id="write-ups">Engineering write-ups and repositories</h2>
+
+            <div class="blog-split">
+              <div class="blog-split__text">
+                <p>
+                  I am documenting the bring-up work in a technical series here on Nonbiri. The first article walks through the four-rung climb from Linux 5.10 to 6.18 without vendor source, UART, or working <code>pstore</code>:
+                </p>
+
+                <div class="blog-callout">
+                  <p>
+                    <strong>Read Part 1:</strong>{' '}
+                    <a href={companion.href}>{companion.title}</a>
+                  </p>
+                  <p>
+                    How a 1-bit watchdog oracle in <code>/proc/pl_lk</code> and raw block-layer <code>dmesg</code> snapshots over <code>/logo</code> cracked seventeen silent reboots on Linux 6.1, followed by kCFI hook swaps on 6.12 and silent struct-copy drift on 6.18.
+                  </p>
+                </div>
+              </div>
+
+              <div class="blog-split__side">
+                <ul class="blog-links-stack">
+                  <li>
+                    <span class="blog-links-stack__label">MindOne overview &amp; hardware specs</span>
+                    <a href="/mindone">nonbiri.dev/mindone</a>
+                  </li>
+                  <li>
+                    <span class="blog-links-stack__label">Zero-backend WebUSB ROM installer</span>
+                    <a href="/mindone/install">nonbiri.dev/mindone/install</a>
+                  </li>
+                  <li>
+                    <span class="blog-links-stack__label">Snap-In Case &amp; live WebUSB configurator</span>
+                    <a href="/mindone/case">nonbiri.dev/mindone/case</a>
+                  </li>
+                  <li>
+                    <span class="blog-links-stack__label">LineageOS 24 device tree &amp; signed releases</span>
+                    <a href="https://github.com/iasnezhkov/android_device_ikko_mindone">github.com/iasnezhkov/android_device_ikko_mindone</a>
+                  </li>
+                  <li>
+                    <span class="blog-links-stack__label">Kumi firmware, Android app, CLI &amp; SDK</span>
+                    <a href="https://github.com/iasnezhkov/kumi">github.com/iasnezhkov/kumi</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="blog-rail" aria-label="Article navigation and links">
+          <nav class="blog-rail-card blog-toc" aria-label="On this page">
+            <p class="micro">On this page</p>
+            <ol class="blog-toc__list">
+              <li><a href="#lineageos-24">LineageOS 24 &amp; Linux 6.18 GKI</a></li>
+              <li><a href="#kumi-131">Kumi 1.3.1 for the Snap-In Case</a></li>
+              <li><a href="#how-to-install">How to install</a></li>
+              <li><a href="#not-perfect">What still isn’t perfect</a></li>
+              <li><a href="#write-ups">Write-ups &amp; repositories</a></li>
+            </ol>
+          </nav>
+
+          <div class="blog-rail-card">
+            <p class="micro micro--accent">MindOne &amp; Kumi Series</p>
+            <ul class="blog-rail__series">
+              <li>
+                <span class="blog-rail__series-k">Current</span>
+                <span class="blog-rail__series-cur">{post.shortTitle}</span>
+              </li>
+              <li>
+                <span class="blog-rail__series-k">Part 1</span>
+                <a class="link" href={companion.href}>{companion.shortTitle}</a>
+              </li>
+              <li>
+                <span class="blog-rail__series-k">All posts</span>
+                <a class="link" href="/blog">Back to blog index →</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="blog-rail-card">
+            <p class="micro">Quick actions</p>
+            <a class="blog-rail__cta" href="/mindone/install">WebUSB ROM Installer →</a>
+            <ul class="blog-rail__links">
+              <li><a href="/mindone"><span>MindOne overview</span><span>→</span></a></li>
+              <li><a href="/mindone/case"><span>Snap-In Case &amp; Kumi</span><span>→</span></a></li>
+              <li><a href="https://github.com/iasnezhkov/android_device_ikko_mindone"><span>Device tree (GitHub)</span><span>↗</span></a></li>
+              <li><a href="https://github.com/iasnezhkov/kumi"><span>Kumi firmware (GitHub)</span><span>↗</span></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
 
       <footer class="blog-author">
+        <p class="micro">About the author</p>
         <p>
           Built independently by <a class="link" href="/about">Ilia Snezhkov</a>, with no affiliation with iKKO, MediaTek, or the LineageOS project. If your team works on Linux kernel bring-up, Android platform engineering, or embedded systems in Japan or Taiwan and wants to talk shop or is hiring, my background and contact details are at <a class="link" href="/about">nonbiri.dev/about</a>.
         </p>

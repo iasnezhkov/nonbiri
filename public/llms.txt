@@ -118,8 +118,8 @@ binary, pure 64-bit userspace with SELinux enforcing, and open AIDL replacements
 closed audio (true dual-speaker stereo unlocked by routing both the bottom aw87339
 speaker and the physically wired top earpiece DACL / RCV Mux path, plus bit-perfect
 USB-C audio with Snap-In Case docked OTG support), sensor, location, camera, side
-fingerprint, vibrator and V4L2 Codec2 video services, with 35+ fixes contributed upstream
-to Linux, Android Common Kernel and LineageOS (5 applied or merged). It runs LineageOS
+fingerprint, vibrator and V4L2 Codec2 video services, along with upstream bug fixes sent
+to Linux, Android Common Kernel, and LineageOS (several already accepted). It runs LineageOS
 24, with live 4G VoLTE/Wi-Fi Calling, and everything the phone can do works except the
 provider-neutral 64-bit vSIM RIL bridge is implemented, though the vendor's proprietary vSIM app cannot be redistributed in the ROM (note: NFC hardware works, but Google Wallet tap-to-pay and strict
 Play Integrity DEVICE/STRONG apps do not pass on an unlocked bootloader, consistent with

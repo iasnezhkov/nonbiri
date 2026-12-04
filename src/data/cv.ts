@@ -448,13 +448,13 @@ export const research = {
   href: '/mindone',
   reposLabel: 'github.com/iasnezhkov — kernel · device tree',
   summary:
-    'Moved a retail MediaTek Helio G99 phone from Linux 5.10 and its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s prebuilt android17-6.18 GKI core with ~210 board drivers ported as Kleaf vendor modules (including hardware camera OIS on i2c-4@0x69 and DW9800W autofocus), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera, fingerprint and video, a zero-backend WebUSB browser installer, and 35+ fixes sent upstream to Linux, ACK and LineageOS (five applied or merged). Runs LineageOS 24 with everything working except the built-in virtual SIM.',
+    'Moved a retail MediaTek Helio G99 phone from Linux 5.10 and its Android 12-generation vendor platform to pure 64-bit, SELinux-enforcing Android 17 without vendor source: Google’s prebuilt android17-6.18 GKI core with ~210 board drivers ported as Kleaf vendor modules (including hardware camera OIS on i2c-4@0x69 and DW9800W autofocus), a device tree rebuilt from the stock binary, own AIDL services for audio, sensors, GNSS, camera, fingerprint and video, a zero-backend WebUSB browser installer, and upstream bug fixes sent to Linux, ACK and LineageOS along the way (several already accepted). Runs LineageOS 24 with everything working except the vendor’s proprietary virtual SIM app.',
   tech: ['Linux 6.18', 'Android GKI', 'C', 'C++', 'Rust', 'AIDL', 'Device Tree', 'Kleaf', 'AOSP', 'LineageOS'],
   ja: {
     name: 'MindOne — ソース非公開の端末に Android 17 を',
     href: '/ja/mindone',
     summary:
-      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Linux 5.10・Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google のプレビルド android17-6.18 GKI コアに約 210 個の基板ドライバ（i2c-4@0x69 の光学手ぶれ補正 OIS と DW9800W オートフォーカスを含む）を Kleaf モジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・指紋・動画は自作の AIDL サービス、さらにブラウザ WebUSB インストーラも構築。35 件以上の修正を Linux・ACK・LineageOS 本流へ還元しています（5 件マージ・採用済み）。LineageOS 24 で内蔵の仮想 SIM 以外はすべて動作します。',
+      'MediaTek Helio G99 を積んだ市販の端末を、ベンダーのソースなしで Linux 5.10・Android 12 世代の基盤から完全 64 ビット・SELinux enforcing の Android 17 へ移しました。Google のプレビルド android17-6.18 GKI コアに約 210 個の基板ドライバ（i2c-4@0x69 の光学手ぶれ補正 OIS と DW9800W オートフォーカスを含む）を Kleaf モジュールとして移植し、デバイスツリーは出荷時バイナリから復元、音声・センサー・GNSS・カメラ・指紋・動画は自作の AIDL サービス、さらにブラウザ WebUSB インストーラも構築。開発中に見つけた Linux・ACK・LineageOS 本流のバグ修正も送付しており、いくつかはすでに採用されています。LineageOS 24 でベンダー独自の仮想 SIM アプリ以外はすべて動作します。',
   },
 } as const;
 

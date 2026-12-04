@@ -110,7 +110,7 @@ that shipped with Android 15 on a closed vendor Linux 5.10 kernel (upstream 5.10
 reached end of life on December 1, 2026 with 5.10.276) and an Android 12-generation
 vendor platform, with no published vendor kernel source despite promises to release it.
 The whole stack was brought up to date from the hardware up, by one developer and from
-the outside: Google's unmodified android17-6.18 GKI r15 kernel core (Linux 6.18.32) with
+the outside: Google's prebuilt android17-6.18 GKI kernel core (Linux 6.18) with
 24 GKI system_dlkm modules and ~210 board drivers ported as Kleaf modules (including full
 50 MP capture on the single motorized Sony IMX766 flip camera, hardware OIS on
 i2c-4@0x69 fw 0x5A30, and DW9800W autofocus), a device tree rebuilt from the stock
@@ -126,7 +126,7 @@ Play Integrity DEVICE/STRONG apps do not pass on an unlocked bootloader, consist
 LineageOS policy).
 
 It is the developer's own phone. The first signed public community release
-(lineage-24.0-20261203) is published on GitHub Releases with SLSA build provenance
+builds are published on GitHub Releases with SLSA build provenance
 attestations, a zero-backend WebUSB browser installer (supporting ADB autopilot,
 bootloader unlock via Volume Up, 6-image Fastboot allowlist, and Recovery sideload with a
 live MindOne preview) at /mindone/install, and streaming A/B OTA updates served from
@@ -137,7 +137,7 @@ Independent and unofficial, with no connection to iKKO, MediaTek or the LineageO
 
 ## Kumi (Snap Case) — /mindone/case
 
-Source-available no_std Rust firmware (Kumi 1.3.1), verified Ed25519 A/B bootloader with
+Source-available no_std Rust firmware (Kumi), verified Ed25519 A/B bootloader with
 anti-rollback and FLAG_LAB separation, OPSP-1 host pairing (up to 4 hosts), release-locked
 dev endpoints, hardware Shift + Backspace BootROM guard, open postcard-rpc protocol (74
 endpoints + ping and bidirectional v2 compatibility paths), cross-platform desktop CLI
@@ -162,7 +162,7 @@ https://github.com/iasnezhkov/kumi under PolyForm-Noncommercial-1.0.0.
 
 Engineering notes and release announcements in English:
 
-- [A second life for a second device: LineageOS 24 (Android 17 / Linux 6.18) and Kumi for iKKO MindOne](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): public launch announcement (2026-12-04) following the December 2026 EOL of upstream Linux 5.10 LTS (5.10.276), covering LineageOS 24 on Linux 6.18.32 GKI, Kumi 1.3.1 Rust firmware for the Snap-In Case, installation steps, and known limitations.
+- [A second life for a second device: LineageOS 24 (Android 17 / Linux 6.18) and Kumi for iKKO MindOne](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): public launch announcement (2026-12-04) following the December 2026 EOL of upstream Linux 5.10 LTS (5.10.276), covering LineageOS 24 on Linux 6.18 GKI, Kumi Rust firmware for the Snap-In Case, installation steps, and known limitations.
 - [One Bit Per Reboot: Climbing Linux 5.10 to 6.18 on a Phone With No UART](https://nonbiri.dev/blog/one-bit-per-reboot-linux-618-no-uart): technical bring-up write-up (2026-12-04) covering the four-rung climb (5.10.260 -> 6.1.175 -> 6.12.92 -> 6.18.32 GKI), the 1-bit /proc/pl_lk watchdog oracle, raw block-layer dmesg snapshots over /logo and /otp, swapped kCFI vendor hooks, silent header-copy struct drift, and permanent pre-flash static gates.
 
 ## Ilia Snezhkov — /about, /cv
@@ -187,7 +187,7 @@ driven by exploitation signals, and automated remediation. Contact: iasnezhkov@n
 - [MindOne WebUSB Installer](https://nonbiri.dev/mindone/install): zero-backend browser installer for LineageOS 24 over WebUSB
 - [Snap Case & Kumi](https://nonbiri.dev/mindone/case): custom Rust firmware, Android app, WebUSB configurator and SDK
 - [Blog](https://nonbiri.dev/blog): engineering notes and release announcements
-- [A second life for a second device](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): launch announcement for MindOne LineageOS 24 (Android 17 / Linux 6.18) and Kumi 1.3.1
+- [A second life for a second device](https://nonbiri.dev/blog/mindone-lineageos-24-kumi-release): launch announcement for MindOne LineageOS 24 (Android 17 / Linux 6.18) and Kumi
 - [One Bit Per Reboot](https://nonbiri.dev/blog/one-bit-per-reboot-linux-618-no-uart): climbing Linux 5.10 to 6.18 GKI on a retail phone with no UART
 - [Japanese edition](https://nonbiri.dev/ja): every app and MindOne page above, translated
 

@@ -44,7 +44,7 @@ const schema = {
   lang="ja"
   alternate="/mindone"
   ogImage={MINDONE_OG_IMAGE}
-  ogImageAlt="LineageOS 24（Android 17・Linux 6.18 GKI）と Kumi 1.3.1 が動作する iKKO MindOne と Snap ケース"
+  ogImageAlt="LineageOS 24（Android 17・Linux 6.18 GKI）と Kumi が動作する iKKO MindOne と Snap ケース"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
@@ -58,7 +58,7 @@ const schema = {
         <p class="mag-3 mt-lg">{device.ja.tagline}</p>
         <p class="read mt-xl">{device.ja.summary}</p>
         <p class="micro mt-xl">
-          <span>公開中 · <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203</a> · 更新 </span>
+          <span>公開中 · <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/latest">最新リリース</a> · 更新 </span>
           <time datetime={updated.toISOString()}>{updatedOn}</time>
         </p>
       </div>
@@ -67,7 +67,7 @@ const schema = {
         <MindOneSketch lang="ja" />
         <div class="inst__actions mt-lg">
           <a class="inst__btn inst__btn--primary" href="/ja/mindone/install">ブラウザから導入（WebUSB）→</a>
-          <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">GitHub リリース</a>
+          <a class="inst__btn" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/latest">GitHub リリース</a>
           <a class="link" href="/ja/mindone/case">Snap ケース＆Kumi →</a>
           <a class="link" href="/blog/mindone-lineageos-24-kumi-release">公開記事・技術メモ（英語）→</a>
         </div>
@@ -160,7 +160,7 @@ const schema = {
             </label>
           </div>
           <figcaption class="hw-card__cap">
-            <strong>Google 無改変 Linux 6.18.32 GKI r15</strong> — 署名済み <code>lineage-24.0-20261203</code>・Android 17 の端末情報。
+            <strong>Linux 6.18 GKI</strong> — 署名済み LineageOS 24（Android 17）の端末情報。
           </figcaption>
         </figure>
       </div>
@@ -214,7 +214,7 @@ const schema = {
         <p class="micro micro--accent">専用アクセサリ · Kumi ファームウェア</p>
         <h2 class="mag-2 mt-md">Snap キーボード＆DAC ケース</h2>
         <p class="read mt-lg">
-          Snap ケース向けのソース公開 Rust ファームウェア（Kumi 1.3.1）：384 kHz / DSD256、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、24 バンド RTA・LUFS 自動レベル調整・2 層 EQ、物理 HOLD ロック、ケース内キーレイヤー、20 言語 Strip IME、OPSP-1 ホストペアリング付き署名 A/B 更新、ハードウェア SDK。いつでも純正へ戻せます。
+          Snap ケース向けのソース公開 Rust ファームウェア（Kumi）：384 kHz / DSD256、120 段階 CS43198 ハードウェア音量、HPLOAD 自動ゲイン、Sound Engine DSP（DC Phase・Vinyl・DSEE・2×/4× NOS）、24 バンド RTA・LUFS 自動レベル調整・2 層 EQ、物理 HOLD ロック、ケース内キーレイヤー、20 言語 Strip IME、OPSP-1 ホストペアリング付き署名 A/B 更新、ハードウェア SDK。いつでも純正へ戻せます。
         </p>
         <p class="mt-xl">
           <a class="link" href="/ja/mindone/case">Snap ケース・WebUSB ツール・SDK を見る →</a>
@@ -254,7 +254,7 @@ const schema = {
           <a class="link" href="/ja/mindone/install">WebUSB インストーラを開く →</a>
         </p>
         <p class="mt-md">
-          <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/tag/lineage-24.0-20261203">lineage-24.0-20261203 リリースをダウンロード →</a>
+          <a class="link" href="https://github.com/iasnezhkov/android_device_ikko_mindone/releases/latest">最新リリースをダウンロード →</a>
         </p>
         <p class="mt-md">
           <a class="link" href="/blog/mindone-lineageos-24-kumi-release">公開アナウンスを読む（英語）→</a>

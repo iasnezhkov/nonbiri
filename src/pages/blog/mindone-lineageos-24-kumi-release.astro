@@ -49,7 +49,7 @@ const schema = {
           </p>
           <h1 class="blog-head__title mt-md">{post.title}</h1>
           <p class="blog-head__lead mt-lg">
-            With upstream Linux 5.10 LTS reaching end of life in December 2026, the first signed LineageOS 24 build on Linux 6.18.32 GKI and Kumi 1.3.1 firmware for the Snap-In Case are ready to install.
+            With upstream Linux 5.10 LTS reaching end of life in December 2026, signed LineageOS 24 builds on Linux 6.18 GKI and Kumi Rust firmware for the Snap-In Case are ready to install.
           </p>
           <div class="blog-meta mt-lg">
             <time datetime={post.published}>4 December 2026</time>
@@ -96,20 +96,20 @@ const schema = {
               </div>
               <dl class="blog-hero-specs">
                 <div class="blog-hero-specs__row">
-                  <dt>Build</dt>
-                  <dd>lineage-24.0-20261203</dd>
+                  <dt>OS</dt>
+                  <dd>LineageOS 24 · Android 17</dd>
                 </div>
                 <div class="blog-hero-specs__row">
                   <dt>Kernel</dt>
-                  <dd>android17-6.18.32 GKI r15</dd>
+                  <dd>Google Linux 6.18 GKI</dd>
                 </div>
                 <div class="blog-hero-specs__row">
                   <dt>Case FW</dt>
-                  <dd>Kumi 1.3.1 · SPV5048 Rust</dd>
+                  <dd>Kumi · SPV5048 Rust</dd>
                 </div>
               </dl>
             </div>
-            <p class="blog-hero-strip">Android 17 · Linux 6.18.32 GKI · Kumi 1.3.1</p>
+            <p class="blog-hero-strip">Android 17 · Linux 6.18 GKI · Kumi</p>
           </figure>
         </div>
       </div>
@@ -126,7 +126,7 @@ const schema = {
             </p>
 
             <p>
-              Today I am publishing two signed releases built from the outside on real hardware: <strong>LineageOS 24 (Android 17)</strong> on <strong>Linux 6.18.32 GKI</strong>, and <strong>Kumi 1.3.1</strong>, custom Rust firmware, Android companion app, browser WebUSB configurator, and desktop CLI for the Snap-In keyboard and CS43198 DAC case. Moving a retail phone straight from a closed 5.10 tree to Linux 6.18 without vendor kernel source shows that niche hardware does not have to become e-waste when its factory kernel ages out.
+              Today I am publishing two signed releases built from the outside on real hardware: <strong>LineageOS 24 (Android 17)</strong> on <strong>Linux 6.18 GKI</strong>, and <strong>Kumi</strong>, custom Rust firmware, Android companion app, browser WebUSB configurator, and desktop CLI for the Snap-In keyboard and CS43198 DAC case. Moving a retail phone straight from a closed 5.10 tree to Linux 6.18 without vendor kernel source shows that niche hardware does not have to become e-waste when its factory kernel ages out.
             </p>
 
             <h2 id="lineageos-24">LineageOS 24 (Android 17) and Linux 6.18 GKI</h2>
@@ -255,7 +255,7 @@ const schema = {
               </figcaption>
             </figure>
 
-            <h2 id="kumi-131">Kumi 1.3.1: Rust firmware and DSP for the Snap-In Case</h2>
+            <h2 id="kumi">Kumi: Rust firmware and DSP for the Snap-In Case</h2>
 
             <div class="blog-split">
               <div class="blog-split__text">
@@ -268,7 +268,7 @@ const schema = {
                 </p>
 
                 <p>
-                  <strong>Kumi 1.3.1</strong> replaces the firmware from the ground up in <code>no_std</code> Rust, backed by a double-verified 4 MiB factory flash dump so you can revert to stock bit-for-bit at any time:
+                  <strong>Kumi</strong> replaces the firmware from the ground up in <code>no_std</code> Rust, backed by a double-verified 4 MiB factory flash dump so you can revert to stock bit-for-bit at any time:
                 </p>
               </div>
               <div class="blog-split__side">
@@ -348,7 +348,7 @@ const schema = {
               <div class="blog-card blog-card--accent">
                 <p class="micro micro--accent">02 · Snap-In Case</p>
                 <p>
-                  <strong>Kumi 1.3.1 (Snap-In Case):</strong> Download the signed APK, firmware bundle, or desktop CLI from <a href="https://github.com/iasnezhkov/kumi/releases/latest">github.com/iasnezhkov/kumi/releases</a>. For the first flash over stock <code>V0.1</code>, install the no-root Kumi Android app on your phone (it reads and double-checks a full 4 MiB backup of factory flash before installing Kumi in about three minutes) or use <code>kumi --usb brom backup</code> / <code>install</code> on a computer connected to the case’s phone-facing USB-C plug. Once Kumi is running, you can configure sound, EQ, impedance, and keymaps from the Android app, CLI, or Chrome WebUSB on <a href="/mindone/case">/mindone/case</a>.
+                  <strong>Kumi (Snap-In Case):</strong> Download the latest signed APK, firmware bundle, or desktop CLI from <a href="https://github.com/iasnezhkov/kumi/releases/latest">github.com/iasnezhkov/kumi/releases</a>. For the first flash over stock <code>V0.1</code>, install the no-root Kumi Android app on your phone (it reads and double-checks a full 4 MiB backup of factory flash before installing Kumi in about three minutes) or use <code>kumi --usb brom backup</code> / <code>install</code> on a computer connected to the case’s phone-facing USB-C plug. Once Kumi is running, you can configure sound, EQ, impedance, and keymaps from the Android app, CLI, or Chrome WebUSB on <a href="/mindone/case">/mindone/case</a>.
                 </p>
               </div>
             </div>
@@ -356,6 +356,12 @@ const schema = {
             <h2 id="not-perfect">What still isn’t perfect</h2>
 
             <ul class="blog-cards-2">
+              <li class="blog-card">
+                <span class="blog-card__title">Active development and camera calibration</span>
+                <p>
+                  Both the ROM and case firmware are still under active development. Regular OTA updates are planned to keep calibrating the 50 MP IMX766 camera (color, dynamic range, and low-light tuning), reduce idle power draw further, and squeeze everything possible out of the hardware.
+                </p>
+              </li>
               <li class="blog-card">
                 <span class="blog-card__title">Built-in virtual SIM (vSIM)</span>
                 <p>
@@ -380,7 +386,7 @@ const schema = {
                   The separate keyboard matrix MCU’s internal firmware and the 500 mAh battery charger’s I2C/fuel-gauge bus have not been identified yet, so Kumi reports case battery percentage as unavailable rather than guessing.
                 </p>
               </li>
-              <li class="blog-card blog-card--span">
+              <li class="blog-card">
                 <span class="blog-card__title">Licensing</span>
                 <p>
                   The LineageOS 24 device tree is <code>Apache-2.0</code>; Kumi firmware, companion app, CLI, and SDK are source-available under <code>PolyForm-Noncommercial-1.0.0</code> (free for personal, educational, and non-commercial research use).
@@ -440,7 +446,7 @@ const schema = {
             <p class="micro">On this page</p>
             <ol class="blog-toc__list">
               <li><a href="#lineageos-24">LineageOS 24 &amp; Linux 6.18 GKI</a></li>
-              <li><a href="#kumi-131">Kumi 1.3.1 for the Snap-In Case</a></li>
+              <li><a href="#kumi">Kumi for the Snap-In Case</a></li>
               <li><a href="#how-to-install">How to install</a></li>
               <li><a href="#not-perfect">What still isn’t perfect</a></li>
               <li><a href="#write-ups">Write-ups &amp; repositories</a></li>

@@ -70,11 +70,11 @@ const schema = {
         </p>
 
         <p>
-          The iKKO MindOne (MediaTek MT6789 / Helio G99, 8 GB RAM, 256 GB UFS, 4.02-inch 96 Hz square AMOLED, single motorized 50 MP flip camera) shipped with Android 15 on top of an Android 12 vendor layer and a closed vendor <code>5.10.233-android12-9</code> kernel. Despite promises to release kernel source, iKKO has not published it.
+          The iKKO MindOne (MediaTek MT6789 / Helio G99, 8 GB RAM, 256 GB UFS, 4.02-inch 96 Hz square AMOLED, single motorized 50 MP flip camera) shipped with Android 15 over an Android 12 vendor layer and a closed vendor Linux 5.10 kernel. I asked iKKO to publish the kernel source as they had promised, but no release came.
         </p>
 
         <p>
-          Today I am publishing two signed releases built from the outside on real hardware: <strong>LineageOS 24 (Android 17)</strong> running on Google’s unmodified <strong>Linux 6.18.32 GKI r15</strong> kernel (<code>lineage-24.0-20261203</code>), and <strong>Kumi 1.3.1</strong>, custom Rust firmware, Android companion app, browser WebUSB configurator, and desktop CLI for the Snap-In keyboard and CS43198 DAC case. Bringing a retail phone straight from a closed 5.10 tree to 6.18 GKI without vendor kernel source shows that small, unusual phones do not have to be thrown away when their factory kernel ages out.
+          Today I am publishing two signed releases built from the outside on real hardware: <strong>LineageOS 24 (Android 17)</strong> on <strong>Linux 6.18.32 GKI</strong>, and <strong>Kumi 1.3.1</strong>, custom Rust firmware, Android companion app, browser WebUSB configurator, and desktop CLI for the Snap-In keyboard and CS43198 DAC case. Moving a retail phone straight from a closed 5.10 tree to Linux 6.18 without vendor kernel source shows that niche hardware does not have to become e-waste when its factory kernel ages out.
         </p>
 
         <figure class="blog-figure blog-figure--wide">
@@ -125,24 +125,28 @@ const schema = {
           </figcaption>
         </figure>
 
-        <h2>LineageOS 24 (Android 17) on unmodified Linux 6.18.32 GKI</h2>
+        <h2>LineageOS 24 (Android 17) and Linux 6.18 GKI</h2>
 
         <p>
-          Most custom ROM ports leave the factory kernel and Android 12 vendor layer in place and swap only the system partition. Here the whole stack moved forward together. The phone boots Google’s unmodified prebuilt <code>android17-6.18-2026-09_r15</code> kernel (<code>6.18.32-android17-5-g3bdb5dacc0fd-ab16990439-4k</code>) plus 24 Google-signed <code>system_dlkm</code> modules, with roughly 210 MindOne board drivers built via Kleaf DDK, a reconstructed device tree, pure 64-bit userspace, and SELinux enforcing.
+          Most custom ROM ports leave the factory kernel and old vendor layer untouched and swap only the system partition. Here the entire stack moved forward: the phone boots Google’s standard prebuilt <code>android17-6.18</code> GKI kernel binary with zero core-kernel patches, while roughly 210 board drivers load cleanly as out-of-tree Kleaf modules over the KMI ABI. Because the core kernel stays stock GKI, future Google security kernel updates drop in without rebasing device hacks.
+        </p>
+
+        <p>
+          Rebuilding the vendor layer from scratch also unlocked hardware that stock firmware left disabled or broken:
         </p>
 
         <ul>
           <li>
-            <strong>Motorized 50 MP flip camera (Sony IMX766):</strong> MindOne uses a single 50 MP Sony IMX766 sensor on a 180-degree motorized hinge for both rear shots and selfies. The pipeline supports full 50 MP capture, hardware OIS via the 32-bit FPU OIS controller on <code>i2c-4@0x69</code> (firmware <code>0x5A30</code>), and <code>DW9800W</code> autofocus with soft-landing park.
+            <strong>50 MP flip camera with working OIS:</strong> MindOne uses a single 50 MP Sony IMX766 sensor on a 180-degree motorized hinge for both rear shots and selfies. Stock capped Camera2 at 12.5 MP and left the hardware OIS chip uninitialized; LineageOS 24 enables full 50 MP capture, hardware OIS (<code>i2c-4@0x69</code>), and smooth <code>DW9800W</code> autofocus.
           </li>
           <li>
-            <strong>True dual-speaker stereo and USB-C audio:</strong> On the factory build, <code>speaker_output</code> drove only the bottom speaker (<code>aw87339</code>). Tracing the codec paths showed <code>DACL</code> was already physically wired to the top earpiece (<code>RCV Mux</code>). Routing both outputs properly turns on real dual-speaker stereo on the phone, alongside bit-perfect USB-C DAC output and docked Snap-In Case OTG audio.
+            <strong>Display, audio, and charging:</strong> Removed stock’s fake 100 px software notch over a flat AMOLED, wired native 96 Hz / 60 Hz idle refresh with hardware vsync, fixed USB-PD negotiation and thermal charging limits, and enabled dual-speaker stereo (initial stock <code>speaker_output</code> drove only the bottom <code>aw87339</code> speaker even though <code>DACL</code> was already wired to the top earpiece).
           </li>
           <li>
-            <strong>Open 64-bit AIDL HALs and cellular:</strong> Audio, camera provider, sensors, GNSS, side power-button fingerprint, <code>AW862xx</code> haptics, LiveDisplay, charging bypass, and in-tree V4L2 Codec2 hardware video decode and encode all run as open 64-bit AIDL services, paired with Rust modem helpers for live 4G VoLTE, Wi-Fi Calling, mobile data, and hotspot.
+            <strong>Daily-driver platform on open 64-bit AIDL HALs:</strong> Pure 64-bit userspace with SELinux enforcing, live-verified 4G VoLTE, Wi-Fi Calling, mobile data, hotspot, GNSS, side power-button fingerprint, haptics, and hardware V4L2 Codec2 video decode/encode.
           </li>
           <li>
-            <strong>Upstream contributions:</strong> Bringing up the MT6789 platform on 6.18 surfaced bugs across mainline Linux, Android Common Kernel, and LineageOS. More than 35 fixes have been submitted upstream so far, with five already merged or applied.
+            <strong>Upstream fixes:</strong> Bringing up MT6789 on Linux 6.18 surfaced general bugs across mainline Linux, Android Common Kernel, and LineageOS: more than 35 fixes have been submitted upstream, with five already merged or applied.
           </li>
         </ul>
 
@@ -190,7 +194,7 @@ const schema = {
             </div>
           </div>
           <figcaption class="blog-figure__cap">
-            Single 50 MP Sony IMX766 flip module and 3.5 mm CS43198 output (left); unmodified Google Linux 6.18.32 GKI r15 build details from lineage-24.0-20261203 (right).
+            Single 50 MP Sony IMX766 flip camera and 3.5 mm CS43198 output (left); Linux 6.18.32 GKI kernel info in Android 17 Settings (right).
           </figcaption>
         </figure>
 
@@ -264,7 +268,7 @@ const schema = {
         <h2>How to install</h2>
 
         <p>
-          <strong>LineageOS 24 (Android 17):</strong> Open the zero-backend <a href="/mindone/install">WebUSB browser installer</a> in desktop Chrome, Edge, or Brave. It downloads the signed <code>lineage-24.0-20261203</code> release (with SLSA build provenance attestations) directly in the browser, verifies every SHA-256 locally before writing a single byte, guides bootloader unlock (confirmed with Volume Up), enforces a strict six-partition Fastboot allowlist, and installs LineageOS 24 with optional MindTheGapps 17. Once installed, future updates arrive over Wi-Fi through the built-in Updater app as streaming A/B OTAs.
+          <strong>LineageOS 24 (Android 17):</strong> Open the zero-backend <a href="/mindone/install">WebUSB browser installer</a> in desktop Chrome, Edge, or Brave. It downloads the latest signed release (with SLSA build provenance attestations) directly in the browser, verifies every SHA-256 locally before writing a single byte, guides bootloader unlock (confirmed with Volume Up), enforces a strict six-partition Fastboot allowlist, and installs LineageOS 24 with optional MindTheGapps 17. Once installed, future updates arrive over Wi-Fi through the built-in Updater app as streaming A/B OTAs.
         </p>
 
         <p>

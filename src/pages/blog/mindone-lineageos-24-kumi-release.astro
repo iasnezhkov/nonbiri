@@ -279,7 +279,7 @@ const schema = {
 
         <ul>
           <li>
-            <strong>Built-in virtual SIM (vSIM):</strong> Excluded. Regular physical SIM cards, 4G VoLTE, Wi-Fi Calling, mobile data, and hotspot work.
+            <strong>Built-in virtual SIM (vSIM):</strong> A clean-room 64-bit, provider-neutral <code>vsim-adaptor</code> host and RIL bridge are already built into the device tree, but the manufacturer’s proprietary vSIM client app and cloud subscription service cannot be redistributed in an independent ROM. Regular physical SIM cards, 4G VoLTE, Wi-Fi Calling, mobile data, and hotspot work normally.
           </li>
           <li>
             <strong>Play Integrity and Google Wallet:</strong> NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (<code>DEVICE</code> or <code>STRONG</code>) do not pass on an unlocked bootloader. This matches standard LineageOS policy; no Play Integrity spoofing is shipped.

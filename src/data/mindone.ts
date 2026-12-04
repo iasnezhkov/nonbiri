@@ -16,7 +16,7 @@ export const device = {
     'Android 17 for the iKKO MindOne. The phone’s whole software stack, brought from Linux 5.10 and the Android 12 vendor layer up to Linux 6.18 GKI and LineageOS 24 without the manufacturer’s source code.',
   tagline: 'Android 17 for a card-sized phone, built without the manufacturer’s source code.',
   summary:
-    'The iKKO MindOne shipped with Android 15 over an Android 12-generation vendor layer and a closed vendor Linux 5.10 kernel (upstream 5.10 LTS reached end of life on December 1, 2026 with 5.10.276), with no published vendor kernel source despite promises to release it. I rebuilt the software stack from the hardware up: Google’s prebuilt Linux 6.18.32 GKI kernel, 24 GKI system modules, ~210 loadable Kleaf vendor modules, open 64-bit AIDL services, and LineageOS 24 (Android 17). Everything on the phone works except the built-in virtual SIM. It is the phone I use every day, and the signed public release is live with a browser WebUSB installer and streaming A/B OTA updates.',
+    'The iKKO MindOne shipped with Android 15 over an Android 12-generation vendor layer and a closed vendor Linux 5.10 kernel (upstream 5.10 LTS reached end of life on December 1, 2026 with 5.10.276), with no published vendor kernel source despite promises to release it. I rebuilt the software stack from the hardware up: Google’s prebuilt Linux 6.18.32 GKI kernel, 24 GKI system modules, ~210 loadable Kleaf vendor modules, open 64-bit AIDL services, and LineageOS 24 (Android 17). Everything on the phone works; even the 64-bit vSIM RIL bridge is implemented, though the manufacturer’s proprietary vSIM app cannot be redistributed in the ROM. It is the phone I use every day, and the signed public release is live with a browser WebUSB installer and streaming A/B OTA updates.',
   about:
     'The MindOne is about the size of a credit card: a 4.02-inch square AMOLED screen under sapphire glass, a side power-button fingerprint reader, and a single motorized 50 MP Sony IMX766 camera on a 180-degree hinge that flips round for selfies. Phones this small are rare, and moving one off an EOL 5.10 kernel extends its usable security life by years.',
   statementTitle:
@@ -37,7 +37,7 @@ export const device = {
       'iKKO MindOne で Android 17 を。Linux 5.10 と Android 12 世代のベンダー層だった端末のソフトウェア一式を、メーカーのソースコードなしで Linux 6.18 GKI と LineageOS 24 へ引き上げました。',
     tagline: 'カードサイズの端末に Android 17 を。メーカーのソースコードなしで。',
     summary:
-      'iKKO MindOne は Android 15 で発売されましたが、その下は Android 12 世代のベンダー層と Linux 5.10 カーネル（本流 5.10 LTS は 2026 年 12 月 1 日の 5.10.276 で保守終了）のままで、約束されたベンダーカーネルのソースコードも公開されていません。Google 配布そのままの Linux 6.18.32 GKI r15 カーネル、24 個の GKI システムモジュール、約 210 個の Kleaf ベンダーモジュール、完全 64 ビットの自作 AIDL サービスまで下から組み直し、いまは LineageOS 24（Android 17）が動いています。内蔵の仮想 SIM を除き、端末の機能はすべて使えます。毎日使っている自分の端末で、署名済みの初回公開リリース（lineage-24.0-20261203）とブラウザ WebUSB インストーラ、ストリーミング A/B OTA 更新を公開しています。',
+      'iKKO MindOne は Android 15 で発売されましたが、その下は Android 12 世代のベンダー層と Linux 5.10 カーネル（本流 5.10 LTS は 2026 年 12 月 1 日の 5.10.276 で保守終了）のままで、約束されたベンダーカーネルのソースコードも公開されていません。Google 配布そのままの Linux 6.18.32 GKI r15 カーネル、24 個の GKI システムモジュール、約 210 個の Kleaf ベンダーモジュール、完全 64 ビットの自作 AIDL サービスまで下から組み直し、いまは LineageOS 24（Android 17）が動いています。内蔵 vSIM 向けの RIL 基盤も含め主要機能はすべて動作します（メーカー独自の vSIM アプリのみ再配布不可のため未同梱）。毎日使っている自分の端末で、署名済みの公開リリースとブラウザ WebUSB インストーラ、ストリーミング A/B OTA 更新を公開しています。',
     about:
       'MindOne はクレジットカードほどの大きさのスマートフォンです。サファイアガラスの下に 4.02 型正方形 AMOLED、側面の電源ボタン指紋センサー、180° 回転して背面と自撮りを兼ねる電動 5000 万画素 Sony IMX766 カメラを備えています。ここまで小さな端末はめったにありません。保守終了した 5.10 カーネルから引き上げることで、安心して長く使い続けられます。',
     statementTitle: '古い部品に新しい塗装をしたのではなく、ハードウェアに近い層から順に、すべてを現在の Android へ。',
@@ -54,8 +54,8 @@ export const overview = [
   },
   {
     title: 'Everything works',
-    note: '50 MP IMX766 + OIS, live 4G VoLTE/Wi-Fi Calling, dual-speaker stereo, bit-perfect USB-C audio, NFC, side fingerprint, Snap case. Only built-in vSIM is excluded.',
-    ja: { title: 'すべての主要機能に対応', note: '50 MP カメラ＆OIS、4G VoLTE/Wi-Fi 通話、デュアルスピーカーのステレオ再生、ビットパーフェクト USB-C 音声、NFC、側面指紋、Snap ケースまで動作（内蔵 vSIM のみ対象外）。' },
+    note: '50 MP IMX766 + OIS, live 4G VoLTE/Wi-Fi Calling, dual-speaker stereo, bit-perfect USB-C audio, NFC, side fingerprint, Snap case. Provider-neutral vSIM RIL support is implemented; only the vendor vSIM app is omitted.',
+    ja: { title: 'すべての主要機能に対応', note: '50 MP カメラ＆OIS、4G VoLTE/Wi-Fi 通話、デュアルスピーカーのステレオ再生、ビットパーフェクト USB-C 音声、NFC、側面指紋、Snap ケースまで動作（vSIM 基盤も実装済み・メーカー独自アプリのみ再配布不可のため未同梱）。' },
   },
   {
     title: 'Public release & OTA live',
@@ -154,14 +154,14 @@ export const repos = [
 
 export const copy = {
   works:
-    'Everything the phone can do, except the built-in virtual SIM. Note: NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (DEVICE/STRONG) do not pass on an unlocked bootloader — standard for LineageOS and unlocked custom ROMs, with no Play Integrity spoofing shipped.',
+    'Everything the phone can do works. A 64-bit provider-neutral vSIM RIL bridge is implemented in the device tree, though iKKO’s proprietary vSIM client app cannot be redistributed in the ROM. Note: NFC hardware works, but Google Wallet tap-to-pay and apps requiring strict Play Integrity (DEVICE/STRONG) do not pass on an unlocked bootloader — standard for LineageOS and unlocked custom ROMs, with no Play Integrity spoofing shipped.',
   install:
     'The first public release (lineage-24.0-20261203) and the zero-backend WebUSB browser installer are live below (verified end-to-end from Stock Android 15 to LineageOS 24 + MindTheGapps 17 on Chrome, including bootloader unlock). Subsequent updates stream over Wi-Fi from mindone.nonbiri.dev/updater/lineageos.json.',
   source:
     'The LineageOS 24 device tree, Kumi firmware & app, and published MindOne kernel snapshots are on GitHub under open licences. Proprietary vendor blobs are never stored in Git; the build extracts them locally with SHA-256 verification.',
   ja: {
     works:
-      '内蔵の仮想 SIM を除き、端末の機能はすべて使えます。なお NFC ハードウェア自体は動作しますが、ブートローダ解除状態では Google ウォレットのタッチ決済や厳格な Play Integrity（DEVICE／STRONG）を要求するアプリは利用できません（公式 LineageOS と同様で、偽装パッチは同梱していません）。',
+      '端末の主要機能はすべて動作します（内蔵 vSIM 向けの 64 ビット RIL ブリッジも実装済みですが、メーカー独自の vSIM アプリは ROM に再配布できないため未同梱です）。なお NFC ハードウェア自体は動作しますが、ブートローダ解除状態では Google ウォレットのタッチ決済や厳格な Play Integrity（DEVICE／STRONG）を要求するアプリは利用できません（公式 LineageOS と同様で、偽装パッチは同梱していません）。',
     install:
       '初回の公開リリース（lineage-24.0-20261203）とブラウザ完結の WebUSB インストーラを下のページで公開しています（Chrome でブートローダ解除から純正 Android 15 → LineageOS 24＋MindTheGapps 17 まで全手順を実機検証済み）。以降の更新は mindone.nonbiri.dev/updater/lineageos.json から Wi-Fi 経由でストリーミング配信されます。',
     source:

@@ -1,0 +1,667 @@
+---
+import Fresh from '../../layouts/Fresh.astro';
+import { blogPosts, MINDONE_OG_ALT, MINDONE_OG_IMAGE } from '../../data/blog.ts';
+
+const releasePost = blogPosts[0]!;
+const kernelPost = blogPosts[1]!;
+const post = blogPosts[2]!;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: post.title,
+  description: post.description,
+  datePublished: post.published,
+  dateModified: post.published,
+  inLanguage: 'en',
+  url: new URL(post.href, Astro.site).href,
+  image: new URL(post.ogImage, Astro.site).href,
+  keywords: post.tags.join(', '),
+  author: {
+    '@type': 'Person',
+    name: 'Ilia Snezhkov',
+    url: 'https://nonbiri.dev/about',
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Ilia Snezhkov',
+    url: 'https://nonbiri.dev',
+  },
+};
+---
+
+<Fresh
+  title={post.title}
+  description={post.description}
+  ogType="article"
+  ogImage={MINDONE_OG_IMAGE}
+  ogImageAlt={MINDONE_OG_ALT}
+  publishedTime={post.published}
+  modifiedTime={post.published}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <div class="page">
+    <article class="blog-article">
+      <div class="blog-hero-grid">
+        <header class="blog-head">
+          <p class="micro micro--accent">
+            <a class="link" href="/blog">Blog</a> · {post.category} · Part 2
+          </p>
+          <h1 class="blog-head__title mt-md">{post.title}</h1>
+          <p class="blog-head__lead mt-lg">
+            How I reversed an undocumented 360 MHz RISC-V phone case over USB, built power-cut-safe Rust <code>no_std</code> firmware from scratch, and unlocked its keyboard and CS43198 DAC.
+          </p>
+          <div class="blog-meta mt-lg">
+            <time datetime={post.published}>5 December 2026</time>
+            <span>·</span>
+            <span>{post.readingTime}</span>
+            <span>·</span>
+            <span>Ilia Snezhkov</span>
+          </div>
+          <ul class="blog-item__tags mt-md">
+            {post.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        </header>
+
+        <div class="blog-hero-aside">
+          <figure class="blog-hero-card">
+            <div class="blog-hero-card__media">
+              <input class="plate__toggle" type="checkbox" id="kumi-hero-lock" />
+              <label class="plate__open" for="kumi-hero-lock">
+                <img
+                  class="blog-hero-card__img"
+                  src="/images/mindone/10-mindone-lockscreen-dac.jpg"
+                  alt="iKKO MindOne inside the yellow Snap-In keyboard and CS43198 DAC case with 3.5 mm headphones connected"
+                  width="1400"
+                  height="1866"
+                />
+              </label>
+              <label class="plate__zoom" for="kumi-hero-lock" aria-label="Close">
+                <img
+                  src="/images/mindone/10-mindone-lockscreen-dac.jpg"
+                  alt=""
+                  width="1400"
+                  height="1866"
+                />
+              </label>
+            </div>
+            <div class="blog-hero-card__body">
+              <div>
+                <p class="micro micro--accent">Snap-In Case Hardware</p>
+                <figcaption class="blog-hero-card__cap mt-sm">
+                  36-key QWERTY and CS43198 DAC built into a snap-in USB-C case for a 4-inch square phone. Click photo to enlarge.
+                </figcaption>
+              </div>
+              <dl class="blog-hero-specs">
+                <div class="blog-hero-specs__row">
+                  <dt>MCU</dt>
+                  <dd>SpaceTouch SPV5048 (360 MHz RISC-V)</dd>
+                </div>
+                <div class="blog-hero-specs__row">
+                  <dt>DAC</dt>
+                  <dd>Cirrus Logic CS43198 (384 kHz / DSD256)</dd>
+                </div>
+                <div class="blog-hero-specs__row">
+                  <dt>Firmware</dt>
+                  <dd>Kumi · Rust no_std · Ed25519 A/B</dd>
+                </div>
+              </dl>
+            </div>
+            <p class="blog-hero-strip">No vendor SDK · no SWD probe · bit-for-bit stock restore</p>
+          </figure>
+        </div>
+      </div>
+
+      <div class="blog-body-grid">
+        <div class="blog-main">
+          <div class="blog-prose">
+            <p>
+              I bought the iKKO MindOne Snap-In Case because the hardware pairing was unusual: a 36-key physical QWERTY keyboard and a Cirrus Logic <code>CS43198</code> headphone DAC built into a snap-in USB-C phone case.
+            </p>
+
+            <p>
+              <strong>What shipped out of the box:</strong> factory <code>V0.1</code> firmware with no companion Android app, no firmware updater, and no user-facing configuration at all. The keyboard stayed locked to US QWERTY and the DAC ran on fixed defaults.
+            </p>
+
+            <p>
+              <strong>What runs on it now:</strong> <strong>Kumi</strong>, a from-scratch Rust <code>no_std</code> firmware paired with a rootless Android companion app, desktop CLI, and browser WebUSB tool. The host installer backs up the full 4 MiB factory flash before writing anything, restores stock bit for bit at any time, and turns the case into a programmable keyboard and 384 kHz / DSD256 audio player with on-case DSP.
+            </p>
+
+            <p>
+              Below is the full sequence: how I reversed the sealed case over USB, what hardware sits inside (and what the PCB physically cannot do), how the firmware and A/B updater are engineered, and <a href="#user-features">what that unlocks for daily audio and keyboard use</a>.
+            </p>
+
+            <h2 id="reverse-engineering">Reversing a sealed case over USB</h2>
+
+            <p>
+              The case is glued shut, with no exposed SWD or SPI header, no schematics, and no vendor SDK. The main break came from the controller’s immutable USB boot ROM.
+            </p>
+
+            <div class="blog-split blog-split--center">
+              <div class="blog-split__text">
+                <p>
+                  On every boot, the ROM inspects flash offset <code>0</code> for the magic <code>SPV@</code> at <code>+0x04</code> and checks a modulo-2<sup>32</sup> byte sum at <code>+0x2C</code>. If either fails, or if software sets bit 31 of the reset-surviving scratch register (<code>0x2100801C</code>) before a warm reset, the ROM enumerates as a USB service device (<code>0666:0888</code>) speaking a framed <code>BUXX</code> protocol.
+                </p>
+
+                <p>
+                  Service mode can read and write flash, upload code straight into RAM, and jump to it without opening the case. That became the whole bring-up loop: before touching flash, every new driver (clocks, I2C, I2S/DMA, USB, HID, USB Audio Class 2.0 / UAC2) booted from RAM over USB. If an experiment hung, unplugging the case returned it straight to stock in two seconds.
+                </p>
+              </div>
+              <div class="blog-split__side">
+                <div class="blog-panel">
+                  <p class="micro micro--accent">USB BootROM · 0666:0888</p>
+                  <pre><code>magic:    "SPV@" @ +0x04
+checksum: mod-2^32 sum @ +0x2C
+reboot:   0x2100801C |= (1 &lt;&lt; 31)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              From live register reads and bus probes I mapped the DAC bus, clocks, DMA, and the UART link to a separate keyboard microcontroller. That neighboring MCU sends framed key events and status queries (<code>version</code>, <code>sample rate</code>, <code>stream status</code>) to the <code>SPV5048</code> starting with <code>0x4B</code> and ending with a 16-bit checksum. Curiously, stock firmware transmitted that sum little-endian, while the one reply frame I captured from the keyboard MCU carried the same sum big-endian, and the stock receiver never checked it. Kumi accepts either byte order, counts mismatches in diagnostics, and answers those queries byte for byte like stock.
+            </p>
+
+            <h2 id="hardware-map">Hardware map and PCB limits</h2>
+
+            <p>
+              Probing the board revealed four separate hardware blocks, with Kumi running on only one of them (the <code>SPV5048</code>):
+            </p>
+
+            <pre><code>Phone USB-C (High-Speed 480 Mbit/s)
+        |
+        v
+[ SpaceTouch SPV5048 · 360 MHz RV32IMCF · 576 KiB SRAM · 4 MiB NOR ]
+   |-- I2C0 (0x33) + I2S0/DMA2 ----&gt; [ Cirrus Logic CS43198 DAC ] --&gt; 3.5 mm jack
+   |-- UART (0x4B framed packets) -&gt; [ Separate Keyboard MCU ] -----&gt; 36-key matrix
+   |-- LRADC0 ---------------------&gt; 3.5 mm jack plug-in sense
+   '-- GPIO5 ----------------------&gt; board power keep-awake line
+
+Not reachable over I2C from SPV5048:
+   [ Charger IC + 500 mAh cell + physical mode switch + charge-only bottom USB-C ]</code></pre>
+
+            <p>
+              Under the hood, the MCU is a SpaceTouch <code>SPV5048</code> (chip ID <code>0x49014480</code>): an Andes D25F-class core configured as <code>RV32IMCF</code> (hardware <code>f32</code> floating point, no <code>A</code> atomics, no <code>D</code> double precision), backed by 576 KiB of on-chip SRAM across three banks, a GigaDevice 4 MiB NOR flash (<code>JEDEC C8 65 16</code>), and a Mentor USB OTG (MUSB) High-Speed controller with 4096 bytes of internal FIFO RAM.
+            </p>
+
+            <div class="blog-split blog-split--flip">
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="hw-card__frame">
+                    <input class="plate__toggle" type="checkbox" id="kumi-back-shot" />
+                    <label class="plate__open" for="kumi-back-shot">
+                      <img
+                        class="hw-card__img"
+                        src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                        alt="Back of the iKKO MindOne in the Snap-In Case showing the flip camera and 3.5 mm headphone jack"
+                        width="1400"
+                        height="1704"
+                        loading="lazy"
+                      />
+                    </label>
+                    <label class="plate__zoom" for="kumi-back-shot" aria-label="Close">
+                      <img
+                        src="/images/mindone/03-mindone-back-camera-dac.jpg"
+                        alt=""
+                        width="1400"
+                        height="1704"
+                      />
+                    </label>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Rear view of the Snap-In Case with the 3.5 mm CS43198 output and MindOne flip camera. Click to enlarge.
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="blog-split__text">
+                <p><strong>PCB limits firmware cannot fix:</strong></p>
+
+                <ul>
+                  <li><strong>No case battery telemetry:</strong> live scans of <code>I2C0</code> find only the <code>CS43198</code> at <code>0x33</code>, and <code>I2C1</code> finds zero responding devices. I found no I2C path from the charger IC and 500 mAh cell to the <code>SPV5048</code>.</li>
+                  <li><strong>No 3.5 mm headset microphone audio:</strong> I found no audio ADC path routed from the TRRS microphone pin (only low-rate <code>LRADC</code> jack and remote bias sensing), so voice calls use the phone’s microphones.</li>
+                  <li><strong>Charging-only bottom USB-C:</strong> the case’s bottom port passes neither SPV5048 USB nor phone data. Desktop use requires a USB-C female-to-male adapter on the phone-side plug.</li>
+                  <li><strong>Single DAC responding:</strong> although stock firmware tries to initialize both <code>0x33</code> and <code>0x31</code>, on my unit only one <code>CS43198</code> at <code>0x33</code> answers (3.5 mm single-ended only).</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 id="runtime-architecture">SRAM layout, Rust no_std, and overnight standby</h2>
+
+            <p>
+              Erasing a 4 KiB sector on the GigaDevice NOR flash takes about 32 ms (158 ms for a 64 KiB block). Executing code directly from flash (XIP) would freeze USB and drop audio packets during any flash write. Instead, Kumi runs entirely out of on-chip SRAM while flash acts as pure storage, splitting sections across all three banks in <code>firmware/runtime/runtime.x</code>:
+            </p>
+
+            <ol class="blog-grid-3">
+              <li class="blog-card blog-card--accent">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">01</span>
+                  <span class="blog-card__title">ILM · instruction SRAM (64 KiB)</span>
+                </div>
+                <p>
+                  Zero-wait-state instruction memory holding the entry point, <code>.text.hot</code> audio/USB loops, and low-level dispatch (56 KiB available above reserved low memory).
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">02</span>
+                  <span class="blog-card__title">DLM · data SRAM (256 KiB)</span>
+                </div>
+                <p>
+                  <code>.data</code>/<code>.bss</code>, DMA stereo ring buffer, at least 64 KiB of stack (asserted at link time) plus trap stack, and a reserved top slice for the resident bootloader verifier.
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">03</span>
+                  <span class="blog-card__title">RT40 · general SRAM (256 KiB)</span>
+                </div>
+                <p>
+                  Larger crates that would overflow ILM: <code>.rodata</code>, DSP and audio state machines, host-pairing crypto, Embassy USB, <code>postcard-rpc</code>, QMK keymaps, and UART handling.
+                </p>
+              </li>
+            </ol>
+
+            <p>
+              Two low-level Rust <code>no_std</code> pieces anchor the runtime. First, because the core has no <code>A</code> extension (no hardware compare-and-swap instructions), Kumi implements <code>critical-section</code> in inline RISC-V assembly: <code>csrrci rd, mstatus, 8</code> saves and clears the machine interrupt-enable bit (<code>MIE</code>) on acquire, and release conditionally executes <code>csrsi</code> only if interrupts were previously enabled (so nested critical sections work), satisfying <code>embassy-usb</code> and <code>portable-atomic</code> on a single core. Second, Kumi implements the <code>embassy-usb-driver</code> traits (<code>Driver</code>, <code>Bus</code>, <code>ControlPipe</code>, <code>EndpointIn</code>, <code>EndpointOut</code>) directly over the Mentor MUSB registers, carving its 4096-byte FIFO RAM above the 64-byte EP0 slot and double-buffering the isochronous OUT endpoint for high-rate audio.
+            </p>
+
+            <div class="blog-split blog-split--center">
+              <div class="blog-split__text">
+                <p>
+                  Even with code running from SRAM, synchronous SPI flash busy-polling still blocks the main loop during a 32 ms erase. Settings autosave therefore waits for a 250 ms audio and RPC quiet window and skips unchanged sectors, while crash logs stay cached in RAM at boot.
+                </p>
+                <p>
+                  When idle (no active audio stream), the core parks in <code>wfi</code> (Wait For Interrupt) over 99.5% of the time according to firmware monotonic counters (the case is glued shut, so I did not cut USB traces for an inline current shunt). On stream stop, Kumi gates off the I2S clock and puts the <code>CS43198</code> into low-power internal-RC (RCO) sleep.
+                </p>
+              </div>
+              <div class="blog-split__side">
+                <div class="blog-table-wrap">
+                  <table class="blog-table">
+                    <thead>
+                      <tr>
+                        <th>4-tier clock scaling (fixed 1.4 V DC-DC)</th>
+                        <th style="white-space: nowrap;">Core PLL</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>USB suspend</td>
+                        <td><code>30 MHz</code></td>
+                      </tr>
+                      <tr>
+                        <td>Idle &amp; 44.1–48 kHz bit-perfect PCM</td>
+                        <td><code>90 MHz</code></td>
+                      </tr>
+                      <tr>
+                        <td>DSP up to 96 kHz, 88.2–192 kHz PCM, DSD64 via DoP</td>
+                        <td><code>180 MHz</code></td>
+                      </tr>
+                      <tr>
+                        <td>High-rate DSP, 352.8–384 kHz PCM, DSD128 via DoP, Native DSD</td>
+                        <td><code>360 MHz</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              Daily carry caught an overnight standby bug that desk testing missed. Something outside the <code>SPV5048</code> disconnects the case from USB after three minutes of inactivity unless <code>GPIO5</code> stays active. On a sleeping phone, brief background wakeups for Wi-Fi or notifications resumed USB just long enough to reset Kumi’s 180-second keep-awake timer, preventing <code>GPIO5</code> from releasing and keeping the case drawing power from the phone all night.
+            </p>
+
+            <p>
+              Idle time had also been tracked from USB Start-of-Frame (SOF) ticks, which freeze during USB suspend. Moving idle tracking to the hardware monotonic clock (resetting only on real keypresses, audio, RPC, or jack events) fixed the 180-second timeout so <code>GPIO5</code> actually releases overnight. While waiting in USB suspend before timeout, enabling Mentor MUSB Deep Suspend (<code>MUSB_POWER_ENSUSPEND</code>), slowing the periodic wake timer from 20 ms to 250 ms, and pausing jack-sense ADC polling (<code>LRADC0</code>) while keeping analog bias intact quieted standby power without touching untested power rails.
+            </p>
+
+            <h2 id="bringup-bugs">Three audio bring-up bugs</h2>
+
+            <p>
+              Writing the audio crate against thin Rust register traits (<code>Registers</code>, <code>I2cBus</code>, <code>FrameStore</code>) let every state machine run under host <code>cargo test</code> before flashing. Two bugs showed up only on live silicon, while host tests caught the third before it ever reached the board.
+            </p>
+
+            <h3 id="pll-calibration">1. The 0.67% Audio PLL calibration mystery</h3>
+
+            <p>
+              To generate 44.1 kHz and 48 kHz audio clock families, the <code>SPV5048</code> sweeps 16 analog trim values (<code>0..15</code>). For each trim, two hardware timers race for 130 µs (<code>timer0</code> on the 24 MHz crystal reference, <code>timer1</code> on the Audio PLL), and firmware picks the midpoint of the single trim window within &plusmn;0.417% of the target ratio.
+            </p>
+
+            <p>
+              On the first hardware run (48 kHz family, 49.152 MHz Audio PLL), calibration failed every time with <code>NoTrimWindow</code>: the reference counted <code>3134..3137</code> ticks (accepted band <code>6391..6445</code>), while trims <code>10..13</code> plateaued at <code>6461..6465</code> (+0.67% high). Stock firmware, meanwhile, picked trim <code>11</code> for 48 kHz and trim <code>12</code> for 44.1 kHz on the same chip.
+            </p>
+
+            <div class="blog-callout">
+              <p>
+                At 49.152 MHz, even half a microsecond of bus latency between starting or reading two free-running timers adds ~25 extra ticks, enough to miss the &plusmn;0.417% band. Switching to back-to-back <code>sw</code> and <code>lw</code> instructions (without stopping the timers first, because stopping resets their readback to zero on this block) brought trims <code>10..13</code> to <code>6435..6441</code> inside that run’s <code>6416..6469</code> band (trim <code>11</code>), and 44.1 kHz trims <code>11..14</code> to <code>5908..5915</code> inside <code>5876..5925</code> (trim <code>12</code>). Both sweeps finished in <code>105.8 ms</code> including PLL lock settling.
+              </p>
+            </div>
+
+            <h3 id="svf-dsp">2. Direct-form biquads collapsed at 20 Hz</h3>
+
+            <p>
+              Stock firmware ran fixed-point Q28 (28 fractional bits) direct-form biquads. My first Rust EQ used <code>f32</code> direct-form biquads, and its host unit test caught numerical collapse at 20 Hz and 384 kHz: <code>1 - cos(w)</code> is roughly <code>5.35 &times; 10<sup>-8</sup></code>, below <code>f32</code> resolution near 1.0 (<code>2<sup>-24</sup> &approx; 5.96 &times; 10<sup>-8</sup></code>), so the coefficient keeps almost no precision (~1 ULP quantization).
+            </p>
+
+            <p>
+              Switching to trapezoidal state-variable filters (Simper/Zavalishin) fixed it. Coefficients are computed in software <code>f64</code> only when sliders move (since the core has no hardware <code>D</code> extension), while audio samples run on hardware <code>RV32F</code>. Compiling with <code>-C target-feature=+f</code>, inline <code>fmadd.s</code>, branchless <code>fcvt.w.s rmm</code>, moving the 1 KiB stereo scratch buffer off the stack, and interleaving left/right channels to hide FPU pipeline latency kept gain within 1% down to 20 Hz with plenty of CPU headroom left over.
+            </p>
+
+            <h3 id="volume-352k">3. 500 µs ISO FIFO window vs 100 kHz I2C at 352.8 kHz S32</h3>
+
+            <p>
+              At 352.8 and 384 kHz stereo 32-bit PCM, 250 µs USB packets into the double-buffered 2 &times; 1024-byte MUSB FIFO leave only 500 µs before an overrun. Because I2C runs synchronously in the main audio loop, a 100 kHz read-modify-write to the <code>CS43198</code>’s volume registers (which use 24-bit register addresses) took ~1 ms and dropped packets during volume sweeps.
+            </p>
+
+            <ol>
+              <li>Switch <code>I2C0</code> to 400 kHz Fast Mode while streaming, restoring 100 kHz on stop.</li>
+              <li>Enable <code>CS43198</code> Soft Ramp + Zero Crossing (<code>PCM_PATH_1 = 0xB0</code>) so gain steps never pop.</li>
+              <li>Use a write-only fast volume path that skips duplicate writes.</li>
+              <li>Drain the MUSB ISO OUT FIFO right before and right after each I2C transfer.</li>
+            </ol>
+
+            <p>
+              Across 16 rapid macOS CoreAudio volume steps at 352.8 kHz S32 with EQ, crossfeed, and limiter active, firmware logged <code>overruns = 0, underruns = 0, dac_faults = 0</code>. Adding a 12 ms soft-ramp mute before stopping I2S also cleared stop and rate-switch clicks (<code>192 &rarr; 48 kHz</code>).
+            </p>
+
+            <h2 id="brick-proof-ota">Brick-proof Ed25519 A/B OTA and host authorization</h2>
+
+            <p>
+              The <code>SPV5048</code> boot ROM only ever boots flash offset <code>0</code>, with no hardware A/B fallback, and nobody wants to pry open a glued case to attach a test clip to the flash chip. Every flash layout rule serves one invariant: <strong>after a power cut at any point during an update, the case must boot stock, boot a complete verified Kumi image, or drop into USB service mode (<code>0666:0888</code>).</strong>
+            </p>
+
+            <pre><code>0x000000  [  64 KiB ]  stage0 bootloader (SPV@ header, Ed25519 pubkey, A/B selector)
+0x010000  [   8 KiB ]  boot journal (slot state, trial counter, persisted min_generation)
+0x040000  [   1 MiB ]  Slot A (signed Kumi runtime)
+0x140000  [   1 MiB ]  Slot B (signed Kumi runtime)
+0x240000  [  64 KiB ]  crash log
+0x300000  [ 256 KiB ]  on-flash copy of stock firmware image (host stores full 4 MiB dump)
+0x3E0000  [ 128 KiB ]  double-buffered settings journal (CRC-checked, trial-rollback safe)</code></pre>
+
+            <p>
+              The companion app and CLI back up the full 4 MiB flash to the host for bit-for-bit restore, while <code>0x300000</code> keeps an on-flash 256 KiB copy of the stock firmware image itself. Every flash write in both <code>stage0</code> and the runtime goes through one policy check (<code>region_for_write</code>). Two NOR-flash tricks rely on the fact that NOR flash can clear bits from <code>1 &rarr; 0</code> in place without erasing a sector:
+            </p>
+
+            <ol class="blog-cards-2">
+              <li class="blog-card blog-card--accent">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">01</span>
+                  <span class="blog-card__title">The <code>0xFFFFFFFF</code> reverse-page commit</span>
+                </div>
+                <p>
+                  During initial install, the flasher copies stock to <code>0x300000</code>, writes Slot A, clears the old stock magic, and writes <code>stage0</code>’s body. It then programs sector 0 <strong>in reverse page order</strong> so the <code>SPV@</code> magic on page 0 is written last, with the 4-byte checksum at <code>+0x2C</code> left erased (<code>0xFFFFFFFF</code>). Because a byte sum over 4 MiB is at most <code>0x3FC0_0000</code> (&lt; <code>0xFFFFFFFF</code>), any mid-write power loss drops into service mode; only the final 4-byte write commits <code>stage0</code>.
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">02</span>
+                  <span class="blog-card__title">Self-disarming loop breaker</span>
+                </div>
+                <p>
+                  If <code>stage0</code> cannot boot either slot or hits a fault, it marks a boot-ROM request in the journal and triggers a warm reset with bit 31 armed. If it wakes up again with that marker still set, it clears its own 4-byte <code>SPV@</code> magic at offset <code>4</code> to zero in place (no erase needed), forcing the boot ROM into USB service mode on every subsequent power cycle.
+                </p>
+              </li>
+            </ol>
+
+            <p>
+              Normal OTA updates write the inactive slot, verify its Ed25519 signature and persisted monotonic generation floor (anti-rollback) via <code>stage0</code>’s resident verifier, and arm a 3-attempt trial. If the new slot fails to stay healthy for 10 seconds of monotonic uptime, <code>stage0</code> rolls back to the confirmed slot while keeping the prior settings sector intact. Reset-cause tracking separates crashes and watchdog resets from normal USB unplugs so routine power cycles never trip recovery mode.
+            </p>
+
+            <div class="blog-callout">
+              <p>
+                <strong>Host authorization:</strong> a USB accessory acting as both a keyboard and a 2 Vrms DAC is risky if any page granted WebUSB access or any host app can remap keys, sniff live keypresses, or push full output into sensitive IEMs. Kumi therefore leaves routine audio, EQ, and metering open, while gating keymap edits, live key subscriptions, hearing-safety overrides, and OTA writes.
+              </p>
+              <p>
+                Privileged actions require either a 2-second physical <code>LShift + Backspace</code> chord or Ed25519 host pairing (up to 4 hosts, with the phone’s key wrapped in Android Keystore so daily use stays silent). Entering BootROM or wiping paired hosts always requires the physical chord, release builds omit debug endpoints, and the USB serial number can be rotated via a SipHash-2-4 salt (with stored host backups re-tagged automatically).
+              </p>
+            </div>
+
+            <h2 id="unicorn-emu">Emulating the real boot ROM in Unicorn (and catching a Unicorn bug)</h2>
+
+            <p>
+              Before letting the installer touch flash on my only case, I built a Python/Unicorn RV32 emulator (<code>tools/brom_emu.py</code>) that executes the dumped 64 KiB boot ROM and 4 MiB stock image, modeling NOR flash, Mentor MUSB (including suspend), the interrupt controller (PLIC), <code>LRADC</code>, and UART. None of the vendor ROM or flash dumps are committed to the repository; public CI runs the same emulator suite against a synthetic boot-ROM fixture.
+            </p>
+
+            <ol class="blog-grid-3">
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">01</span>
+                  <span class="blog-card__title">Rust host unit tests</span>
+                </div>
+                <p>
+                  Fast host-side <code>cargo test</code> coverage across DSP math, audio state machines, keymaps, flash layout policy, settings migration, and RPC framing.
+                </p>
+              </li>
+              <li class="blog-card blog-card--accent">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">02</span>
+                  <span class="blog-card__title">Unicorn RV32 boot ROM tests</span>
+                </div>
+                <p>
+                  Full-firmware runs sampling 100+ simulated NOR flash power-cut points during install and exact restore (verifying the original stock SHA-256).
+                </p>
+              </li>
+              <li class="blog-card">
+                <div class="blog-card__head">
+                  <span class="blog-card__num">03</span>
+                  <span class="blog-card__title">Android JVM contract tests</span>
+                </div>
+                <p>
+                  Pinning the JNI contract, host-pairing state machine, keyboard auto-switch guards, and security boundaries between Rust and Kotlin.
+                </p>
+              </li>
+            </ol>
+
+            <p>
+              Building the emulator’s snapshot cache turned up a real bug in Unicorn 2.1.4. Reading RISC-V floating-point CSRs via <code>uc_reg_read_batch()</code> while <code>MSTATUS.FS == 0</code> (when the FPU is still disabled after reset) leaked uninitialized host stack memory into the output buffer while returning <code>UC_ERR_OK</code>, because <code>qemu/target/riscv/unicorn.c</code> ignored a <code>-1</code> error return from <code>riscv_csrrw()</code>. I worked around it in Kumi’s snapshotter and opened an upstream fix with ASan/UBSan tests switching host CSR inspection to <code>riscv_csrrw_debug()</code> (<a href="https://github.com/unicorn-engine/unicorn/pull/2510">unicorn-engine/unicorn#2510</a>).
+            </p>
+
+            <h2 id="user-features">What this unlocks: audio, keyboard, and one Rust workspace</h2>
+
+            <p>
+              Kumi sticks to standard USB classes so typing and audio work out of the box without keeping any companion app running. Standard <strong>USB Audio Class 2.0</strong> appears only while headphones are plugged in via <code>LRADC0</code> jack sense (so Android does not route phone calls to an empty case), and because processing runs on the case itself, saved EQ and gain follow the case across every Android player and even a laptop via USB-C adapter.
+            </p>
+
+            <p>
+              Control traffic runs over a dedicated vendor bulk interface with one shared, versioned <code>postcard-rpc</code> schema and WinUSB descriptors. One Cargo workspace (including Kumi’s client and flasher libraries) powers the embedded firmware, the desktop CLI, the Android JNI bridge (<code>libkumi_jni.so</code>), and a WebAssembly build (<code>kumi-wasm</code>) behind the browser <a href="/mindone/case">WebUSB configurator</a>.
+            </p>
+
+            <h3 id="audio-features">Audio</h3>
+
+            <div class="blog-split">
+              <div class="blog-split__text">
+                <ul>
+                  <li><strong>High-res &amp; bit-perfect:</strong> up to 384 kHz 32-bit PCM, DoP (DSD over PCM) up to DSD128, and Native DSD up to DSD256, with automatic bit-perfect bypass when EQ and effects are flat.</li>
+                  <li><strong>Hardware volume &amp; impedance:</strong> 120-step <code>CS43198</code> hardware volume (0.5 dB steps) with remembered volume per impedance tier, built-in <code>HPLOAD</code> impedance measurement driving automatic 1 Vrms low-gain / 2 Vrms high-gain and auto-EQ slot selection, plus true fixed 2 Vrms Line-Out.</li>
+                  <li><strong>On-case DSP &amp; metering:</strong> two-layer 10-band parametric EQ (AutoEQ base + 4 user slots) with 5-band tone and crossfeed, optional analog-inspired DSP modes (phase linearization, vinyl warmth, upper-treble restoration, and software 2x/4x linear-phase oversampling feeding the CS43198’s non-oversampling / NOS filter mode), EBU R128 loudness metering with optional Auto-Level, and a live 24-band post-DSP FFT spectrum (&lt;0.4% MCU CPU, 30 Hz stream).</li>
+                </ul>
+              </div>
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="hw-card__frame">
+                    <video
+                      class="hw-card__video"
+                      src="/images/mindone/07-kumi-rta-demo.mp4"
+                      poster="/images/mindone/05-kumi-1.3.0-home.png"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      controls
+                      preload="metadata"
+                    ></video>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Live 24-band post-DSP FFT spectrum computed on the SPV5048 at &lt;0.4% CPU and streamed to the phone at 30 Hz.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <h3 id="keyboard-features">Keyboard and rootless companion app</h3>
+
+            <div class="blog-split blog-split--flip">
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="hw-card__frame">
+                    <input class="plate__toggle" type="checkbox" id="kumi-hero-shot" />
+                    <label class="plate__open" for="kumi-hero-shot">
+                      <img
+                        class="hw-card__img"
+                        src="/images/mindone/01-kumi-case-hero.jpg"
+                        alt="Kumi monochrome AMOLED companion app running on the iKKO MindOne in the Snap-In keyboard case"
+                        width="1400"
+                        height="1744"
+                        loading="lazy"
+                      />
+                    </label>
+                    <label class="plate__zoom" for="kumi-hero-shot" aria-label="Close">
+                      <img
+                        src="/images/mindone/01-kumi-case-hero.jpg"
+                        alt=""
+                        width="1400"
+                        height="1744"
+                      />
+                    </label>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Rootless monochrome AMOLED companion app (EQ, keys, Kumi Strip, and shortcuts) running over standard Android USB Host APIs. Click to enlarge.
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="blog-split__text">
+                <ul>
+                  <li><strong>Programmable USB HID:</strong> four QMK-style key layers, macros and combos, hardware HOLD pocket lock (configurable long-press chord such as <code>Shift + Enter</code> without waking the OLED screen), screen-off double-tap media controls (<code>2x Shift</code> / <code>2x Space</code> / <code>2x Backspace</code>), and instant auto-pause when unplugging headphones.</li>
+                  <li><strong>Works without root on stock Android 15+:</strong> the monochrome AMOLED companion app talks to both Kumi and the boot ROM over standard Android USB Host APIs, with a guided backup-and-flash wizard bound per case serial.</li>
+                  <li><strong>Kumi Strip IME:</strong> a slim 46 dp autocomplete bar built for physical-keyboard typing on a 4-inch square screen, supporting 20 typing languages (including offline Japanese Mozc, Korean, and Chinese Pinyin), zero-root type-to-search, and automatic switch-back to your on-screen keyboard when you snap the case off.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h2 id="closing">Closing notes</h2>
+
+            <div class="blog-split">
+              <div class="blog-split__text">
+                <p>
+                  Replacing the firmware turned a minimal factory accessory into a daily-driver pocket DAC and physical keyboard for the MindOne, while keeping a verified 4 MiB host backup so any owner can return to stock bit for bit.
+                </p>
+
+                <p>
+                  Building bare-metal RISC-V firmware, a boot-ROM emulator, a desktop CLI, a WebAssembly bridge, and an Android app solo alongside a phone kernel port relied heavily on coding agents (Claude Code early in bring-up, and Antigravity during later DSP, app, and library passes). They sped up boilerplate, crate refactoring, and test authoring, but on undocumented hardware an agent will happily invent a register bit or forget a 32 ms NOR erase stall. I checked every register claim against a capture or a live hardware read before it went into code, backed by Rust host tests and 100+ Unicorn power-cut simulations.
+                </p>
+
+                <p>
+                  All firmware, emulator, CLI, libraries, and Android app source code (source-available under the PolyForm Noncommercial License 1.0.0, plus signed release bundles and APKs) is public below:
+                </p>
+              </div>
+              <div class="blog-split__side">
+                <figure class="blog-figure">
+                  <div class="hw-card__frame">
+                    <input class="plate__toggle" type="checkbox" id="kumi-spotify-shot" />
+                    <label class="plate__open" for="kumi-spotify-shot">
+                      <img
+                        class="hw-card__img"
+                        src="/images/mindone/04-kumi-spotify-dac.jpg"
+                        alt="Spotify running on the iKKO MindOne routed through the Snap-In Case CS43198 DAC with 3.5 mm headphones connected"
+                        width="1400"
+                        height="1768"
+                        loading="lazy"
+                      />
+                    </label>
+                    <label class="plate__zoom" for="kumi-spotify-shot" aria-label="Close">
+                      <img
+                        src="/images/mindone/04-kumi-spotify-dac.jpg"
+                        alt=""
+                        width="1400"
+                        height="1768"
+                      />
+                    </label>
+                  </div>
+                  <figcaption class="blog-figure__cap">
+                    Daily carry: on-case EQ and hardware gain follow every app from local FLAC to Spotify without keeping Kumi open. Click to enlarge.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <ul class="blog-links-grid">
+              <li>
+                <span class="blog-links-grid__label">Overview &amp; live WebUSB configurator</span>
+                <a href="/mindone/case">nonbiri.dev/mindone/case</a>
+              </li>
+              <li>
+                <span class="blog-links-grid__label">Firmware, emulator, CLI &amp; Android app</span>
+                <a href="https://github.com/iasnezhkov/kumi">github.com/iasnezhkov/kumi</a>
+              </li>
+              <li>
+                <span class="blog-links-grid__label">MindOne LineageOS 24 &amp; WebUSB installer</span>
+                <span><a href="/mindone">nonbiri.dev/mindone</a> · <a href="/mindone/install">nonbiri.dev/mindone/install</a></span>
+              </li>
+              <li>
+                <span class="blog-links-grid__label">Upstream Unicorn RV32 CSR fix</span>
+                <a href="https://github.com/unicorn-engine/unicorn/pull/2510">unicorn-engine/unicorn#2510</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="blog-rail" aria-label="Article navigation and links">
+          <nav class="blog-rail-card blog-toc" aria-label="On this page">
+            <p class="micro">On this page</p>
+            <ol class="blog-toc__list">
+              <li><a href="#reverse-engineering">Reversing over USB</a></li>
+              <li><a href="#hardware-map">Hardware map &amp; PCB limits</a></li>
+              <li><a href="#runtime-architecture">SRAM, Rust no_std &amp; standby</a></li>
+              <li><a href="#bringup-bugs">Three audio bring-up bugs</a></li>
+              <li><a href="#brick-proof-ota">Brick-proof Ed25519 A/B OTA</a></li>
+              <li><a href="#unicorn-emu">Unicorn BootROM emulation</a></li>
+              <li><a href="#user-features">Audio, keyboard &amp; workspace</a></li>
+              <li><a href="#closing">Closing notes</a></li>
+            </ol>
+          </nav>
+
+          <div class="blog-rail-card">
+            <p class="micro micro--accent">MindOne &amp; Kumi Series</p>
+            <ul class="blog-rail__series">
+              <li>
+                <span class="blog-rail__series-k">Launch announcement</span>
+                <a class="link" href={releasePost.href}>{releasePost.shortTitle}</a>
+              </li>
+              <li>
+                <span class="blog-rail__series-k">Part 1 · Kernel</span>
+                <a class="link" href={kernelPost.href}>{kernelPost.shortTitle}</a>
+              </li>
+              <li>
+                <span class="blog-rail__series-k">Current · Part 2</span>
+                <span class="blog-rail__series-cur">{post.shortTitle}</span>
+              </li>
+              <li>
+                <span class="blog-rail__series-k">All posts</span>
+                <a class="link" href="/blog">Back to blog index →</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="blog-rail-card">
+            <p class="micro">Project links</p>
+            <a class="blog-rail__cta" href="/mindone/case">Live WebUSB Configurator →</a>
+            <ul class="blog-rail__links">
+              <li><a href="https://github.com/iasnezhkov/kumi"><span>Kumi firmware (GitHub)</span><span>↗</span></a></li>
+              <li><a href="/mindone"><span>MindOne LineageOS 24</span><span>→</span></a></li>
+              <li><a href="/mindone/install"><span>WebUSB ROM Installer</span><span>→</span></a></li>
+              <li><a href="https://github.com/iasnezhkov/android_device_ikko_mindone"><span>Device tree (GitHub)</span><span>↗</span></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="blog-author">
+        <p class="micro">About the author</p>
+        <p>
+          Built independently as a personal engineering project by <a class="link" href="/about">Ilia Snezhkov</a>, with no affiliation with iKKO, MediaTek, the LineageOS project, or any chip vendor named.
+        </p>
+      </footer>
+    </article>
+  </div>
+</Fresh>

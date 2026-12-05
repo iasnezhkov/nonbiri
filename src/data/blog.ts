@@ -50,4 +50,20 @@ export const blogPosts: readonly BlogPost[] = [
     ogImage: MINDONE_OG_IMAGE,
     ogImageAlt: MINDONE_OG_ALT,
   },
+  {
+    slug: 'kumi-rust-firmware-riscv-keyboard-dac-case',
+    href: '/blog/kumi-rust-firmware-riscv-keyboard-dac-case',
+    title: 'Kumi: Writing Rust Firmware for a RISC-V Keyboard and CS43198 DAC Phone Case',
+    shortTitle: 'Kumi: Rust Firmware for a RISC-V Keyboard & DAC Case',
+    description:
+      'Reverse-engineering an undocumented 360 MHz SpaceTouch SPV5048 RISC-V phone case over its USB boot ROM and writing power-cut-safe Rust no_std USB Audio 2.0 + HID firmware.',
+    excerpt:
+      'Mapping an undocumented SPV5048 + CS43198 board over USB service mode, splitting code across ILM/DLM/RT40 SRAM, RV32F state-variable DSP, a 0.67% Audio PLL timer mystery, brick-proof Ed25519 A/B OTA tested with Unicorn RV32, and the PCB limits firmware cannot fix.',
+    published: '2026-12-05',
+    readingTime: '10 min read',
+    category: 'Embedded Rust',
+    tags: ['Rust no_std', 'RISC-V', 'CS43198 DAC', 'USB Audio 2.0', 'Unicorn'],
+    ogImage: MINDONE_OG_IMAGE,
+    ogImageAlt: MINDONE_OG_ALT,
+  },
 ] as const;

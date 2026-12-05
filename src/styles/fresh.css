@@ -3868,6 +3868,11 @@ html:not(.has-js) .theme {
   color: var(--ink-soft);
 }
 
+.blog-table td code,
+.blog-table th code {
+  white-space: nowrap;
+}
+
 .blog-callout {
   padding: var(--s-md) var(--s-lg);
   border: 1px solid var(--line);

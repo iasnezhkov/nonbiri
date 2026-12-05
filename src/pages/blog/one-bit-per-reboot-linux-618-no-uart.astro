@@ -4,6 +4,7 @@ import { blogPosts, MINDONE_OG_ALT, MINDONE_OG_IMAGE } from '../../data/blog.ts'
 
 const releasePost = blogPosts[0]!;
 const post = blogPosts[1]!;
+const kumiPost = blogPosts[2]!;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -672,6 +673,10 @@ const schema = {
               <li>
                 <span class="blog-rail__series-k">Current · Part 1</span>
                 <span class="blog-rail__series-cur">{post.shortTitle}</span>
+              </li>
+              <li>
+                <span class="blog-rail__series-k">Part 2</span>
+                <a class="link" href={kumiPost.href}>{kumiPost.shortTitle}</a>
               </li>
               <li>
                 <span class="blog-rail__series-k">All posts</span>

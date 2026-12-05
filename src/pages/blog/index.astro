@@ -87,7 +87,7 @@ const schema = {
 
     <section class="spread--tight">
       <div class="blog-list">
-        {blogPosts.map((post, index) => (
+        {blogPosts.map((post) => (
           <article class="blog-item">
             <div class="blog-item__meta">
               <time datetime={post.published}>{formatDate(post.published)}</time>
@@ -110,7 +110,7 @@ const schema = {
               </p>
             </div>
 
-            {index === 0 ? (
+            {post.slug === 'mindone-lineageos-24-kumi-release' ? (
               <a class="blog-item__thumb" href={post.href} aria-label={post.shortTitle}>
                 <img
                   class="blog-item__thumb-img"
@@ -118,6 +118,17 @@ const schema = {
                   alt="iKKO MindOne running LineageOS 24 inside the Snap-In Case with 3.5 mm headphones connected"
                   width="1400"
                   height="1866"
+                  loading="lazy"
+                />
+              </a>
+            ) : post.slug === 'kumi-rust-firmware-riscv-keyboard-dac-case' ? (
+              <a class="blog-item__thumb" href={post.href} aria-label={post.shortTitle}>
+                <img
+                  class="blog-item__thumb-img"
+                  src="/images/mindone/01-kumi-case-hero.jpg"
+                  alt="Kumi Android companion app running on the iKKO MindOne inside the Snap-In keyboard and CS43198 DAC case"
+                  width="1400"
+                  height="1744"
                   loading="lazy"
                 />
               </a>
